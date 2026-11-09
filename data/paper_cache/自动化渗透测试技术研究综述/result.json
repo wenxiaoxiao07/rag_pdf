@@ -1,0 +1,21 @@
+{
+  "paperId": "自动化渗透测试技术研究综述",
+  "ok": true,
+  "doc_dir": "data/paper_cache/自动化渗透测试技术研究综述",
+  "parse": {
+    "markdown": "data/paper_cache/自动化渗透测试技术研究综述/paper.md",
+    "pages": 21,
+    "parser": "docling",
+    "seconds": 0.0,
+    "notes": []
+  },
+  "chunk": {
+    "file": "data/paper_cache/自动化渗透测试技术研究综述/chunk.json",
+    "count": 33,
+    "avg_chars": 776.8,
+    "max_chars": 1195,
+    "headings": 21,
+    "seconds": 0.0
+  },
+  "warnings": []
+}

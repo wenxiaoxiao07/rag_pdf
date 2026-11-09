@@ -1,0 +1,15 @@
+{
+  "paperId": "LLMs作黑客：自主Linux特权升级攻击",
+  "title": "LLMs as Hackers: Autonomous Linux Privilege Escalation Attacks",
+  "authors": [
+    "Andreas Happe",
+    "Aaron Kaplan",
+    "Jürgen Cito"
+  ],
+  "year": 2026,
+  "doi": "10.1007/s10664-025-10758-3",
+  "source": "local_upload",
+  "originalFile": "LLMs作黑客：自主Linux特权升级攻击.pdf",
+  "sha256": "ea6cecb4fe09e9027124f93281373324c070c2e27be99e7ee2a7b79aae68cf5e",
+  "processedAt": "2026-11-09T16:29:59+08:00"
+}

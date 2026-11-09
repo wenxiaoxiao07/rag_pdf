@@ -1,0 +1,21 @@
+{
+  "paperId": "一种基于多智能体架构的自动化渗透测试系统",
+  "ok": true,
+  "doc_dir": "data/paper_cache/一种基于多智能体架构的自动化渗透测试系统",
+  "parse": {
+    "markdown": "data/paper_cache/一种基于多智能体架构的自动化渗透测试系统/paper.md",
+    "pages": 11,
+    "parser": "docling",
+    "seconds": 10.5,
+    "notes": []
+  },
+  "chunk": {
+    "file": "data/paper_cache/一种基于多智能体架构的自动化渗透测试系统/chunk.json",
+    "count": 38,
+    "avg_chars": 584.3,
+    "max_chars": 1200,
+    "headings": 29,
+    "seconds": 0.0
+  },
+  "warnings": []
+}

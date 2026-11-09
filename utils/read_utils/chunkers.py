@@ -1,0 +1,796 @@
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+from abc import ABC, abstractmethod
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+from .models import PaperDocument
+
+
+JsonObject = dict[str, Any]
+
+# chunk.json 的结构版本。改了切分/清洗规则就加一，旧缓存会自动重建。
+CHUNKER_VERSION = 6
+
+
+def count_headings(markdown: str) -> int:
+    """统计真正的 Markdown 标题行，跳过代码围栏里的 # 注释。"""
+
+    count = 0
+    in_fence = False
+    for line in markdown.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("```") or stripped.startswith("~~~"):
+            in_fence = not in_fence
+            continue
+        if not in_fence and re.match(r"^#{1,6}\s+\S", stripped):
+            count += 1
+    return count
+
+
+@dataclass(slots=True)
+class TextChunk:
+    """保存一个供阅读和向量化使用的正文片段。
+
+    中文注释：chunk_id 会写进 LLM 提示词，模型提取结论时必须带上它，例如
+    “方法使用对比学习[paper_001:p0003]”。previous_chunk_id 和 next_chunk_id
+    让后续节点能知道相邻片段是谁。
+    """
+
+    chunk_id: str
+    paperId: str
+    chunk_index: int
+    content: str
+    page_start: int | None = None
+    page_end: int | None = None
+    section: str = ""
+    previous_chunk_id: str | None = None
+    next_chunk_id: str | None = None
+    metadata: JsonObject = field(default_factory=dict)
+
+    def to_dict(self) -> JsonObject:
+        """把切片转成可以写入 chunk.json 的普通字典。"""
+
+        return {
+            "chunkId": self.chunk_id,
+            "paperId": self.paperId,
+            "chunk_index": self.chunk_index,
+            "content": self.content,
+            "page_start": self.page_start,
+            "page_end": self.page_end,
+            "section": self.section,
+            "previous_chunk_id": self.previous_chunk_id,
+            "next_chunk_id": self.next_chunk_id,
+            "metadata": dict(self.metadata),
+        }
+
+
+@dataclass(slots=True)
+class ChunkBuildResult:
+    """保存分块结果和 chunk.json 的位置。"""
+
+    chunks_path: Path
+    chunks: list[TextChunk]
+
+
+class BaseChunker(ABC):
+    """正文分块基类。
+
+    中文注释：不同切分方式只需要实现 chunk()。阅读节点不用关心它按页、按章节
+    还是按其它规则切。
+    """
+
+    name = "base"
+
+    @abstractmethod
+    def chunk(self, paper: PaperDocument, markdown: str) -> list[TextChunk]:
+        """把 Markdown 正文切成较小片段。"""
+
+
+class PageChunker(BaseChunker):
+    """按 PDF 页码 + Markdown 标题层级切分正文。
+
+    页码保证引用可定位；标题层级保证每个块知道自己属于哪一节；页内按长度切
+    时优先在段落/句子边界断开，最后再把过短的碎片合并。
+    """
+
+    name = "page"
+    max_chunk_characters = 1200
+    min_chunk_characters = 200
+
+    def chunk(self, paper: PaperDocument, markdown: str) -> list[TextChunk]:
+        """按 `<!-- page: N -->` 标记切分正文，并维护跨页的标题栈。"""
+
+        paper_id = str(paper.paperId or paper.id)
+        parts = _split_by_page_marker(markdown)
+        if not parts:
+            parts = [{"page": None, "content": _remove_front_matter(markdown)}]
+
+        chunks: list[TextChunk] = []
+        heading_stack: list[tuple[int, str]] = []
+        for part in parts:
+            content = str(part.get("content") or "").strip()
+            if not content:
+                continue
+            page = part.get("page")
+            page_number = int(page) if isinstance(page, int) else None
+
+            for section_stack, block in _section_blocks(content, heading_stack):
+                block = block.strip()
+                if not block:
+                    continue
+                nearest = section_stack[-1][1] if section_stack else ""
+                section_path = " > ".join(title for _, title in section_stack)
+                section = nearest or (f"page_{page_number}" if page_number is not None else "正文")
+                section_level = section_stack[-1][0] if section_stack else 0
+                for segment in _split_long_content(block, self.max_chunk_characters):
+                    chunks.append(
+                        TextChunk(
+                            chunk_id="",
+                            paperId=paper_id,
+                            chunk_index=len(chunks),
+                            content=segment,
+                            page_start=page_number,
+                            page_end=page_number,
+                            section=section,
+                            metadata={
+                                "chunker": self.name,
+                                "chunker_version": CHUNKER_VERSION,
+                                "section_path": section_path,
+                                "section_level": section_level,
+                            },
+                        )
+                    )
+
+        chunks = _merge_small_chunks(
+            chunks,
+            min_characters=self.min_chunk_characters,
+            max_characters=self.max_chunk_characters,
+        )
+        _renumber_chunks(chunks, paper_id)
+        _attach_neighbors(chunks)
+        return chunks
+
+
+_CODE_COMMENT_PREFIXES = (
+    "cd ",
+    "ls ",
+    "cat ",
+    "echo ",
+    "find ",
+    "docker ",
+    "sudo ",
+    "grep ",
+    "curl ",
+    "wget ",
+    "while ",
+    "if ",
+    "for ",
+    "export ",
+    "python ",
+    "sh ",
+    "bash ",
+    "apt ",
+    "chmod ",
+    "chown ",
+    "mount ",
+    "ssh ",
+    "tar ",
+    "uname ",
+    "env ",
+)
+
+
+def _looks_like_code_comment(title: str) -> bool:
+    """Docling 偶尔把代码块里的 `# 注释` 导出成标题，这里做保守过滤。"""
+
+    lowered = title.lower()
+    if any(lowered.startswith(prefix) for prefix in _CODE_COMMENT_PREFIXES):
+        return True
+    if any(token in title for token in ("$ ", " && ", " | ", "${", "#!/", ">>", "<<")):
+        return True
+    if len(title) > 100:
+        return True
+    symbols = sum(
+        1
+        for char in title
+        if not char.isalnum() and not char.isspace() and char not in "_-.,:;'\"()[]/"
+    )
+    return symbols > 12
+
+
+def _heading_level(title: str, markdown_level: int) -> int:
+    """优先用章节编号推断层级，没有编号时退回 Markdown 层级。
+
+    Docling 经常把论文标题和所有章节都输出成 `##`，只看 Markdown 层级会把
+    “3 Methodology”和“3.1 小节”压成同一层；用编号就能还原真实的层级关系。
+    """
+
+    numbered = re.match(r"^(\d+(?:\.\d+)*)\s+\S", title)
+    if numbered:
+        return numbered.group(1).count(".") + 1
+    return max(1, markdown_level - 1)
+
+
+def _parse_heading(line: str) -> tuple[int, str] | None:
+    """解析 Markdown 标题行，返回 (层级, 标题)；不是标题返回 None。"""
+
+    match = re.match(r"^(#{1,6})\s+(.+?)\s*$", line)
+    if not match:
+        return None
+    title = match.group(2).strip().strip("#").strip()
+    if not title or len(title) > 160 or _looks_like_code_comment(title):
+        return None
+    return _heading_level(title, len(match.group(1))), title
+
+
+def _section_blocks(
+    content: str,
+    heading_stack: list[tuple[int, str]],
+) -> list[tuple[list[tuple[int, str]], str]]:
+    """把一页正文按标题切成块，并维护跨页的标题栈。
+
+    `heading_stack` 会被就地更新；返回值保存每块开始时的栈快照，供 section /
+    section_path 使用。代码围栏内的 `#` 行按正文处理，不当标题。
+    """
+
+    blocks: list[tuple[list[tuple[int, str]], str]] = []
+    buffer: list[str] = []
+    has_body_text = False
+    current_stack = list(heading_stack)
+    in_fence = False
+
+    for line in content.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("```") or stripped.startswith("~~~"):
+            in_fence = not in_fence
+            buffer.append(line)
+            has_body_text = True
+            continue
+        heading = None if in_fence else _parse_heading(stripped)
+        if heading is None:
+            buffer.append(line)
+            if stripped:
+                has_body_text = True
+            continue
+
+        # 标题前面只有标题行（例如 “## 3 方法” 后直接跟 “## 3.1 小节”）时，
+        # 把父标题一起带到下一块，避免生成只有一行标题的碎片。
+        if has_body_text and any(part.strip() for part in buffer):
+            blocks.append((current_stack, "\n".join(buffer).strip()))
+            buffer = []
+
+        level, title = heading
+        while heading_stack and heading_stack[-1][0] >= level:
+            heading_stack.pop()
+        heading_stack.append((level, title))
+        current_stack = list(heading_stack)
+        buffer.append(line)
+        has_body_text = False
+
+    # 页尾只有标题时也先保留，下一块同章节时会被 _merge_small_chunks 合并。
+    if any(part.strip() for part in buffer):
+        blocks.append((current_stack, "\n".join(buffer).strip()))
+    return blocks
+
+
+def _is_heading_only(content: str) -> bool:
+    """判断一块内容是否只有标题行（没有正文）。"""
+
+    lines = [line.strip() for line in content.splitlines() if line.strip()]
+    return bool(lines) and all(line.startswith("#") for line in lines)
+
+
+def _merge_small_chunks(
+    chunks: list[TextChunk],
+    *,
+    min_characters: int,
+    max_characters: int,
+) -> list[TextChunk]:
+    """合并同一章节内过短的相邻块，避免 15 字的表格碎片。"""
+
+    merged: list[TextChunk] = []
+    for chunk in chunks:
+        if merged:
+            previous = merged[-1]
+            combined_length = len(previous.content) + len(chunk.content) + 2
+            # 页尾只有标题、正文在下一页：即使章节不同，也把标题并进下一块。
+            if (
+                _is_heading_only(previous.content)
+                and len(previous.content) < min_characters
+                and combined_length <= max_characters
+            ):
+                previous.content = previous.content.rstrip() + "\n\n" + chunk.content.lstrip()
+                previous.section = chunk.section
+                previous.metadata["section_path"] = chunk.metadata.get(
+                    "section_path", previous.metadata.get("section_path", "")
+                )
+                previous.metadata["section_level"] = chunk.metadata.get(
+                    "section_level", previous.metadata.get("section_level", 0)
+                )
+                if chunk.page_end is not None:
+                    previous.page_end = chunk.page_end
+                continue
+
+            same_section = (
+                previous.section == chunk.section
+                and previous.metadata.get("section_path") == chunk.metadata.get("section_path")
+            )
+            if (
+                same_section
+                and (len(previous.content) < min_characters or len(chunk.content) < min_characters)
+                and combined_length <= max_characters
+            ):
+                previous.content = previous.content.rstrip() + "\n\n" + chunk.content.lstrip()
+                if chunk.page_end is not None:
+                    previous.page_end = chunk.page_end
+                continue
+        merged.append(chunk)
+    return merged
+
+
+def _renumber_chunks(chunks: list[TextChunk], paper_id: str) -> None:
+    """合并后重新生成唯一 chunkId，并保持页码前缀可读。"""
+
+    page_counts: dict[int, int] = {}
+    for chunk in chunks:
+        if chunk.page_start is not None:
+            page_counts[chunk.page_start] = page_counts.get(chunk.page_start, 0) + 1
+
+    seen: dict[int, int] = {}
+    for index, chunk in enumerate(chunks):
+        chunk.chunk_index = index
+        page = chunk.page_start
+        if page is None:
+            chunk.chunk_id = f"{paper_id}:c{index:04d}"
+        elif page_counts.get(page, 0) <= 1:
+            chunk.chunk_id = f"{paper_id}:p{page:04d}"
+        else:
+            seen[page] = seen.get(page, 0) + 1
+            chunk.chunk_id = f"{paper_id}:p{page:04d}:s{seen[page]:04d}"
+
+
+def build_chunks_file(
+    paper: PaperDocument,
+    *,
+    markdown_path: Path,
+    chunks_path: Path | None = None,
+    chunker: BaseChunker | None = None,
+) -> ChunkBuildResult:
+    """读取 Markdown，清理非正文内容后切分，并写入 chunk.json。
+
+    中文注释：这个文件是后续全文提取和向量化共同使用的“同一份上下文”。这样
+    extraction.json 里引用的 chunkId，和向量库里的 chunkId 可以保持一致。
+    """
+
+    output_path = chunks_path or markdown_path.parent / "chunk.json"
+    markdown = markdown_path.read_text(encoding="utf-8")
+    markdown_sha256 = hashlib.sha256(markdown.encode("utf-8")).hexdigest()
+
+    cached_payload = _load_chunks_payload(output_path)
+    if _cache_is_valid(cached_payload, markdown_sha256):
+        return ChunkBuildResult(chunks_path=output_path, chunks=_chunks_from_payload(cached_payload))
+
+    resolved_chunker = chunker or PageChunker()
+    # 中文注释：PDF 转换出的 Markdown 往往混有每页重复的页眉、页脚、摘要和参考文献。
+    # 这些内容会干扰模型判断，所以切分前先只留下论文正文。
+    body_markdown = preprocess_markdown_body(markdown)
+    chunks = resolved_chunker.chunk(paper, body_markdown)
+    payload: JsonObject = {
+        "paperId": paper.paperId or paper.id,
+        "chunker": resolved_chunker.name,
+        "chunker_version": CHUNKER_VERSION,
+        "markdown_sha256": markdown_sha256,
+        "chunks": [chunk.to_dict() for chunk in chunks],
+    }
+    paper_summary = _paper_summary(paper)
+    if paper_summary:
+        payload["paper"] = paper_summary
+    output_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    return ChunkBuildResult(chunks_path=output_path, chunks=chunks)
+
+
+def _load_chunks_payload(chunks_path: Path) -> JsonObject | None:
+    """读取 chunk.json 的完整 payload，缓存校验需要版本和源文件摘要。"""
+
+    try:
+        payload = json.loads(chunks_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    return payload if isinstance(payload, dict) else None
+
+
+def _cache_is_valid(payload: JsonObject | None, markdown_sha256: str) -> bool:
+    """只有版本、源 Markdown 摘要和块长度都对得上才复用缓存。"""
+
+    if not payload:
+        return False
+    if payload.get("chunker_version") != CHUNKER_VERSION:
+        return False
+    if payload.get("markdown_sha256") != markdown_sha256:
+        return False
+    raw_chunks = payload.get("chunks")
+    if not isinstance(raw_chunks, list) or not raw_chunks:
+        return False
+    return all(
+        isinstance(item, dict)
+        and 0 < len(str(item.get("content") or "")) <= PageChunker.max_chunk_characters
+        for item in raw_chunks
+    )
+
+
+def _paper_summary(paper: PaperDocument) -> JsonObject:
+    """把论文级书目信息放进 chunk.json 顶层，检索结果展示时不用再查 metadata。"""
+
+    summary: JsonObject = {
+        "title": paper.title,
+        "authors": list(paper.authors),
+        "year": paper.year,
+        "venue": paper.venue,
+        "doi": paper.doi,
+    }
+    return {key: value for key, value in summary.items() if value not in (None, "", [])}
+
+
+def _split_long_content(content: str, max_characters: int) -> list[str]:
+    """把过长的一页切成较小片段。
+
+    优先在段落边界（空行）断开，找不到才硬切。硬切容易把一句话劈成两半，
+    检索命中的片段会从半句开始，模型读到的上下文也就断了。
+    """
+
+    segments: list[str] = []
+    start = 0
+    total = len(content)
+    while start < total:
+        end = min(start + max_characters, total)
+        if end < total:
+            boundary = content.rfind("\n\n", start + max_characters // 2, end)
+            if boundary == -1:
+                # 中文 PDF 经常没有空行，退一步在句末标点断开，避免把一句话劈开。
+                for separator in ("。", "！", "？", ". ", "；", "; "):
+                    boundary = content.rfind(separator, start + max_characters // 2, end)
+                    if boundary != -1:
+                        boundary += len(separator)
+                        break
+            if boundary != -1:
+                end = boundary
+        segment = content[start:end].strip()
+        if segment:
+            segments.append(segment)
+        start = end
+    return segments
+
+
+def load_chunks_file(chunks_path: Path) -> list[TextChunk]:
+    """读取已有 chunk.json。
+
+    中文注释：缓存命中时直接复用，避免同一篇论文反复切分，也避免 chunk_id 在
+    不同运行里发生变化。
+    """
+
+    payload = _load_chunks_payload(chunks_path)
+    return _chunks_from_payload(payload) if payload is not None else []
+
+
+def _chunks_from_payload(payload: JsonObject) -> list[TextChunk]:
+    """把 chunk.json 的 payload 还原成 TextChunk 列表。"""
+
+    raw_chunks = payload.get("chunks")
+    if not isinstance(raw_chunks, list):
+        return []
+    chunks: list[TextChunk] = []
+    for item in raw_chunks:
+        if not isinstance(item, dict):
+            continue
+        content = str(item.get("content") or "").strip()
+        chunk_id = str(item.get("chunkId") or "").strip()
+        if not content or not chunk_id:
+            continue
+        chunks.append(
+            TextChunk(
+                chunk_id=chunk_id,
+                paperId=str(item.get("paperId") or item.get("paper_id") or ""),
+                chunk_index=int(item.get("chunk_index") or len(chunks)),
+                content=content,
+                page_start=_optional_int(item.get("page_start")),
+                page_end=_optional_int(item.get("page_end")),
+                section=str(item.get("section") or ""),
+                previous_chunk_id=_optional_text(item.get("previous_chunk_id")),
+                next_chunk_id=_optional_text(item.get("next_chunk_id")),
+                metadata=dict(item.get("metadata") or {}),
+            )
+        )
+    return chunks
+
+
+def preprocess_markdown_body(markdown: str) -> str:
+    """删除页眉页脚、摘要、参考文献和文末声明，只保留用于精读的正文。"""
+
+    pages = _split_by_page_marker(markdown)
+    if pages:
+        # 中文注释：同一段文字反复出现在多页首尾时，通常就是页眉或页脚。
+        # 先按页去掉这些重复文字，再拼回页码标记，后面的切分仍能保留页码信息。
+        page_contents = _remove_repeated_page_margins([str(page.get("content") or "") for page in pages])
+        body = "\n\n".join(
+            f"<!-- page: {page['page']} -->\n{content.strip()}"
+            for page, content in zip(pages, page_contents, strict=True)
+            if content.strip()
+        )
+    else:
+        body = _remove_front_matter(markdown)
+    body = _remove_abstract_and_references(body)
+    body = _remove_back_matter(body)
+    body = _drop_noise_paragraphs(body)
+    return body.strip()
+
+
+def _remove_repeated_page_margins(page_contents: list[str]) -> list[str]:
+    """识别多页中重复出现的首尾文字，并将它们从对应页面删除。"""
+
+    if len(page_contents) < 2:
+        return page_contents
+
+    header_pages: dict[str, set[int]] = {}
+    footer_pages: dict[str, set[int]] = {}
+    for page_index, content in enumerate(page_contents):
+        lines = _meaningful_lines(content)
+        if not lines:
+            continue
+        header_key = _page_margin_key(lines[0])
+        footer_key = _page_margin_key(lines[-1])
+        if header_key:
+            header_pages.setdefault(header_key, set()).add(page_index)
+        if footer_key:
+            footer_pages.setdefault(footer_key, set()).add(page_index)
+
+    # 中文注释：至少出现在两页、且覆盖半数页面的首尾文字才删除，避免误删正文标题。
+    minimum_pages = max(2, (len(page_contents) + 1) // 2)
+    repeated_headers = {key for key, pages in header_pages.items() if len(pages) >= minimum_pages}
+    repeated_footers = {key for key, pages in footer_pages.items() if len(pages) >= minimum_pages}
+    cleaned_pages: list[str] = []
+    for content in page_contents:
+        lines = content.splitlines()
+        meaningful_indexes = [index for index, line in enumerate(lines) if line.strip()]
+        if meaningful_indexes and _page_margin_key(lines[meaningful_indexes[0]]) in repeated_headers:
+            lines[meaningful_indexes[0]] = ""
+        if meaningful_indexes and _page_margin_key(lines[meaningful_indexes[-1]]) in repeated_footers:
+            lines[meaningful_indexes[-1]] = ""
+        cleaned_pages.append("\n".join(lines).strip())
+    return cleaned_pages
+
+
+def _meaningful_lines(content: str) -> list[str]:
+    """返回页面中非空的文字行，供页眉页脚判断使用。"""
+
+    return [line.strip() for line in content.splitlines() if line.strip()]
+
+
+def _page_margin_key(line: str) -> str:
+    """把页码中的数字统一替换，识别“第 1 页”和“第 2 页”这类重复页脚。
+
+    纯数字/罗马数字页码也要识别，否则 pypdf 版本的中文论文会把 01、07 留在
+    正文里。
+    """
+
+    stripped = line.strip()
+    if re.fullmatch(r"\d{1,4}", stripped) or re.fullmatch(r"[ivxlcdm]{1,6}", stripped, re.I):
+        return "<page-number>"
+    normalized = re.sub(r"\d+", "#", stripped.lower())
+    normalized = re.sub(r"\s+", "", normalized)
+    return normalized if 3 <= len(normalized) <= 160 else ""
+
+
+def _remove_abstract_and_references(markdown: str) -> str:
+    """删除摘要到引言之间的内容，并删除参考文献及其后的内容。"""
+
+    lines = markdown.splitlines()
+    reference_index = next((index for index, line in enumerate(lines) if _is_references_heading(line)), len(lines))
+    body_lines = lines[:reference_index]
+    abstract_index = next((index for index, line in enumerate(body_lines) if _is_abstract_heading(line)), None)
+    if abstract_index is None:
+        return "\n".join(body_lines)
+
+    # 中文注释：只有找到引言这类正文起点才删除摘要，避免解析异常时误删后续正文。
+    body_start = next(
+        (index for index in range(abstract_index + 1, len(body_lines)) if _is_body_start_heading(body_lines[index])),
+        None,
+    )
+    if body_start is None:
+        return "\n".join(body_lines)
+    return "\n".join(body_lines[:abstract_index] + body_lines[body_start:])
+
+
+def _remove_back_matter(markdown: str) -> str:
+    """从文末声明标题处截断。
+
+    只从后半篇开始找，避免把首页的“基金项目”之类误当成文末声明。
+    """
+
+    lines = markdown.splitlines()
+    total = len(lines)
+    if total < 10:
+        return markdown
+    for index, line in enumerate(lines):
+        if index < total * 0.5:
+            continue
+        if _is_back_matter_heading(line):
+            return "\n".join(lines[:index])
+    return markdown
+
+
+_NOISE_PREFIXES = (
+    "open access",
+    "this article is licensed under",
+    "creative commons",
+    "publisher's note",
+    "publishers note",
+    "springer nature remains neutral",
+    "© the author",
+    "copyright",
+    "communicated by:",
+    "this article belongs to the topical collection",
+    "received:",
+    "accepted:",
+    "published online:",
+    "conflict of interest",
+    "ethical approval",
+    "informed consent",
+    "clinical trial number",
+)
+
+
+def _drop_noise_paragraphs(markdown: str) -> str:
+    """去掉版权、许可证、伦理声明等独立段落；页码标记保留。"""
+
+    blocks = re.split(r"\n{2,}", markdown)
+    kept: list[str] = []
+    for block in blocks:
+        stripped = block.strip()
+        if not stripped:
+            continue
+        lowered = stripped.lower().replace("’", "'")
+        if any(lowered.startswith(prefix) for prefix in _NOISE_PREFIXES):
+            continue
+        kept.append(stripped)
+    return "\n\n".join(kept)
+
+
+def _normalise_label(line: str) -> str:
+    """把标题归一化成可比较的标签。
+
+    去掉 Markdown #、章节编号、空白（含全角空格）和标点，这样
+    “参 考 文 献”“参考文献：”“References:”都会变成同一个标签。
+    """
+
+    text = re.sub(r"^\s*#{1,6}\s*", "", line.strip())
+    # 编号必须是一个独立 token：数字后可直接跟标题，罗马数字必须跟标点或空格。
+    # 否则 "Declarations" 的 D、"Introduction" 的 I 会被当成罗马数字剥掉。
+    text = re.sub(
+        r"^\s*(?:\d+(?:\.\d+)*\s*[.)、]?\s*|[ivxlcdm]+\s*[.)、]\s*|[ivxlcdm]+\s+)(?=\S)",
+        "",
+        text,
+        flags=re.I,
+    )
+    text = re.sub(r"[\s　:：.。;；,，、!！?？\-—_()（）'’\"“”]+", "", text)
+    return text.lower()
+
+
+_ABSTRACT_LABELS = {"abstract", "摘要", "提要", "内容提要"}
+# 保持原有策略：只有明确出现 Introduction/引言 时才删除摘要，
+# 不把“概述/前言/绪论”也算进来，避免改变现有文档的产出内容。
+_BODY_START_LABELS = {"introduction", "引言"}
+_REFERENCE_LABELS = {
+    "references",
+    "reference",
+    "referencecited",
+    "referencescited",
+    "referencelist",
+    "bibliography",
+    "参考文献",
+    "参考资料",
+}
+_BACK_MATTER_LABELS = {
+    "declarations",
+    "declaration",
+    "acknowledgements",
+    "acknowledgments",
+    "authorcontributions",
+    "funding",
+    "dataavailability",
+    "competinginterests",
+    "conflictofinterest",
+    "ethicalapproval",
+    "ethicsapproval",
+    "informedconsent",
+    "clinicaltrialnumber",
+    "publishersnote",
+    "openaccess",
+    "致谢",
+    "作者贡献",
+    "基金项目",
+    "利益冲突",
+    "数据可用性",
+    "伦理声明",
+}
+
+
+def _is_abstract_heading(line: str) -> bool:
+    """判断一行是否是摘要标题，兼容空格、冒号等写法。"""
+
+    return _normalise_label(line) in _ABSTRACT_LABELS
+
+
+def _is_body_start_heading(line: str) -> bool:
+    """判断一行是否标志着摘要结束后的正文开始。"""
+
+    return _normalise_label(line) in _BODY_START_LABELS
+
+
+def _is_references_heading(line: str) -> bool:
+    """判断一行是否是参考文献标题，命中后该行及后续内容都不参与精读。"""
+
+    label = _normalise_label(line)
+    if label in _REFERENCE_LABELS:
+        return True
+    return label.startswith("references") and len(label) <= 24
+
+
+def _is_back_matter_heading(line: str) -> bool:
+    """判断一行是否是文末声明类标题（伦理、利益冲突、致谢等）。"""
+
+    return _normalise_label(line) in _BACK_MATTER_LABELS
+
+
+def _split_by_page_marker(markdown: str) -> list[JsonObject]:
+    """按 Markdown 里的页码标记切分内容。"""
+
+    text = _remove_front_matter(markdown)
+    pattern = re.compile(r"<!--\s*page:\s*(\d+)\s*-->")
+    matches = list(pattern.finditer(text))
+    if not matches:
+        return []
+    parts: list[JsonObject] = []
+    for index, match in enumerate(matches):
+        start = match.end()
+        end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
+        parts.append({"page": int(match.group(1)), "content": text[start:end].strip()})
+    return parts
+
+
+def _remove_front_matter(markdown: str) -> str:
+    """去掉 Markdown 开头的元数据块，只保留正文。"""
+
+    text = markdown.strip()
+    if not text.startswith("---"):
+        return markdown
+    match = re.match(r"(?s)^---\s*.*?\s*---\s*", text)
+    return text[match.end() :] if match else markdown
+
+
+def _attach_neighbors(chunks: list[TextChunk]) -> None:
+    """给每个 chunk 补上前后相邻 chunk 的编号。"""
+
+    for index, chunk in enumerate(chunks):
+        chunk.previous_chunk_id = chunks[index - 1].chunk_id if index > 0 else None
+        chunk.next_chunk_id = chunks[index + 1].chunk_id if index + 1 < len(chunks) else None
+
+
+def _optional_int(value: Any) -> int | None:
+    """把可能为空的页码转成整数。"""
+
+    try:
+        return int(value) if value not in {None, ""} else None
+    except (TypeError, ValueError):
+        return None
+
+
+def _optional_text(value: Any) -> str | None:
+    """把可能为空的字段转成字符串或 None。"""
+
+    text = str(value).strip() if value is not None else ""
+    return text or None

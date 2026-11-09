@@ -1,0 +1,21 @@
+{
+  "paperId": "多智能体系统安全防护技术研究综述",
+  "ok": true,
+  "doc_dir": "data/paper_cache/多智能体系统安全防护技术研究综述",
+  "parse": {
+    "markdown": "data/paper_cache/多智能体系统安全防护技术研究综述/paper.md",
+    "pages": 15,
+    "parser": "docling",
+    "seconds": 0.0,
+    "notes": []
+  },
+  "chunk": {
+    "file": "data/paper_cache/多智能体系统安全防护技术研究综述/chunk.json",
+    "count": 33,
+    "avg_chars": 742.9,
+    "max_chars": 1200,
+    "headings": 25,
+    "seconds": 0.0
+  },
+  "warnings": []
+}

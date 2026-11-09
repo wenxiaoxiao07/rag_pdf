@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+.python/
+
+# 运行时缓存 / 临时目录（全部由 runtime_env.py 指到项目内）
+.hf/
+.uvcache/
+.pipcache/
+.cache/
+.tmp/
+
+# 评测生成物（run_eval.py 可重新生成）
+eval/work/
+eval/results/
+
+# 运行日志
+*.log
+data/paper_cache_run.log
+
+# 大二进制：源 PDF 与 paper_cache 里的副本默认不入库。
+# 如需纳入 git，删除下面两行（或改用 Git LFS）。
+data/*.pdf
+data/paper_cache/*/original.pdf
+
+# 如果不想把解析后的文本产物纳入 git，取消下一行注释：
+# data/paper_cache/
+
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

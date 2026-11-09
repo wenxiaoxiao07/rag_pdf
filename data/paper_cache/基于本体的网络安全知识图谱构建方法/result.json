@@ -1,0 +1,21 @@
+{
+  "paperId": "基于本体的网络安全知识图谱构建方法",
+  "ok": true,
+  "doc_dir": "data/paper_cache/基于本体的网络安全知识图谱构建方法",
+  "parse": {
+    "markdown": "data/paper_cache/基于本体的网络安全知识图谱构建方法/paper.md",
+    "pages": 16,
+    "parser": "docling",
+    "seconds": 12.6,
+    "notes": []
+  },
+  "chunk": {
+    "file": "data/paper_cache/基于本体的网络安全知识图谱构建方法/chunk.json",
+    "count": 43,
+    "avg_chars": 533.4,
+    "max_chars": 1200,
+    "headings": 40,
+    "seconds": 0.0
+  },
+  "warnings": []
+}

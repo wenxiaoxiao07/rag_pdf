@@ -1,0 +1,21 @@
+{
+  "paperId": "基于AI的智能化渗透测试技术研究",
+  "ok": true,
+  "doc_dir": "data/paper_cache/基于AI的智能化渗透测试技术研究",
+  "parse": {
+    "markdown": "data/paper_cache/基于AI的智能化渗透测试技术研究/paper.md",
+    "pages": 7,
+    "parser": "docling",
+    "seconds": 0.0,
+    "notes": []
+  },
+  "chunk": {
+    "file": "data/paper_cache/基于AI的智能化渗透测试技术研究/chunk.json",
+    "count": 18,
+    "avg_chars": 477.2,
+    "max_chars": 892,
+    "headings": 18,
+    "seconds": 0.0
+  },
+  "warnings": []
+}

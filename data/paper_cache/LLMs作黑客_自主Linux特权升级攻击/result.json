@@ -1,0 +1,21 @@
+{
+  "paperId": "LLMs作黑客：自主Linux特权升级攻击",
+  "ok": true,
+  "doc_dir": "data/paper_cache/LLMs作黑客_自主Linux特权升级攻击",
+  "parse": {
+    "markdown": "data/paper_cache/LLMs作黑客_自主Linux特权升级攻击/paper.md",
+    "pages": 50,
+    "parser": "docling",
+    "seconds": 0.0,
+    "notes": []
+  },
+  "chunk": {
+    "file": "data/paper_cache/LLMs作黑客_自主Linux特权升级攻击/chunk.json",
+    "count": 178,
+    "avg_chars": 808.6,
+    "max_chars": 1199,
+    "headings": 61,
+    "seconds": 0.0
+  },
+  "warnings": []
+}
