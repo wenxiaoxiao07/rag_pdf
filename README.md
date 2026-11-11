@@ -19,6 +19,8 @@
 | 解析器 | 10/10 Docling |
 | chunker 版本 | 6 |
 | 扫描件 OCR | 3 篇成功 |
+| RAG 索引/查询 | `rag/` 已实现，Qwen3-Embedding-0.6B 已接入 |
+| 答案生成 | `rag/answer.py` 已实现（echo/openai/local），生成模型待配置 |
 
 详细审计见 [`doc/chunking_and_quality.md`](doc/chunking_and_quality.md)。
 
@@ -40,6 +42,36 @@ python -m utils.read_utils --dir data --cache data/paper_cache --prefer auto
 original.pdf  paper.md  chunk.json  metadata.json  result.json
 ```
 
+## RAG 索引与查询
+
+模型路径先用占位符，填好后：
+
+```bash
+export RAG_EMBEDDING_MODEL=/abs/path/to/Qwen3-Embedding-0.6B
+python -m rag.build_index
+python -m rag.query "大模型如何用于自动化渗透测试？" --top-k 5
+```
+
+没有模型时，用 `hash` 后端验证索引/查询流程：
+
+```bash
+python -m rag.build_index --backend hash --output-dir .tmp/rag_smoke
+python -m rag.query "自动化渗透测试" --backend hash --index-dir .tmp/rag_smoke
+```
+
+答案生成：
+
+```bash
+# 不接模型，先验证检索 → 上下文 → 引用流程
+python -m rag.answer "多智能体系统有哪些安全防护技术？" --provider echo --show-context
+
+# OpenAI 兼容接口（vLLM / Ollama / LM Studio / DashScope 兼容模式）
+RAG_LLM_BACKEND=openai RAG_LLM_BASE_URL=http://127.0.0.1:8000/v1 \
+RAG_LLM_MODEL=Qwen3-8B python -m rag.answer "多智能体系统有哪些安全防护技术？"
+```
+
+没有生成模型时 `--provider echo` 也能跑通；真实模型路径/接口见 [`doc/rag.md`](doc/rag.md)。
+
 ## 目录
 
 ```text
@@ -48,6 +80,7 @@ data/                 PDF、sidecar、正式缓存
 doc/                  项目文档
 deploy/               安装/运行脚本与部署说明
 eval/                 批量评测脚本（产物在 eval/work，不是正式数据）
+rag/                  RAG 索引/检索/答案生成（build_index / query / answer / diagnostics）
 utils/read_utils/     解析、元数据、切块核心代码
 ```
 
@@ -58,6 +91,7 @@ utils/read_utils/     解析、元数据、切块核心代码
 - [`doc/data_and_metadata.md`](doc/data_and_metadata.md)：目录约定、metadata、sidecar
 - [`doc/chunking_and_quality.md`](doc/chunking_and_quality.md)：切块规则、质量审计、已知噪声
 - [`doc/scalability.md`](doc/scalability.md)：数据量增长后的自动化方案
+- [`doc/rag.md`](doc/rag.md)：RAG 索引/检索、模型占位、建索引、查询
 - [`doc/runbook.md`](doc/runbook.md)：重建、验证、评测、RAG 准备、git
 
 ## 注意

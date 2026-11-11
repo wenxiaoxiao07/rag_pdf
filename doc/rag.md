@@ -1,0 +1,224 @@
+# RAG 索引与检索
+
+## 目标
+
+```text
+data/paper_cache/*/chunk.json
+  → 文本 embedding
+  → data/index/{embeddings.npy, chunks.jsonl, manifest.json}
+  → python -m rag.query "问题" --top-k 5
+```
+
+当前规模 547 个 chunk，用 numpy 做余弦暴力检索即可（毫秒级）；后续可换 FAISS/Chroma/Qdrant。
+
+## 代码
+
+```text
+rag/
+├── config.py         模型路径占位符、索引目录、query instruction、batch/device
+├── embedder.py       Qwen3Embedder（transformers 直接加载）+ HashEmbedder（smoke）
+├── build_index.py    读 chunk.json，embedding，写索引
+└── query.py          加载索引，embedding query，top-k + 过滤
+```
+
+## Embedding 模型
+
+正式模型：**Qwen3-Embedding-0.6B**（1024 维，last-token pooling，L2 normalize）。
+
+- query 侧使用官方 instruction：
+  `Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:`
+- document 侧不加 instruction。
+- 模型目录可以在项目外；代码只读，不复制。
+- 如果使用 HF 仓库名而不是本地路径，模型会下载到项目 `.hf`（`runtime_env.py` 已固定）。
+
+填写模型路径（三选一）：
+
+```bash
+# 1. 环境变量（推荐，临时）
+export RAG_EMBEDDING_MODEL=/abs/path/to/Qwen3-Embedding-0.6B
+
+# 2. 编辑 rag/config.py 的 EMBEDDING_MODEL
+
+# 3. 单次命令覆盖
+python -m rag.build_index --model /abs/path/to/Qwen3-Embedding-0.6B
+```
+
+本机已检测到两个完整模型目录，任选其一：
+
+```text
+/home/user/data/2025/wen/Pre_Models/Qwen3-Embedding-0.6B
+/home/user/data/2025/gs/models/Qwen3-Embedding-0.6B
+```
+
+> 注意：`rag/embedder.py` 里的 `PLACEHOLDER` 只是判断“是否已填写模型”的哨兵，
+> 不要把它改成真实模型路径；真实路径只填 `EMBEDDING_MODEL` 或环境变量。
+
+没有模型时，可以先用 `hash` 后端验证索引/查询流程（检索质量没有意义）：
+
+```bash
+python -m rag.build_index --backend hash --output-dir .tmp/rag_smoke
+python -m rag.query "自动化渗透测试" --backend hash --index-dir .tmp/rag_smoke --top-k 3
+```
+
+## 建索引
+
+```bash
+export RAG_EMBEDDING_MODEL=/abs/path/to/Qwen3-Embedding-0.6B
+python -m rag.build_index
+```
+
+默认产物：
+
+```text
+data/index/
+├── embeddings.npy   float32, L2 normalized, (547, 1024)
+├── chunks.jsonl     每行一个 chunk（元数据 + content）
+└── manifest.json    backend/model/dim/chunk_count/query_instruction/…
+```
+
+当前实测：10 篇、547 chunks、dim=1024、索引约 3 MB。
+
+`data/index/` 是生成物，已加入 `.gitignore`；换模型或 chunker 版本变化后重建。
+
+## 查询
+
+```bash
+python -m rag.query "大模型如何用于自动化渗透测试？" --top-k 5
+python -m rag.query "恶意域名检测 异构图 大语言模型" --top-k 3
+```
+
+过滤：
+
+```bash
+# 按 paperId（精确）
+python -m rag.query "多智能体安全" --paper-id "多智能体系统安全防护技术研究综述"
+
+# 按年份
+python -m rag.query "自动化渗透测试" --year 2024
+
+# 按章节子串（section / section_path）
+python -m rag.query "攻击图 强化学习" --section "自动化渗透"
+```
+
+JSON 输出：
+
+```bash
+python -m rag.query "大模型 渗透测试" --top-k 3 --json
+```
+
+查询结果包含：`score`、`chunkId`、`paperId`、`title`、`authors`、`year`、`section`、
+`section_path`、`page_start/page_end`、`content`。可用 `previous/next_chunk_id` 做上下文扩展。
+
+## 答案生成
+
+`rag/answer.py`：检索 top-k chunks → 组装带 `chunkId` 的上下文 → 调用 LLM → 输出答案 + 来源。
+
+### 三种 provider
+
+| provider | 用途 | 配置 |
+|---|---|---|
+| `echo` | 不接模型，先验证检索/上下文/引用流程 | 默认 |
+| `openai` | OpenAI 兼容接口（vLLM / Ollama / LM Studio / DashScope 兼容模式） | `RAG_LLM_BASE_URL`、`RAG_LLM_MODEL`、`RAG_LLM_API_KEY` |
+| `local` | 本地 transformers 生成模型 | `RAG_LLM_MODEL_PATH` |
+
+### 先跑通（不接模型）
+
+```bash
+python -m rag.answer "多智能体系统有哪些安全防护技术？" --provider echo --top-k 3 --show-context
+```
+
+会打印检索上下文、echo 答案和 sources；echo 会引用第一个 chunkId，用于验证引用提取。
+
+### 接 OpenAI 兼容接口
+
+```bash
+RAG_LLM_BACKEND=openai \
+RAG_LLM_BASE_URL=http://127.0.0.1:8000/v1 \
+RAG_LLM_MODEL=Qwen3-8B \
+python -m rag.answer "多智能体系统有哪些安全防护技术？" --top-k 6
+```
+
+常见配置：
+
+- **vLLM**：`RAG_LLM_BASE_URL=http://127.0.0.1:8000/v1`，`RAG_LLM_MODEL` 用启动时的 `--served-model-name`；
+- **Ollama**：`RAG_LLM_BASE_URL=http://localhost:11434/v1`，`RAG_LLM_MODEL=qwen3:8b`；
+- **LM Studio**：`RAG_LLM_BASE_URL=http://localhost:1234/v1`，`RAG_LLM_MODEL` 用模型列表里的名字；
+- **DashScope 兼容模式**：`RAG_LLM_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1`，
+  `RAG_LLM_API_KEY=...`，`RAG_LLM_MODEL=qwen-plus` 等；
+- 本地服务通常不需要 API key，留空即可。
+
+### 接本地 transformers 模型
+
+```bash
+RAG_LLM_BACKEND=local \
+RAG_LLM_MODEL_PATH=/abs/path/to/Qwen3-8B \
+python -m rag.answer "多智能体系统有哪些安全防护技术？" --top-k 6
+```
+
+- 8B bf16 大约需要 16 GB 显存，16 GB 卡会比较紧；4B/1.7B 更稳；
+- `local` 模式会在同一进程同时加载 embedding 和生成模型；16 GB 卡建议生成模型 ≤4B，
+  或改用 OpenAI 兼容服务（vLLM/Ollama）把生成放到另一个进程/显卡；
+- Qwen3 默认关闭 thinking；需要推理过程时加 `--enable-thinking`，并把 `--max-tokens` 调到
+  4096 左右，否则 `<think>` 会挤占答案 token；
+- 1.7B 可以跑通流程，但答案完整度和细节有限；正式使用建议 4B/8B 或 vLLM/Ollama。
+- 长文本/高并发建议用 vLLM 或 Ollama，本地 `transformers` 更适合验证；
+- 模型路径可以在项目外，代码只读；HF 仓库名会下载到项目 `.hf`。
+
+### 上下文与引用
+
+- 默认取 top-k=6；`--neighbors 1` 会把每个命中块的前后相邻块一起带入；
+- 上下文块包含 `chunkId`、论文标题/年份、章节路径、页码、正文；
+- system prompt 要求：只依据检索片段回答、每个结论标注 `[chunkId]`、片段不足时明确说无法回答；
+- `answer.py` 会检查回答里的引用是否都在上下文中，`invalid_citations` 会告警；
+- `--json` 输出 `answer / citations / invalid_citations / sources`；
+- 支持 `--paper-id`、`--year`、`--section` 过滤；
+- `--temperature` 默认 0，`--max-tokens` 默认 2048，`--max-context-chars` 默认 12000；
+- `--enable-thinking` 默认关闭；Qwen3 打开后请同步增大 `--max-tokens`。
+
+### 注意
+
+- 生成模型路径/接口目前是占位符，需要你填写；脚本不会自动下载大模型。
+- 当前检索仍可能返回前置元数据噪声（见 [项目优化清单.md](项目优化清单.md) P0），
+  答案可能引用到引用格式/期刊页眉；这属于检索层问题，不是生成层。
+- `echo` 不是真实答案，只用于验证流程。
+
+## 当前验证
+
+- `hash` 后端：547 chunks、dim=512、索引约 1.9 MB，建/查/过滤流程正常。
+- Qwen3-Embedding-0.6B：GPU、dim=1024、向量归一化正常。
+- 真实查询：
+  - `大模型如何用于自动化渗透测试？` → 自动化渗透测试综述（0.7107）、PentestGPT（0.7076）等；
+  - `恶意域名检测 异构图 大语言模型` → 王闪闪那篇前 3 条（0.8584 / 0.8258 / 0.8173）。
+- 正式 `data/index/` 尚未生成；填好模型路径后运行 `python -m rag.build_index` 即可。
+
+## 重建规则
+
+- `data/paper_cache` 的 chunk 内容/chunker 版本变化 → 重建索引；
+- 更换 embedding 模型或维度 → 重建索引（query 会检查维度是否一致）；
+- `data/index` 不入 git，避免把模型相关产物提交进去。
+
+## 分块诊断
+
+只读诊断当前索引的 chunk 质量：
+
+```bash
+python -m rag.diagnostics
+python -m rag.diagnostics --json
+```
+
+统计字符/token 长度分布、句末标点、标题开头/重复标题、跨页块、空 section_path、
+纯图片块、前置元数据类、表格类、重复块，并打印最小块/前置元数据示例。
+详细的分块优化分析与方案见 [项目优化清单.md](项目优化清单.md) 第 6 节。
+
+## 规模扩展
+
+- 当前 547 chunks：numpy 余弦足够；
+- 1 万+：换 FAISS（本地、快）或 Chroma/Qdrant（元数据过滤/增量）；
+- 查询时每次加载 0.6B 模型约几秒；高频查询可做常驻服务或缓存 query embedding；
+- 嵌入模型/索引版本应写入 manifest，重建时据此判断。
+
+## 已知检索质量问题
+
+当前检索结果中，首页元数据/引用格式 chunk 会高分混入（例如
+“多智能体系统有哪些安全防护技术？” 的第 2 名是中图分类号/引用格式）。
+根因、复现和优化 backlog 见 [项目优化清单.md](项目优化清单.md)，暂不实施。
