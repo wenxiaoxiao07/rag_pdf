@@ -1,0 +1,102 @@
+"""FastAPI 应用工厂与 uvicorn 入口。
+
+启动：
+    uvicorn server.main:app --host 127.0.0.1 --port 8000
+    # 或
+    python -m server
+"""
+
+from __future__ import annotations
+
+import logging
+from contextlib import asynccontextmanager
+from types import SimpleNamespace
+
+import uvicorn
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from server.adapters.memory_queue import MemoryTaskQueue
+from server.adapters.rag_unit import RagAnswerUnit
+from server.adapters.sqlite_store import SQLiteStore
+from server.api.routes import router
+from server.api.security import InMemoryRateLimiter
+from server.config import Settings
+from server.services.scheduler import Scheduler
+from server.services.worker import Worker
+
+logger = logging.getLogger(__name__)
+
+
+def create_app(
+    settings: Settings | None = None,
+    *,
+    store=None,
+    queue=None,
+    answer_unit=None,
+) -> FastAPI:
+    settings = settings or Settings()
+    store = store or SQLiteStore(settings.db_path)
+    queue = queue or MemoryTaskQueue()
+    answer_unit = answer_unit or RagAnswerUnit(settings.index_dir)
+    scheduler = Scheduler(store, queue)
+    worker = Worker(store, queue, answer_unit, poll_seconds=settings.worker_poll_seconds)
+
+    container = SimpleNamespace(
+        settings=settings,
+        store=store,
+        queue=queue,
+        answer_unit=answer_unit,
+        scheduler=scheduler,
+        worker=worker,
+        rate_limiter=InMemoryRateLimiter(settings.rate_limit_per_minute),
+    )
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        if settings.start_worker:
+            recovered = store.recover_incomplete_runs()
+            if recovered:
+                logger.warning("recovered %s incomplete runs", len(recovered))
+            for task in recovered:
+                queue.put(task)
+            worker.start()
+        try:
+            yield
+        finally:
+            worker.stop()
+
+    app = FastAPI(
+        title="RAG Assistant API",
+        version="0.1.0",
+        description="PDF 知识库 RAG：命令提交、SSE 事件、状态快照。",
+        lifespan=lifespan,
+    )
+    app.state.container = container
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.cors_origins,
+        allow_credentials=False,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+    app.include_router(router)
+    return app
+
+
+app = create_app()
+
+
+def run() -> None:
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    settings = Settings()
+    uvicorn.run(
+        "server.main:app",
+        host=settings.host,
+        port=settings.port,
+        reload=False,
+    )
+
+
+if __name__ == "__main__":
+    run()

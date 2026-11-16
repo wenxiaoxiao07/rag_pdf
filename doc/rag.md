@@ -111,7 +111,11 @@ python -m rag.query "大模型 渗透测试" --top-k 3 --json
 
 ## 答案生成
 
+核心逻辑在 `rag/answer_service.py`（`answer_question`）；CLI（`rag/answer.py`）和后端 worker
+（`server/adapters/rag_unit.py`）共用同一份逻辑。
+
 `rag/answer.py`：检索 top-k chunks → 组装带 `chunkId` 的上下文 → 调用 LLM → 输出答案 + 来源。
+后端 API/SSE 见 [backend.md](backend.md)。
 
 ### 三种 provider
 

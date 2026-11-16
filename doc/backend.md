@@ -1,0 +1,164 @@
+# 后端架构（前后端分离 MVP）
+
+目标：把 RAG 能力包装成可测试、可替换的后端服务，web / 调度 / 执行解耦。
+
+## 目录与分层
+
+```text
+server/
+├── domain/          领域模型 + 端口协议（不依赖 FastAPI/SQLite/rag）
+│   ├── models.py    Session / Run / Event / Task / AnswerResult
+│   └── ports.py     Store / TaskQueue / AnswerUnit 协议
+├── adapters/        可替换实现
+│   ├── sqlite_store.py   SQLite：会话、run、命令幂等、事件日志、快照
+│   ├── memory_queue.py   进程内任务队列（后续换 Redis/Celery）
+│   └── rag_unit.py       唯一直接依赖 rag 包的执行器适配
+├── services/
+│   ├── scheduler.py  命令校验、幂等、会话状态机、入队
+│   └── worker.py     消费任务、执行 AnswerUnit、写结果、发事件
+├── api/
+│   ├── schemas.py    Pydantic 请求模型
+│   ├── security.py   简单内存限流
+│   └── routes.py     POST 命令 / 快照 / SSE / run / health
+├── main.py           create_app() + uvicorn 入口
+└── tests/            FakeAnswerUnit 驱动的 API 测试
+```
+
+关键点：
+
+- `services` 只依赖 `domain/ports.py`，不 import FastAPI、SQLite、rag；
+- 只有 `adapters/rag_unit.py` import `rag.*`；
+- 测试通过 `create_app(..., answer_unit=FakeAnswerUnit())` 注入假执行器，不加载 embedding/LLM；
+- 后续换 Postgres / Redis 只改 adapters，不动调度/worker/API。
+
+## API
+
+### 创建会话
+
+```bash
+curl -s -X POST http://127.0.0.1:8000/api/v1/sessions \
+  -H 'Content-Type: application/json' -H 'X-User-Id: u1' -d '{}'
+```
+
+### 提交 / 控制命令
+
+```bash
+# 提交查询
+curl -s -X POST http://127.0.0.1:8000/api/v1/sessions/<sid>/commands \
+  -H 'Content-Type: application/json' -H 'X-User-Id: u1' \
+  -d '{"command_id":"c1","type":"submit_query","payload":{"query":"多智能体系统有哪些安全防护技术？","top_k":6}}'
+
+# 取消
+curl -s -X POST http://127.0.0.1:8000/api/v1/sessions/<sid>/commands \
+  -H 'Content-Type: application/json' -H 'X-User-Id: u1' \
+  -d '{"command_id":"c2","type":"cancel_run","payload":{"run_id":"<run_id>"}}'
+```
+
+- 提交返回 `202 + {command_id, run_id, status}`；
+- `command_id` 幂等，重复提交返回同一 run（status 取当前 run 状态）；
+- 同一会话同时只允许一个 active run，冲突返回 409。
+
+### 快照
+
+```bash
+curl -s http://127.0.0.1:8000/api/v1/sessions/<sid>/snapshot -H 'X-User-Id: u1'
+```
+
+返回：
+
+```json
+{
+  "session": {"id": "...", "status": "idle", "active_run_id": null, "last_seq": 8},
+  "messages": [{"role": "user"}, {"role": "assistant"}],
+  "active_run": null,
+  "runs": [],
+  "last_seq": 8
+}
+```
+
+### SSE 事件流
+
+```bash
+curl -N 'http://127.0.0.1:8000/api/v1/sessions/<sid>/events?after=0&user_id=u1'
+```
+
+- 每行事件：`id: <seq>` + `data: <JSON>`；
+- 断线重连带 `Last-Event-ID` 或 `?after=<last_seq>`；
+- 事件类型：
+  - `run.queued`
+  - `run.started`
+  - `retrieval.completed`
+  - `answer.completed`
+  - `run.cancelling`
+  - `run.cancelled`
+  - `run.failed`
+- `EventSource` 不能自定义 header，MVP 用 `?user_id=` 作为开发期身份；真实部署应换成同站 Cookie 或短时效 stream token。
+
+### Run / Health
+
+```bash
+curl -s http://127.0.0.1:8000/api/v1/runs/<run_id> -H 'X-User-Id: u1'
+curl -s http://127.0.0.1:8000/api/v1/health
+```
+
+OpenAPI 文档：`http://127.0.0.1:8000/docs`。
+
+## 启动
+
+```bash
+# 默认 LLM provider 是 echo（不接生成模型，验证链路）
+uvicorn server.main:app --host 127.0.0.1 --port 8000
+
+# 接本地生成模型
+RAG_LLM_BACKEND=local \
+RAG_LLM_MODEL_PATH=/home/user/data/2025/wen/Pre_Models/Qwen3_1.7B \
+uvicorn server.main:app --host 127.0.0.1 --port 8000
+
+# 接 OpenAI 兼容服务
+RAG_LLM_BACKEND=openai \
+RAG_LLM_BASE_URL=http://127.0.0.1:8000/v1 \
+RAG_LLM_MODEL=Qwen3-8B \
+uvicorn server.main:app --host 127.0.0.1 --port 8001
+```
+
+也可以用 `python -m server`。注意：`uvicorn` 和 RAG 的 LLM 服务不要占用同一个端口（示例里 RAG 服务用 8001）。
+
+## 测试
+
+```bash
+python -m unittest discover -s server/tests -v
+```
+
+测试使用 `FakeAnswerUnit`，不加载 embedding/LLM，覆盖：
+
+- 提交 → worker → completed；
+- 快照一致性；
+- command_id 幂等；
+- 跨用户 403；
+- queued run 取消；
+- health。
+
+SSE 可以手工用 `curl -N` 验证，或用 `TestClient.stream`。
+
+## 存储与队列
+
+- `data/server.sqlite3`：会话/run/事件/命令幂等（已加入 `.gitignore`）；
+- `MemoryTaskQueue`：进程内 `queue.Queue`；
+- `Worker`：daemon 线程，启动时恢复未完成的 run；
+- 后续水平扩展：实现 `Store` 的 Postgres 版本 + `TaskQueue` 的 Redis/Celery 版本，services 不用改。
+
+## 当前限制（MVP）
+
+- 一个会话同时只允许一个 active run（409），暂不支持排队多轮；
+- 还没有 token 级流式输出；SSE 先推 `retrieval.completed` + 最终 `answer.completed`；
+- 运行中取消是协作式的：worker 在检索后/生成后检查；本地生成模型无法中途逐 token 中断；
+- 鉴权是开发期 `X-User-Id`，限流是进程内内存版；
+- 单 worker、单进程；多 worker 需要 Postgres/Redis 与任务租约；
+- 还没有多轮对话、答案评测、人工审批。
+
+## 下一步
+
+1. LLM `stream_chat` + SSE `llm.token`（按批发送），前端增量渲染；
+2. Postgres Store + Redis Stream 队列/事件，worker 水平扩展；
+3. 前端页面：会话列表、消息流、sources 面板、取消按钮、断线重连；
+4. 多轮会话与 Agent 多步工作流；复杂后再考虑 Temporal。

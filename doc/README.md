@@ -11,6 +11,8 @@
   PentestGPT、基于AI、多智能体系统、大语言模型驱动、王闪闪、自动化综述、人工智能大模型。
 - RAG 索引/查询/答案生成代码已实现：`rag/`；Qwen3-Embedding-0.6B 已接入，
   生成模型通过 `echo` / `openai` / `local` provider 配置（生成模型待填写）。
+- 后端 API 已实现：`server/`，POST 命令 + SSE 事件 + 快照 + SQLite/内存队列；
+  分层为 domain/adapters/services/api，测试用 FakeAnswerUnit。
 - 结论：**可以开始 RAG 索引**；剩余少量非阻塞噪声见 [chunking_and_quality.md](chunking_and_quality.md)。
 
 ## 文档索引
@@ -23,6 +25,7 @@
 | [chunking_and_quality.md](chunking_and_quality.md) | chunker v6、chunk.json 结构、质量审计、已知噪声 |
 | [scalability.md](scalability.md) | 数据量增长后的自动化/吞吐/质量方案 |
 | [rag.md](rag.md) | RAG 索引/检索/答案生成：模型占位、建索引、查询、LLM provider |
+| [backend.md](backend.md) | 前后端分离后端：API、SSE、快照、分层与测试 |
 | [项目优化清单.md](项目优化清单.md) | 检索质量噪声、分块优化与后续 backlog（当前暂不实施） |
 | [runbook.md](runbook.md) | 环境、全量重建、sidecar 更新、验证、RAG 准备、git |
 

@@ -1,0 +1,234 @@
+"""后端 API 测试（不加载 embedding/LLM，使用 FakeAnswerUnit）。
+
+运行：
+    python -m unittest discover -s server/tests -v
+"""
+
+from __future__ import annotations
+
+import tempfile
+import time
+import unittest
+from pathlib import Path
+from typing import Any, Callable
+
+from fastapi.testclient import TestClient
+
+from server.config import Settings
+from server.domain.models import AnswerResult
+from server.main import create_app
+
+SOURCE = {
+    "chunkId": "c1",
+    "title": "测试论文",
+    "year": 2025,
+    "section": "1 测试",
+    "section_path": "1 测试",
+    "page_start": 1,
+    "page_end": 1,
+    "score": 0.9,
+    "is_neighbor": False,
+}
+
+
+class FakeAnswerUnit:
+    def __init__(self) -> None:
+        self.calls = 0
+
+    def run(
+        self,
+        query: str,
+        *,
+        top_k: int,
+        paper_id: str,
+        year: int,
+        section: str,
+        neighbors: int,
+        emit: Callable[[str, dict[str, Any]], None],
+        cancel_check: Callable[[], bool],
+    ) -> AnswerResult:
+        self.calls += 1
+        emit(
+            "retrieval.completed",
+            {"retrieved": 1, "neighbors": 0, "context_chars": 10, "sources": [SOURCE]},
+        )
+        return AnswerResult(
+            answer=f"答案：{query} [c1]",
+            citations=["c1"],
+            invalid_citations=[],
+            sources=[SOURCE],
+            provider="fake",
+            model="fake",
+            retrieved=1,
+            context_chars=10,
+        )
+
+
+class ApiTestBase(unittest.TestCase):
+    start_worker = True
+
+    def setUp(self) -> None:
+        self.tmp = tempfile.TemporaryDirectory()
+        root = Path(self.tmp.name)
+        self.settings = Settings(
+            db_path=root / "test.sqlite3",
+            index_dir=root / "index",
+            start_worker=self.start_worker,
+            worker_poll_seconds=0.02,
+            sse_poll_seconds=0.02,
+            rate_limit_per_minute=0,
+            cors_origins=["*"],
+        )
+        self.answer = FakeAnswerUnit()
+        self.app = create_app(self.settings, answer_unit=self.answer)
+        self.client = TestClient(self.app)
+        self.client.__enter__()
+        self.headers = {"X-User-Id": "u1"}
+
+    def tearDown(self) -> None:
+        self.client.__exit__(None, None, None)
+        self.tmp.cleanup()
+
+    def create_session(self, user: str = "u1") -> str:
+        response = self.client.post(
+            "/api/v1/sessions",
+            json={},
+            headers={"X-User-Id": user},
+        )
+        self.assertEqual(response.status_code, 200, response.text)
+        return response.json()["id"]
+
+    def submit(self, session_id: str, command_id: str = "cmd-1", query: str = "测试问题") -> dict:
+        response = self.client.post(
+            f"/api/v1/sessions/{session_id}/commands",
+            json={
+                "command_id": command_id,
+                "type": "submit_query",
+                "payload": {"query": query, "top_k": 3},
+            },
+            headers=self.headers,
+        )
+        self.assertEqual(response.status_code, 202, response.text)
+        return response.json()
+
+    def wait_run(self, run_id: str, timeout: float = 5.0) -> dict:
+        deadline = time.time() + timeout
+        while time.time() < deadline:
+            response = self.client.get(f"/api/v1/runs/{run_id}", headers=self.headers)
+            self.assertEqual(response.status_code, 200, response.text)
+            payload = response.json()
+            if payload["status"] in {"completed", "failed", "cancelled"}:
+                return payload
+            time.sleep(0.02)
+        self.fail(f"run {run_id} did not finish in {timeout}s")
+
+
+class ApiFlowTest(ApiTestBase):
+    def test_submit_completes_and_snapshot_is_consistent(self) -> None:
+        session_id = self.create_session()
+        accepted = self.submit(session_id)
+        run = self.wait_run(accepted["run_id"])
+
+        self.assertEqual(run["status"], "completed")
+        self.assertEqual(run["result"]["answer"], "答案：测试问题 [c1]")
+        self.assertEqual(run["result"]["citations"], ["c1"])
+        self.assertEqual(self.answer.calls, 1)
+
+        snapshot = self.client.get(
+            f"/api/v1/sessions/{session_id}/snapshot", headers=self.headers
+        ).json()
+        self.assertIsNone(snapshot["active_run"])
+        self.assertEqual(snapshot["session"]["status"], "idle")
+        self.assertEqual([message["role"] for message in snapshot["messages"]], ["user", "assistant"])
+        self.assertGreater(snapshot["last_seq"], 0)
+
+        events = self.app.state.container.store.list_events(session_id)
+        types = [event.type for event in events]
+        self.assertIn("run.queued", types)
+        self.assertIn("run.started", types)
+        self.assertIn("retrieval.completed", types)
+        self.assertIn("answer.completed", types)
+
+    def test_command_id_is_idempotent(self) -> None:
+        session_id = self.create_session()
+        first = self.submit(session_id, command_id="same")
+        second = self.submit(session_id, command_id="same")
+        self.assertEqual(first["run_id"], second["run_id"])
+        self.wait_run(first["run_id"])
+
+    def test_sse_replays_events(self) -> None:
+        session_id = self.create_session()
+        accepted = self.submit(session_id)
+        self.wait_run(accepted["run_id"])
+
+        lines: list[str] = []
+        with self.client.stream(
+            "GET",
+            f"/api/v1/sessions/{session_id}/events?after=0",
+            headers=self.headers,
+        ) as response:
+            self.assertEqual(response.status_code, 200)
+            self.assertIn("text/event-stream", response.headers["content-type"])
+            for line in response.iter_lines():
+                if not line:
+                    continue
+                lines.append(line)
+                if "answer.completed" in line:
+                    break
+        self.assertTrue(any(line.startswith("id: ") for line in lines))
+        self.assertTrue(any("retrieval.completed" in line for line in lines))
+        self.assertTrue(any("answer.completed" in line for line in lines))
+
+    def test_forbidden_for_other_user(self) -> None:
+        session_id = self.create_session(user="u1")
+        response = self.client.post(
+            f"/api/v1/sessions/{session_id}/commands",
+            json={
+                "command_id": "cmd-x",
+                "type": "submit_query",
+                "payload": {"query": "x"},
+            },
+            headers={"X-User-Id": "u2"},
+        )
+        self.assertEqual(response.status_code, 403, response.text)
+
+    def test_health(self) -> None:
+        response = self.client.get("/api/v1/health")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["status"], "ok")
+
+
+class QueuedCancelTest(ApiTestBase):
+    start_worker = False
+
+    def test_cancel_queued_run(self) -> None:
+        session_id = self.create_session()
+        accepted = self.submit(session_id)
+        run_id = accepted["run_id"]
+
+        queued = self.client.get(f"/api/v1/runs/{run_id}", headers=self.headers).json()
+        self.assertEqual(queued["status"], "queued")
+
+        response = self.client.post(
+            f"/api/v1/sessions/{session_id}/commands",
+            json={
+                "command_id": "cancel-1",
+                "type": "cancel_run",
+                "payload": {"run_id": run_id},
+            },
+            headers=self.headers,
+        )
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json()["status"], "cancelled")
+
+        run = self.client.get(f"/api/v1/runs/{run_id}", headers=self.headers).json()
+        self.assertEqual(run["status"], "cancelled")
+        snapshot = self.client.get(
+            f"/api/v1/sessions/{session_id}/snapshot", headers=self.headers
+        ).json()
+        self.assertIsNone(snapshot["active_run"])
+        self.assertEqual(snapshot["session"]["status"], "idle")
+
+
+if __name__ == "__main__":
+    unittest.main()

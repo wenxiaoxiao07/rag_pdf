@@ -1,0 +1,102 @@
+"""RAG 执行器适配层：把 rag 库包装成 AnswerUnit 端口。
+
+这是 server 唯一直接依赖 rag 包的模块；替换成其他执行器不影响调度/worker。
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any, Callable
+
+from rag import config as rag_config
+from rag.answer_service import answer_question
+from rag.llm import build_llm_client
+from rag.retriever import Retriever
+
+from server.domain.models import AnswerResult
+
+
+class RagAnswerUnit:
+    def __init__(
+        self,
+        index_dir: str | Path,
+        *,
+        provider: str | None = None,
+        model: str | None = None,
+        model_path: str | None = None,
+        base_url: str | None = None,
+        api_key: str | None = None,
+        device: str | None = None,
+        max_tokens: int | None = None,
+        enable_thinking: bool | None = None,
+    ) -> None:
+        self.index_dir = Path(index_dir)
+        self.provider = provider or rag_config.LLM_BACKEND
+        self.model = model if model is not None else rag_config.LLM_MODEL
+        self.model_path = model_path if model_path is not None else rag_config.LLM_MODEL_PATH
+        self.base_url = base_url if base_url is not None else rag_config.LLM_BASE_URL
+        self.api_key = api_key if api_key is not None else rag_config.LLM_API_KEY
+        self.device = device or rag_config.DEVICE
+        self.max_tokens = max_tokens or rag_config.LLM_MAX_TOKENS
+        self.enable_thinking = (
+            rag_config.LLM_ENABLE_THINKING if enable_thinking is None else enable_thinking
+        )
+        self._retriever: Retriever | None = None
+        self._llm = None
+
+    def _ensure(self) -> None:
+        if self._retriever is None:
+            self._retriever = Retriever(str(self.index_dir))
+        if self._llm is None:
+            self._llm = build_llm_client(
+                self.provider,
+                base_url=self.base_url,
+                api_key=self.api_key,
+                model=self.model,
+                model_path=self.model_path,
+                device=self.device,
+                max_tokens=self.max_tokens,
+                enable_thinking=self.enable_thinking,
+            )
+
+    def run(
+        self,
+        query: str,
+        *,
+        top_k: int,
+        paper_id: str,
+        year: int,
+        section: str,
+        neighbors: int,
+        emit: Callable[[str, dict[str, Any]], None],
+        cancel_check: Callable[[], bool],
+    ) -> AnswerResult:
+        self._ensure()
+        assert self._retriever is not None
+        assert self._llm is not None
+        result = answer_question(
+            self._retriever,
+            self._llm,
+            query,
+            top_k=top_k,
+            paper_id=paper_id,
+            year=year,
+            section=section,
+            neighbors=neighbors,
+            max_context_chars=rag_config.ANSWER_MAX_CONTEXT_CHARS,
+            temperature=rag_config.LLM_TEMPERATURE,
+            max_tokens=self.max_tokens,
+            emit=emit,
+            cancel_check=cancel_check,
+        )
+        return AnswerResult(
+            answer=result.answer,
+            citations=result.citations,
+            invalid_citations=result.invalid_citations,
+            sources=result.sources,
+            provider=result.provider,
+            model=result.model,
+            context=result.context,
+            retrieved=result.retrieved,
+            context_chars=result.context_chars,
+        )

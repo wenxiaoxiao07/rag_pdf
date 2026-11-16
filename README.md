@@ -21,6 +21,7 @@
 | 扫描件 OCR | 3 篇成功 |
 | RAG 索引/查询 | `rag/` 已实现，Qwen3-Embedding-0.6B 已接入 |
 | 答案生成 | `rag/answer.py` 已实现（echo/openai/local），生成模型待配置 |
+| 后端 API | `server/` 已实现：POST 命令 + SSE + 快照 + SQLite/内存队列 |
 
 详细审计见 [`doc/chunking_and_quality.md`](doc/chunking_and_quality.md)。
 
@@ -72,6 +73,27 @@ RAG_LLM_MODEL=Qwen3-8B python -m rag.answer "多智能体系统有哪些安全�
 
 没有生成模型时 `--provider echo` 也能跑通；真实模型路径/接口见 [`doc/rag.md`](doc/rag.md)。
 
+## 后端 API
+
+```bash
+# 默认 echo 生成，先验证 API/SSE 链路
+uvicorn server.main:app --host 127.0.0.1 --port 8000
+
+# 接本地生成模型
+RAG_LLM_BACKEND=local \
+RAG_LLM_MODEL_PATH=/home/user/data/2025/wen/Pre_Models/Qwen3_1.7B \
+uvicorn server.main:app --host 127.0.0.1 --port 8000
+```
+
+- `POST /api/v1/sessions`
+- `POST /api/v1/sessions/{id}/commands`（`submit_query` / `cancel_run`）
+- `GET /api/v1/sessions/{id}/snapshot`
+- `GET /api/v1/sessions/{id}/events`（SSE）
+- `GET /api/v1/runs/{run_id}`、`GET /api/v1/health`
+- OpenAPI：`http://127.0.0.1:8000/docs`
+
+详细契约、事件类型和测试见 [`doc/backend.md`](doc/backend.md)。
+
 ## 目录
 
 ```text
@@ -81,6 +103,7 @@ doc/                  项目文档
 deploy/               安装/运行脚本与部署说明
 eval/                 批量评测脚本（产物在 eval/work，不是正式数据）
 rag/                  RAG 索引/检索/答案生成（build_index / query / answer / diagnostics）
+server/               后端 API（domain/adapters/services/api + tests）
 utils/read_utils/     解析、元数据、切块核心代码
 ```
 
@@ -92,6 +115,7 @@ utils/read_utils/     解析、元数据、切块核心代码
 - [`doc/chunking_and_quality.md`](doc/chunking_and_quality.md)：切块规则、质量审计、已知噪声
 - [`doc/scalability.md`](doc/scalability.md)：数据量增长后的自动化方案
 - [`doc/rag.md`](doc/rag.md)：RAG 索引/检索、模型占位、建索引、查询
+- [`doc/backend.md`](doc/backend.md)：后端分层、API/SSE/快照、测试
 - [`doc/runbook.md`](doc/runbook.md)：重建、验证、评测、RAG 准备、git
 
 ## 注意
