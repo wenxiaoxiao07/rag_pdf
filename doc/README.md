@@ -19,6 +19,7 @@
 
 | 文档 | 内容 |
 |---|---|
+| [项目状态.md](项目状态.md) | **活文档**：已完成/未完成、当前数据、下一步、更新记录 |
 | [项目产物清单.md](项目产物清单.md) | 产物清单与位置（原始手写版） |
 | [architecture.md](architecture.md) | 模块划分、两步管线、解析回退、缓存策略 |
 | [data_and_metadata.md](data_and_metadata.md) | 目录约定、产物字段、metadata 优先级、sidecar |

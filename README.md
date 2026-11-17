@@ -109,6 +109,7 @@ utils/read_utils/     解析、元数据、切块核心代码
 
 ## 文档
 
+- [`doc/项目状态.md`](doc/项目状态.md)：当前进度、已完成/未完成、更新记录（活文档）
 - [`doc/README.md`](doc/README.md)：文档索引与当前状态
 - [`doc/architecture.md`](doc/architecture.md)：模块、两步管线、回退与缓存
 - [`doc/data_and_metadata.md`](doc/data_and_metadata.md)：目录约定、metadata、sidecar
