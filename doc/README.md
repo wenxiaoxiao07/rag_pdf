@@ -12,7 +12,7 @@
 | [项目状态.md](项目状态.md) | **活文档**：当前数据、已完成/未完成、下一步、更新记录 |
 | [architecture.md](architecture.md) | 模块划分、数据流、解析回退、缓存策略 |
 | [data_and_metadata.md](data_and_metadata.md) | 目录约定、产物清单、metadata 优先级、sidecar |
-| [chunking_and_quality.md](chunking_and_quality.md) | chunker v6、chunk.json 结构、质量审计、已知噪声 |
+| [chunking_and_quality.md](chunking_and_quality.md) | chunker v8、chunk.json 结构、类型标注、质量审计、已知噪声 |
 | [scalability.md](scalability.md) | 数据量增长后的自动化/吞吐/质量方案 |
 | [rag.md](rag.md) | RAG 索引/检索/答案生成：模型配置、建索引、查询、LLM provider |
 | [rag_eval.md](rag_eval.md) | RAG 评测集、别名映射、指标定义与运行方式 |

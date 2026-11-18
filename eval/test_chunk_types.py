@@ -15,7 +15,13 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.dont_write_bytecode = True
 
-from utils.read_utils.chunkers import classify_chunk  # noqa: E402
+from utils.read_utils.chunkers import (  # noqa: E402
+    TextChunk,
+    _clean_chunk_content,
+    _dedupe_leading_headings,
+    _strip_front_matter_lines,
+    classify_chunk,
+)
 
 
 def classify(content: str, *, page: int | None = 1, section: str = "", title: str = ""):
@@ -97,6 +103,46 @@ class ChunkTypeTest(unittest.TestCase):
         self.assertNotEqual(chunk_type, "front_matter")
         self.assertFalse(is_front)
         self.assertIn("front_matter", flags)
+
+
+class CleanupTest(unittest.TestCase):
+    def test_dedupe_leading_headings(self) -> None:
+        text = "## 2.1 技术层面的防御措施\n\n## 2.1.1 加密和认证\n\n正文内容"
+        self.assertEqual(
+            _dedupe_leading_headings(text),
+            "## 2.1.1 加密和认证\n\n正文内容",
+        )
+
+    def test_strip_front_matter_lines(self) -> None:
+        text = "正文第一行\n\n收稿日期：2024-07-12\n\n正文第二行"
+        self.assertEqual(_strip_front_matter_lines(text), "正文第一行\n\n正文第二行")
+
+    def test_clean_body_removes_image_token(self) -> None:
+        chunk = TextChunk(
+            chunk_id="p:p1",
+            paperId="p",
+            chunk_index=0,
+            content="## 1 方法\n\n<!-- image -->\n\n正文内容",
+            page_start=1,
+            section="1 方法",
+            metadata={"chunk_type": "body"},
+        )
+        _clean_chunk_content([chunk])
+        self.assertNotIn("<!-- image -->", chunk.content)
+        self.assertIn("正文内容", chunk.content)
+
+    def test_clean_image_becomes_empty(self) -> None:
+        chunk = TextChunk(
+            chunk_id="p:p1",
+            paperId="p",
+            chunk_index=0,
+            content="<!-- image -->",
+            page_start=1,
+            section="page_1",
+            metadata={"chunk_type": "image"},
+        )
+        _clean_chunk_content([chunk])
+        self.assertEqual(chunk.content, "")
 
 
 if __name__ == "__main__":

@@ -15,7 +15,7 @@ from .models import PaperDocument
 JsonObject = dict[str, Any]
 
 # chunk.json 的结构版本。改了切分/清洗规则就加一，旧缓存会自动重建。
-CHUNKER_VERSION = 7
+CHUNKER_VERSION = 8
 
 # 块类型：默认检索只应使用 body；其余类型由索引/检索层按策略过滤或降权。
 CHUNK_TYPES = (
@@ -164,9 +164,12 @@ class PageChunker(BaseChunker):
             min_characters=self.min_chunk_characters,
             max_characters=self.max_chunk_characters,
         )
+        # 先按原始内容打标签，再清理混入的图片占位/重复标题/前置行；
+        # 这样“标题+摘要+收稿日期”这类混合块仍能保留正确的主类型。
+        _apply_chunk_types(chunks, paper)
+        _clean_chunk_content(chunks)
         _renumber_chunks(chunks, paper_id)
         _attach_neighbors(chunks)
-        _apply_chunk_types(chunks, paper)
         return chunks
 
 
@@ -430,11 +433,18 @@ def _cache_is_valid(payload: JsonObject | None, markdown_sha256: str) -> bool:
     raw_chunks = payload.get("chunks")
     if not isinstance(raw_chunks, list) or not raw_chunks:
         return False
-    return all(
-        isinstance(item, dict)
-        and 0 < len(str(item.get("content") or "")) <= PageChunker.max_chunk_characters
-        for item in raw_chunks
-    )
+
+    def _valid(item: object) -> bool:
+        if not isinstance(item, dict):
+            return False
+        content = str(item.get("content") or "")
+        metadata = item.get("metadata") or {}
+        # 纯图片块清理后内容为空；它是索引层要排除的审计块，不算非法缓存。
+        if metadata.get("chunk_type") == "image" and not content:
+            return True
+        return 0 < len(content) <= PageChunker.max_chunk_characters
+
+    return all(_valid(item) for item in raw_chunks)
 
 
 def _paper_summary(paper: PaperDocument) -> JsonObject:
@@ -968,6 +978,92 @@ def _apply_chunk_types(chunks: list[TextChunk], paper: PaperDocument) -> None:
         chunk.metadata["chunk_type"] = chunk_type
         chunk.metadata["is_front_matter"] = is_front_matter
         chunk.metadata["chunk_flags"] = flags
+
+
+def _collapse_blank_lines(text: str) -> str:
+    """把 3 行以上连续空行压缩成 1 个空行。"""
+
+    return re.sub(r"\n{3,}", "\n\n", text)
+
+
+def _dedupe_leading_headings(text: str) -> str:
+    """合并块首连续的多级标题，只保留最近的叶子标题。
+
+    例如：
+
+        ## 2.1 技术层面的防御措施
+        ## 2.1.1 加密和认证
+        正文……
+
+    只保留 `## 2.1.1 加密和认证`。完整层级仍保存在 `metadata.section_path`，
+    所以不会丢失章节上下文。
+    """
+
+    lines = text.splitlines()
+    first = next((index for index, line in enumerate(lines) if line.strip()), None)
+    if first is None or _parse_heading(lines[first].strip()) is None:
+        return text
+
+    heading_indexes: list[int] = []
+    index = first
+    while index < len(lines):
+        stripped = lines[index].strip()
+        if not stripped:
+            # 跳过空行，看下一个非空行是否还是标题。
+            lookahead = index + 1
+            while lookahead < len(lines) and not lines[lookahead].strip():
+                lookahead += 1
+            if lookahead < len(lines) and _parse_heading(lines[lookahead].strip()) is not None:
+                index = lookahead
+                continue
+            break
+        if _parse_heading(stripped) is None:
+            break
+        heading_indexes.append(index)
+        index += 1
+
+    if len(heading_indexes) <= 1:
+        return text
+
+    # 保留最后一个标题（最接近正文的叶子标题），删除前面重复的父标题。
+    remove = set(heading_indexes[:-1])
+    kept = [line for line_index, line in enumerate(lines) if line_index not in remove]
+    return _collapse_blank_lines("\n".join(kept)).strip()
+
+
+def _strip_front_matter_lines(text: str) -> str:
+    """删除混在正文/标题块里的前置元数据行（收稿日期/基金/作者简介等）。"""
+
+    kept = [
+        line
+        for line in text.splitlines()
+        if not _FRONT_MATTER_PATTERN.match(line)
+    ]
+    return _collapse_blank_lines("\n".join(kept)).strip()
+
+
+def _clean_chunk_content(chunks: list[TextChunk]) -> None:
+    """清理块内容中的图片占位、重复标题和混入的前置元数据行。
+
+    - `image` 块：清空内容（索引层会排除，保留块用于审计/ID 稳定）；
+    - `front_matter`/`back_matter`：保留原内容，索引层整块排除；
+    - 其它类型：删除 `<!-- image -->`、块首重复标题、前置元数据行。
+    """
+
+    for chunk in chunks:
+        chunk_type = str(chunk.metadata.get("chunk_type") or "body")
+        if chunk_type == "image":
+            chunk.content = ""
+            continue
+        if chunk_type in {"front_matter", "back_matter"}:
+            continue
+
+        content = _IMAGE_PLACEHOLDER.sub("", chunk.content)
+        content = _dedupe_leading_headings(content)
+        content = _strip_front_matter_lines(content)
+        content = _collapse_blank_lines(content).strip()
+        if content:
+            chunk.content = content
 
 
 def _split_by_page_marker(markdown: str) -> list[JsonObject]:

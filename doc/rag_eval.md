@@ -48,7 +48,7 @@ gold histogram={1:23, 2:13, 3:9, 4:4, 5:2, 6:1}
 multi_chunk=29 max_gold_size=6
 page mismatches=q006,q013,q034
 negative sentinels={N/A:5, N/A（该文未涉及）:3}
-index=547 chunks / 10 papers / dim 1024 / chunker v6
+index=538 chunks / 10 papers / dim 1024 / chunker v8 / index_version=3（源 547，排除 9）
 ```
 
 ## 4. 指标
@@ -128,9 +128,9 @@ eval/rag_results/<run>/
 指标只在 [rag_eval_baseline.md](rag_eval_baseline.md) 维护，本文件不再复制数字。
 该文档由评测脚本生成，包含检索/生成聚合、分类型表现、未命中 query 和负例统计。
 
-> 2026-11-18 P0 第一步：索引升到 `index_version=2`，只增加 `chunk_type` 等元数据，
-> chunk 文本、顺序和 embeddings 均未变化，因此 baseline 指标仍然可比；第二步做索引过滤后
-> 需要重新跑 baseline。
+> 2026-11-18 P0：v7 增加 chunk 类型；v8 清理图片占位/重复标题/前置行，并在索引层排除
+> `front_matter/back_matter/image`（源 547 → 索引 538，`index_version=3`）。
+> 当前 baseline 已用新索引重新跑过；P0 前的 baseline 数字只用于对比。
 
 更新 baseline：
 

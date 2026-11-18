@@ -1,7 +1,7 @@
 {
   "paperId": "多智能体系统安全防护技术研究综述",
   "chunker": "page",
-  "chunker_version": 7,
+  "chunker_version": 8,
   "markdown_sha256": "a4605bd9af380e7d0cd9a53d00c3e57e1c41d36c3a39a355cd68bc136f987aa1",
   "chunks": [
     {
@@ -16,7 +16,7 @@
       "next_chunk_id": "多智能体系统安全防护技术研究综述:p0001:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "智能体系统安全防护技术研究综述",
         "section_level": 1,
         "chunk_type": "title",
@@ -38,7 +38,7 @@
       "next_chunk_id": "多智能体系统安全防护技术研究综述:p0001:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "中图分类号：TP309 文献标志码：A文章编号：1671-1122（2025）07-1138-15",
         "section_level": 1,
         "chunk_type": "front_matter",
@@ -52,7 +52,7 @@
       "chunkId": "多智能体系统安全防护技术研究综述:p0001:s0003",
       "paperId": "多智能体系统安全防护技术研究综述",
       "chunk_index": 2,
-      "content": "## Review of Security Protection Technologies for Multi-Agent Systems\n\nWANG Zhengyang1, LIU Xiaolu1 , SHEN Zhuowei2, WEI Mengli1\n\n(1. School of Mathematics, Southeast University, Nanjing 211189, China; 2. School of Cyber Science and Engineering, Southeast University, Nanjing 211189, China)\n\nAbstract: This study focused on security protection technologies for multi-agent systems, conducting a comprehensive and in-depth exploration from the perspective of threats faced by the system. Firstly, based on the six major characteristics of multi-agent systems ,including openness, heterogeneity, autonomy, collaboration, dynamic adaptability, and emergence, the intrinsic security risks were discussed. The security risks were categorized from three dimensions: attack targets, attack methods, and attacker attributes, with relevant attack methods provided. Secondly, A summary of threat identification methods was given, highlighting the\n\n收稿日期：2025-05-19\n\n基金项目：国家自然科学基金[622303210]\n\n作者简介：汪正阳(2004—)，男，安徽，本科，主要研究方向为多智能体系统、数据安全；刘晓露(1992—)，女，四川，副教授，博 士，主要研究方向为多智能体协调控制；沈卓炜(1974—)，男，江苏，副教授，博士，CCF会员，主要研究方向为高可信分布式软件架 构、工业互联网、车联网及其安全；韦梦立（1993—)，男，江苏，博士研究生，主要研究方向为分布式学习与隐私保护。\n\n通信作者：刘晓露101300566@seu.edu.cn",
+      "content": "## Review of Security Protection Technologies for Multi-Agent Systems\n\nWANG Zhengyang1, LIU Xiaolu1 , SHEN Zhuowei2, WEI Mengli1\n\n(1. School of Mathematics, Southeast University, Nanjing 211189, China; 2. School of Cyber Science and Engineering, Southeast University, Nanjing 211189, China)\n\nAbstract: This study focused on security protection technologies for multi-agent systems, conducting a comprehensive and in-depth exploration from the perspective of threats faced by the system. Firstly, based on the six major characteristics of multi-agent systems ,including openness, heterogeneity, autonomy, collaboration, dynamic adaptability, and emergence, the intrinsic security risks were discussed. The security risks were categorized from three dimensions: attack targets, attack methods, and attacker attributes, with relevant attack methods provided. Secondly, A summary of threat identification methods was given, highlighting the",
       "page_start": 1,
       "page_end": 1,
       "section": "Review of Security Protection Technologies for Multi-Agent Systems",
@@ -60,7 +60,7 @@
       "next_chunk_id": "多智能体系统安全防护技术研究综述:p0002:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "Review of Security Protection Technologies for Multi-Agent Systems",
         "section_level": 1,
         "chunk_type": "title",
@@ -83,7 +83,7 @@
       "next_chunk_id": "多智能体系统安全防护技术研究综述:p0002:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "0引言",
         "section_level": 1,
         "chunk_type": "body",
@@ -103,7 +103,7 @@
       "next_chunk_id": "多智能体系统安全防护技术研究综述:p0002:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "0引言",
         "section_level": 1,
         "chunk_type": "body",
@@ -115,7 +115,7 @@
       "chunkId": "多智能体系统安全防护技术研究综述:p0002:s0003",
       "paperId": "多智能体系统安全防护技术研究综述",
       "chunk_index": 5,
-      "content": "## 1相关工作\n\n## 1.1 多智能体系统基础协议\n\n自分布式人工智能技术萌芽开始，MAS的安全架 构设计便得到了学术界的持续关注。自2002年以来， FIPA(The Foundation for Intelligent Physical Agents)便 预见性地颁布了 ACL（Agent Communication Language） 消息结构规范[8]、抽象架构规范[9]与Agent管理规范[10] 3个核心规范，为构建可信交互环境奠定了制度基础。 ACL消息结构规范为异构智能体系统间的通信提供了 通用的消息结构框架，规定了必选参数，在其引文里 定义了22种标准通信行为，确保不同厂商开发的智能 体能够相互理解和交换信息。抽象架构规范为多代理 系统开发提供了概念性框架，将智能系统分为应用、 智能体、通信和传输4层，定义了消息传输服务的抽 象接口，提供了MAS开发的完整方法论。Agent管理 规范确定了标准管理接口，确立了联邦架构，规范了 生命周期控制和平台的互操作性，提出了智能体身份 验证和访问控制的基本机制，确定了基本的安全框架。 以上3个规范共同构成了多智能体技术的基础，其创\n\n新之处在于将分布式计算、面向对象设计与人工智能 技术系统化地结合起来，为后来更复杂的自主系统发 展奠定了基础。",
+      "content": "## 1.1 多智能体系统基础协议\n\n自分布式人工智能技术萌芽开始，MAS的安全架 构设计便得到了学术界的持续关注。自2002年以来， FIPA(The Foundation for Intelligent Physical Agents)便 预见性地颁布了 ACL（Agent Communication Language） 消息结构规范[8]、抽象架构规范[9]与Agent管理规范[10] 3个核心规范，为构建可信交互环境奠定了制度基础。 ACL消息结构规范为异构智能体系统间的通信提供了 通用的消息结构框架，规定了必选参数，在其引文里 定义了22种标准通信行为，确保不同厂商开发的智能 体能够相互理解和交换信息。抽象架构规范为多代理 系统开发提供了概念性框架，将智能系统分为应用、 智能体、通信和传输4层，定义了消息传输服务的抽 象接口，提供了MAS开发的完整方法论。Agent管理 规范确定了标准管理接口，确立了联邦架构，规范了 生命周期控制和平台的互操作性，提出了智能体身份 验证和访问控制的基本机制，确定了基本的安全框架。 以上3个规范共同构成了多智能体技术的基础，其创\n\n新之处在于将分布式计算、面向对象设计与人工智能 技术系统化地结合起来，为后来更复杂的自主系统发 展奠定了基础。",
       "page_start": 2,
       "page_end": 3,
       "section": "1.1 多智能体系统基础协议",
@@ -123,7 +123,7 @@
       "next_chunk_id": "多智能体系统安全防护技术研究综述:p0003:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "1相关工作 > 1.1 多智能体系统基础协议",
         "section_level": 2,
         "chunk_type": "body",
@@ -135,7 +135,7 @@
       "chunkId": "多智能体系统安全防护技术研究综述:p0003:s0001",
       "paperId": "多智能体系统安全防护技术研究综述",
       "chunk_index": 6,
-      "content": "## 1.2 安全风险的特性\n\n没有绝对的安全，也无法完全阻止或预测所有的 风险。除了因认识不足和管理不善引发的安全问题外， MAS的安全威胁主要源于其内在属性与运行特征的双 重矛盾。一是MAS具有开放性、异构性、自治性、协 同性、动态适应性和涌现性等固有特性，这些特性使 多智能体具备了很多优点，但因伴生效应也引起了一 系列内生安全风险[11]，成为无法完全避免的缺点，其 相互关系如图1所示。二是安全性需要在性能和消耗 之间权衡，复杂的防御机制往往难以推广。\n\n图1多智能体系统特性、优点和缺点\n\n<!-- image -->\n\n文献[12-16]系统地研究了多智能体的安全风险 和可能的攻击方式，由于各文献的关注角度不同，导 致威胁和攻击方式的表述较为繁复。为避免研究者陷 入概念陷阱，本文从攻击目标、攻击方式和攻击者的 属性3个维度，对多智能体面临的安全风险进行了简 单分类，并列出了常见的攻击方式，具体分类如表1 所示。",
+      "content": "## 1.2 安全风险的特性\n\n没有绝对的安全，也无法完全阻止或预测所有的 风险。除了因认识不足和管理不善引发的安全问题外， MAS的安全威胁主要源于其内在属性与运行特征的双 重矛盾。一是MAS具有开放性、异构性、自治性、协 同性、动态适应性和涌现性等固有特性，这些特性使 多智能体具备了很多优点，但因伴生效应也引起了一 系列内生安全风险[11]，成为无法完全避免的缺点，其 相互关系如图1所示。二是安全性需要在性能和消耗 之间权衡，复杂的防御机制往往难以推广。\n\n图1多智能体系统特性、优点和缺点\n\n文献[12-16]系统地研究了多智能体的安全风险 和可能的攻击方式，由于各文献的关注角度不同，导 致威胁和攻击方式的表述较为繁复。为避免研究者陷 入概念陷阱，本文从攻击目标、攻击方式和攻击者的 属性3个维度，对多智能体面临的安全风险进行了简 单分类，并列出了常见的攻击方式，具体分类如表1 所示。",
       "page_start": 3,
       "page_end": 3,
       "section": "1.2 安全风险的特性",
@@ -143,7 +143,7 @@
       "next_chunk_id": "多智能体系统安全防护技术研究综述:p0003:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "1相关工作 > 1.2 安全风险的特性",
         "section_level": 2,
         "chunk_type": "body",
@@ -165,7 +165,7 @@
       "next_chunk_id": "多智能体系统安全防护技术研究综述:p0003:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "1相关工作 > 1.3 安全威胁的识别方法",
         "section_level": 2,
         "chunk_type": "table",
@@ -187,7 +187,7 @@
       "next_chunk_id": "多智能体系统安全防护技术研究综述:p0003:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "1相关工作 > 1.3 安全威胁的识别方法",
         "section_level": 2,
         "chunk_type": "table",
@@ -209,7 +209,7 @@
       "next_chunk_id": "多智能体系统安全防护技术研究综述:p0004:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2多智能体系统安全防御措施",
         "section_level": 1,
         "chunk_type": "body",
@@ -221,7 +221,7 @@
       "chunkId": "多智能体系统安全防护技术研究综述:p0004:s0001",
       "paperId": "多智能体系统安全防护技术研究综述",
       "chunk_index": 10,
-      "content": "## 2.1技术层面的防御措施\n\n## 2.1.1 加密和认证\n\n加密和认证是保障信息安全的重要手段，加密技术 可以保护通信机密性和数据完整性，而认证系统可以为 系统构建可信的协作环境，抵御外部攻击和内部异常行 为，保障多智能体系统在动态复杂环境中的安全和稳定。",
+      "content": "## 2.1.1 加密和认证\n\n加密和认证是保障信息安全的重要手段，加密技术 可以保护通信机密性和数据完整性，而认证系统可以为 系统构建可信的协作环境，抵御外部攻击和内部异常行 为，保障多智能体系统在动态复杂环境中的安全和稳定。",
       "page_start": 4,
       "page_end": 4,
       "section": "2.1.1 加密和认证",
@@ -229,7 +229,7 @@
       "next_chunk_id": "多智能体系统安全防护技术研究综述:p0004:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2.1技术层面的防御措施 > 2.1.1 加密和认证",
         "section_level": 3,
         "chunk_type": "body",
@@ -249,7 +249,7 @@
       "next_chunk_id": "多智能体系统安全防护技术研究综述:p0004:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "1）加密技术",
         "section_level": 1,
         "chunk_type": "body",
@@ -269,7 +269,7 @@
       "next_chunk_id": "多智能体系统安全防护技术研究综述:p0005:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "1）加密技术",
         "section_level": 1,
         "chunk_type": "body",
@@ -289,7 +289,7 @@
       "next_chunk_id": "多智能体系统安全防护技术研究综述:p0005:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "1）加密技术",
         "section_level": 1,
         "chunk_type": "table",
@@ -311,7 +311,7 @@
       "next_chunk_id": "多智能体系统安全防护技术研究综述:p0005:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "1）加密技术",
         "section_level": 1,
         "chunk_type": "table",
@@ -333,7 +333,7 @@
       "next_chunk_id": "多智能体系统安全防护技术研究综述:p0006:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2）认证机制",
         "section_level": 1,
         "chunk_type": "body",
@@ -353,7 +353,7 @@
       "next_chunk_id": "多智能体系统安全防护技术研究综述:p0006:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2）认证机制 > 2.1.2 入侵检测与响应",
         "section_level": 3,
         "chunk_type": "body",
@@ -373,7 +373,7 @@
       "next_chunk_id": "多智能体系统安全防护技术研究综述:p0006:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "1）入侵检测",
         "section_level": 1,
         "chunk_type": "body",
@@ -393,7 +393,7 @@
       "next_chunk_id": "多智能体系统安全防护技术研究综述:p0006:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "1）入侵检测",
         "section_level": 1,
         "chunk_type": "body",
@@ -413,7 +413,7 @@
       "next_chunk_id": "多智能体系统安全防护技术研究综述:p0007:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2）响应",
         "section_level": 1,
         "chunk_type": "body",
@@ -433,7 +433,7 @@
       "next_chunk_id": "多智能体系统安全防护技术研究综述:p0007:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2）响应",
         "section_level": 1,
         "chunk_type": "body",
@@ -453,7 +453,7 @@
       "next_chunk_id": "多智能体系统安全防护技术研究综述:p0008:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2）响应 > 2.1.3 信任与信誉管理",
         "section_level": 3,
         "chunk_type": "body",
@@ -473,7 +473,7 @@
       "next_chunk_id": "多智能体系统安全防护技术研究综述:p0008:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2）响应 > 2.1.3 信任与信誉管理",
         "section_level": 3,
         "chunk_type": "body",
@@ -493,7 +493,7 @@
       "next_chunk_id": "多智能体系统安全防护技术研究综述:p0009:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2）响应 > 2.1.3 信任与信誉管理",
         "section_level": 3,
         "chunk_type": "body",
@@ -513,7 +513,7 @@
       "next_chunk_id": "多智能体系统安全防护技术研究综述:p0009:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2）响应 > 2.1.3 信任与信誉管理",
         "section_level": 3,
         "chunk_type": "table",
@@ -527,7 +527,7 @@
       "chunkId": "多智能体系统安全防护技术研究综述:p0009:s0002",
       "paperId": "多智能体系统安全防护技术研究综述",
       "chunk_index": 25,
-      "content": "## 2.2 系统层面的防御措施\n\n## 2.2.1 冗余与容错设计\n\n冗余与容错设计可以有效提升系统可靠性，冗余 是容错的核心，通过冗余资源为代价来换取可靠性， 可以大幅度提升系统的容错性能。多智能体系统的冗 余主要由同类智能体提供，容错则由冗余结构、安全 架构、容错控制算法来实现。容错方法[52]主要分为被 动式、主动式和弹性式3种。被动式方法是传统的容 错技术，包括复制、检测、检查点/重启和恢复、负 载均衡和任务调度。在主动式方法中，系统被预先阻 止达到故障状态，包括监控、预测和抢占。弹性容错 是采用智能学习方法对缺陷进行预测，并通过应用一 些方法来预防/调节缺陷的影响。当前研究集中在冗 余平衡、效能优化、加速响应、跨层级容错协同[53]以 及调和安全与隐私的冲突上[54]。YUAN[55]等人引入 动态耦合增益自适应调节方法，允许不同动力学特性 的智能体（如无人机与地面机器人）自主调整控制参 数，形成隐性冗余，当部分节点失效时，剩余节点通 过增益重组维持包容控制。实验结果显示，在30%节 点随机故障下仍能保持85%的跟踪精度（传统方法仅 52%)。\n\n容错方法主要通过协议设计、控制策略和数学模 型实现，使系统能够在故障或异常情况下仍然保持稳 定。LIU[56]等人在应对篡改传感器测量数据的欺骗攻 击和篡改控制器输出数据的注入攻击组成的混合网络 攻击（Hybrid Cyber Attacks）时，设计了分布式观测器 和控制器，采用概率分布模型描述攻击的随机性，并 从攻击隐蔽性和资源受限约束角度假设攻击强度有 界（基于Euclidean范数约束）。控制器设计通过增益矩 阵调整补偿攻击影响，使系统达成\"有界共识\"（即状 态偏差在有限范围内)，即使在攻击发生时也能保持稳 定运行。该方法使系统对混合攻击免疫，避免攻击导",
+      "content": "## 2.2.1 冗余与容错设计\n\n冗余与容错设计可以有效提升系统可靠性，冗余 是容错的核心，通过冗余资源为代价来换取可靠性， 可以大幅度提升系统的容错性能。多智能体系统的冗 余主要由同类智能体提供，容错则由冗余结构、安全 架构、容错控制算法来实现。容错方法[52]主要分为被 动式、主动式和弹性式3种。被动式方法是传统的容 错技术，包括复制、检测、检查点/重启和恢复、负 载均衡和任务调度。在主动式方法中，系统被预先阻 止达到故障状态，包括监控、预测和抢占。弹性容错 是采用智能学习方法对缺陷进行预测，并通过应用一 些方法来预防/调节缺陷的影响。当前研究集中在冗 余平衡、效能优化、加速响应、跨层级容错协同[53]以 及调和安全与隐私的冲突上[54]。YUAN[55]等人引入 动态耦合增益自适应调节方法，允许不同动力学特性 的智能体（如无人机与地面机器人）自主调整控制参 数，形成隐性冗余，当部分节点失效时，剩余节点通 过增益重组维持包容控制。实验结果显示，在30%节 点随机故障下仍能保持85%的跟踪精度（传统方法仅 52%)。\n\n容错方法主要通过协议设计、控制策略和数学模 型实现，使系统能够在故障或异常情况下仍然保持稳 定。LIU[56]等人在应对篡改传感器测量数据的欺骗攻 击和篡改控制器输出数据的注入攻击组成的混合网络 攻击（Hybrid Cyber Attacks）时，设计了分布式观测器 和控制器，采用概率分布模型描述攻击的随机性，并 从攻击隐蔽性和资源受限约束角度假设攻击强度有 界（基于Euclidean范数约束）。控制器设计通过增益矩 阵调整补偿攻击影响，使系统达成\"有界共识\"（即状 态偏差在有限范围内)，即使在攻击发生时也能保持稳 定运行。该方法使系统对混合攻击免疫，避免攻击导",
       "page_start": 9,
       "page_end": 9,
       "section": "2.2.1 冗余与容错设计",
@@ -535,7 +535,7 @@
       "next_chunk_id": "多智能体系统安全防护技术研究综述:p0010:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2）响应 > 2.2 系统层面的防御措施 > 2.2.1 冗余与容错设计",
         "section_level": 3,
         "chunk_type": "body",
@@ -555,7 +555,7 @@
       "next_chunk_id": "多智能体系统安全防护技术研究综述:p0010:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2）响应 > 2.2 系统层面的防御措施 > 2.2.1 冗余与容错设计",
         "section_level": 3,
         "chunk_type": "table",
@@ -577,7 +577,7 @@
       "next_chunk_id": "多智能体系统安全防护技术研究综述:p0010:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2）响应 > 2.2 系统层面的防御措施 > 2.2.1 冗余与容错设计",
         "section_level": 3,
         "chunk_type": "body",
@@ -597,7 +597,7 @@
       "next_chunk_id": "多智能体系统安全防护技术研究综述:p0011:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2.2.2安全策略与安全审计",
         "section_level": 1,
         "chunk_type": "body",
@@ -609,7 +609,7 @@
       "chunkId": "多智能体系统安全防护技术研究综述:p0011:s0001",
       "paperId": "多智能体系统安全防护技术研究综述",
       "chunk_index": 29,
-      "content": "## 3跨域安全威胁与安全架构演进\n\n## 3.1 跨域安全威胁\n\n跨域安全威胁是指在联网环境中，由于不同安全 域之间的信息交互和资源共享，导致安全风险跨越原 有安全边界，对网络系统、数据、用户等造成威胁的 现象。早期的多智能体系统多为封闭式系统，一般不 与外界直接联网，例如，大企业的内部智能生产线一 般与互联网之间存在物理隔离，受到跨域攻击的可能 较小。随着智能交通、智慧城市、智能家庭建设的全 面推进，多智能体系统已经渗透到人类生活的各个方 面，大量多智能体系统直接与互联网相连，此时，遭 到跨域攻击的可能迅速增加。\n\n随着大型语言模型（Large Language Model，LLM） 技术的快速迭代，特别是MCP（Model Context Protocol) 协议发布之后，LLM直接调用多智能体成为可能，而 人类对提升工作效率的无止境需求，必将催生出完全不 需要人工干预的全自动系统。要实现全无人干预的自动 系统，那么通过语音或文字输入，命令LLM调动各类 生产型智能体来调动工业生产、无人驾驶、智慧交通就 是必然的发展趋势，这在带来便利的同时，也使多智能 体系统面临来自LLM发起的跨域攻击风险，且风险更 难以追溯。\n\n当前，有很多程序员在编程时会借助LLM的帮 助，而LLM在训练阶段就可能遭受过注入攻击或越狱 攻击[62]，自身内部往往存在安全缺陷。在提示词攻击[63] 下，LLM生成的内容很可能包含恶意代码，如果这部 分恶意代码被写入最终程序，就很容易造成实际损失。 另外，当前开源大模型的迭代速度很快，个人就可以\n\n获得并开展针对性训练。单个黑客或小型黑客团体有 可能利用开源大模型训练出专用于攻击的专业大模型， 从而使网络安全乃至多智能体系统安全面临更严峻的 安全挑战。\n\nLIANG[64]等人研究了一种新型对抗性补丁攻击方 法，用于攻击自动驾驶汽车中广泛使用的基于深度神 经网络（Deep Nueral Network，DNN）的视觉对象检 测方法，可降低视觉识别准确性。LU[65]等人提出一种 基于骨干网络的新型对抗攻击方法，通过修改输入图 像以接近Lipschitz常数点（Lipschitz-Constrained Policy， LCP)，导致感知模块中的所有子模型产生错误推断来 降低自动驾驶安全性。LIU[66]等人则利用外部动态磁 场可以操纵扬声器发声这一机理，实现了一种新型磁 注入恶意指令的攻击方法，将常见的扬声器和拾音器 变成了可以利用的物理后门。CHENG[67]等人进一步 开发了一种对抗性语言特征技术来攻击语音识别系统， 该研究开辟了基于语言特征空间的对抗音频攻击新方 向。这类研究大幅降低了通过视频、音频攻击的成本， 提高了攻击的隐蔽性和可持续性。",
+      "content": "## 3.1 跨域安全威胁\n\n跨域安全威胁是指在联网环境中，由于不同安全 域之间的信息交互和资源共享，导致安全风险跨越原 有安全边界，对网络系统、数据、用户等造成威胁的 现象。早期的多智能体系统多为封闭式系统，一般不 与外界直接联网，例如，大企业的内部智能生产线一 般与互联网之间存在物理隔离，受到跨域攻击的可能 较小。随着智能交通、智慧城市、智能家庭建设的全 面推进，多智能体系统已经渗透到人类生活的各个方 面，大量多智能体系统直接与互联网相连，此时，遭 到跨域攻击的可能迅速增加。\n\n随着大型语言模型（Large Language Model，LLM） 技术的快速迭代，特别是MCP（Model Context Protocol) 协议发布之后，LLM直接调用多智能体成为可能，而 人类对提升工作效率的无止境需求，必将催生出完全不 需要人工干预的全自动系统。要实现全无人干预的自动 系统，那么通过语音或文字输入，命令LLM调动各类 生产型智能体来调动工业生产、无人驾驶、智慧交通就 是必然的发展趋势，这在带来便利的同时，也使多智能 体系统面临来自LLM发起的跨域攻击风险，且风险更 难以追溯。\n\n当前，有很多程序员在编程时会借助LLM的帮 助，而LLM在训练阶段就可能遭受过注入攻击或越狱 攻击[62]，自身内部往往存在安全缺陷。在提示词攻击[63] 下，LLM生成的内容很可能包含恶意代码，如果这部 分恶意代码被写入最终程序，就很容易造成实际损失。 另外，当前开源大模型的迭代速度很快，个人就可以\n\n获得并开展针对性训练。单个黑客或小型黑客团体有 可能利用开源大模型训练出专用于攻击的专业大模型， 从而使网络安全乃至多智能体系统安全面临更严峻的 安全挑战。\n\nLIANG[64]等人研究了一种新型对抗性补丁攻击方 法，用于攻击自动驾驶汽车中广泛使用的基于深度神 经网络（Deep Nueral Network，DNN）的视觉对象检 测方法，可降低视觉识别准确性。LU[65]等人提出一种 基于骨干网络的新型对抗攻击方法，通过修改输入图 像以接近Lipschitz常数点（Lipschitz-Constrained Policy， LCP)，导致感知模块中的所有子模型产生错误推断来 降低自动驾驶安全性。LIU[66]等人则利用外部动态磁 场可以操纵扬声器发声这一机理，实现了一种新型磁 注入恶意指令的攻击方法，将常见的扬声器和拾音器 变成了可以利用的物理后门。CHENG[67]等人进一步 开发了一种对抗性语言特征技术来攻击语音识别系统， 该研究开辟了基于语言特征空间的对抗音频攻击新方 向。这类研究大幅降低了通过视频、音频攻击的成本， 提高了攻击的隐蔽性和可持续性。",
       "page_start": 11,
       "page_end": 11,
       "section": "3.1 跨域安全威胁",
@@ -617,7 +617,7 @@
       "next_chunk_id": "多智能体系统安全防护技术研究综述:p0011:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3跨域安全威胁与安全架构演进 > 3.1 跨域安全威胁",
         "section_level": 2,
         "chunk_type": "body",
@@ -637,7 +637,7 @@
       "next_chunk_id": "多智能体系统安全防护技术研究综述:p0012:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3跨域安全威胁与安全架构演进 > 3.1 跨域安全威胁",
         "section_level": 2,
         "chunk_type": "body",
@@ -649,7 +649,7 @@
       "chunkId": "多智能体系统安全防护技术研究综述:p0012:s0001",
       "paperId": "多智能体系统安全防护技术研究综述",
       "chunk_index": 31,
-      "content": "## 3.2多智能体系统安全架构演进\n\n早期基础阶段（1990年—2000年）的多智能体系统 主要应用在工业自动化领域，由于工作环境多为封闭系 统，其安全风险较小，主要任务是保障智能体之间通信 的准确性和可靠性。安全架构主要采用中心化信任模型， 依赖中央权威或可信第三方实现安全控制[68]，通过普通 加密信道防止数据窃听和篡改，适用于封闭环境。随着 多智能体系统应用范围逐步拓展，其安全架构开始进入 分布式共识阶段（2000年—2010年），该阶段的多智能体 系统架构主要采用BFT架构和信任协商框架[69]。随着网 络技术的快速发展，接入多智能体系统的智能体数量迅 速提高，且移动智能体数量显著增多。为提高系统的安 全性和可用性，多智能体系统的安全架构开始进入去中 心化自治阶段（2010年—2020年)，在技术上开始利用 区块链不可篡改性和智能合约[70]自动化执行安全策略。 当前，随着深度学习、神经网络技术的成功应用，多智 能体系统的安全架构开始进入智能协同防御阶段（2020 年至今)，该阶段为避免数据集中泄露风险，多采用分 布式训练全局安全模型的联邦学习安全框架[71]。为提 高应对威胁的响应速度和能力，多采用智能体协同学习 技术来优化防御策略。\n\n随着大模型的发展和多智能体系统规模的迅速扩 展，系统安全架构设计必然要沿着智能化、轻量化、 隐私优先、抗量子加密趋势演进。当前业界将多维安 全措施，组成多层自适应弹性安全架构。第一层安全 措施是智能体接入系统时需通过身份认证，在获得最 小权限时始终保持零信任。第二层安全措施是中间智 能体利用联邦学习等人工智能手段实时分析设备行为 指纹，开展入侵检测和信誉评估，并依据威胁情况自 动触发冗余节点切换。第三层安全措施是采用完全同 态加密（Fully Homomorphic Encryption，FHE）与可信 执行环境（Trusted Execution Environment，TEE）一起\n\n工作，以确保处理中的数据\"可用且不可见\"。确保智 能体间通信安全和数据隐私安全。第四层安全措施是 物理安全，采用自修复硬件模块（如IBM原子级忆阻 器)实现硬件级容错，并通过软件层加密形成深度防御。 融合多维安全措施的自适应弹性多智能体系统架构组 成示意图如图2所示。\n\n图2自适应弹性多智能体安全架构组成示意图\n\n<!-- image -->\n\n在内部工作逻辑上，多智能体系统需要有机协调 传感器数据、入侵检测分析、信誉权重更新、加密策 略调整、冗余资源调度和认证强度适配的动态反馈， 才能最大限度保证系统安全。",
+      "content": "## 3.2多智能体系统安全架构演进\n\n早期基础阶段（1990年—2000年）的多智能体系统 主要应用在工业自动化领域，由于工作环境多为封闭系 统，其安全风险较小，主要任务是保障智能体之间通信 的准确性和可靠性。安全架构主要采用中心化信任模型， 依赖中央权威或可信第三方实现安全控制[68]，通过普通 加密信道防止数据窃听和篡改，适用于封闭环境。随着 多智能体系统应用范围逐步拓展，其安全架构开始进入 分布式共识阶段（2000年—2010年），该阶段的多智能体 系统架构主要采用BFT架构和信任协商框架[69]。随着网 络技术的快速发展，接入多智能体系统的智能体数量迅 速提高，且移动智能体数量显著增多。为提高系统的安 全性和可用性，多智能体系统的安全架构开始进入去中 心化自治阶段（2010年—2020年)，在技术上开始利用 区块链不可篡改性和智能合约[70]自动化执行安全策略。 当前，随着深度学习、神经网络技术的成功应用，多智 能体系统的安全架构开始进入智能协同防御阶段（2020 年至今)，该阶段为避免数据集中泄露风险，多采用分 布式训练全局安全模型的联邦学习安全框架[71]。为提 高应对威胁的响应速度和能力，多采用智能体协同学习 技术来优化防御策略。\n\n随着大模型的发展和多智能体系统规模的迅速扩 展，系统安全架构设计必然要沿着智能化、轻量化、 隐私优先、抗量子加密趋势演进。当前业界将多维安 全措施，组成多层自适应弹性安全架构。第一层安全 措施是智能体接入系统时需通过身份认证，在获得最 小权限时始终保持零信任。第二层安全措施是中间智 能体利用联邦学习等人工智能手段实时分析设备行为 指纹，开展入侵检测和信誉评估，并依据威胁情况自 动触发冗余节点切换。第三层安全措施是采用完全同 态加密（Fully Homomorphic Encryption，FHE）与可信 执行环境（Trusted Execution Environment，TEE）一起\n\n工作，以确保处理中的数据\"可用且不可见\"。确保智 能体间通信安全和数据隐私安全。第四层安全措施是 物理安全，采用自修复硬件模块（如IBM原子级忆阻 器)实现硬件级容错，并通过软件层加密形成深度防御。 融合多维安全措施的自适应弹性多智能体系统架构组 成示意图如图2所示。\n\n图2自适应弹性多智能体安全架构组成示意图\n\n在内部工作逻辑上，多智能体系统需要有机协调 传感器数据、入侵检测分析、信誉权重更新、加密策 略调整、冗余资源调度和认证强度适配的动态反馈， 才能最大限度保证系统安全。",
       "page_start": 12,
       "page_end": 12,
       "section": "3.2多智能体系统安全架构演进",
@@ -657,7 +657,7 @@
       "next_chunk_id": "多智能体系统安全防护技术研究综述:p0012:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3.2多智能体系统安全架构演进",
         "section_level": 1,
         "chunk_type": "body",
@@ -679,7 +679,7 @@
       "next_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "4结束语",
         "section_level": 1,
         "chunk_type": "body",

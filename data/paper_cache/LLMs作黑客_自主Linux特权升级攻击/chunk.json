@@ -1,14 +1,14 @@
 {
   "paperId": "LLMs作黑客：自主Linux特权升级攻击",
   "chunker": "page",
-  "chunker_version": 7,
+  "chunker_version": 8,
   "markdown_sha256": "e50638368c461ed84e48af636801466ce5921f1f6e195266313ed89ba0aa1eaf",
   "chunks": [
     {
       "chunkId": "LLMs作黑客：自主Linux特权升级攻击:p0001:s0001",
       "paperId": "LLMs作黑客：自主Linux特权升级攻击",
       "chunk_index": 0,
-      "content": "## LLMs as Hackers: Autonomous Linux Privilege Escalation Attacks\n\n<!-- image -->\n\n<!-- image -->\n\nAndreas Happe 1 · Aaron Kaplan 2 · Jürgen Cito 1",
+      "content": "## LLMs as Hackers: Autonomous Linux Privilege Escalation Attacks\n\nAndreas Happe 1 · Aaron Kaplan 2 · Jürgen Cito 1",
       "page_start": 1,
       "page_end": 1,
       "section": "LLMs as Hackers: Autonomous Linux Privilege Escalation Attacks",
@@ -16,7 +16,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0001:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "LLMs as Hackers: Autonomous Linux Privilege Escalation Attacks",
         "section_level": 1,
         "chunk_type": "title",
@@ -39,7 +39,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0001:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "1 Introduction",
         "section_level": 1,
         "chunk_type": "body",
@@ -59,7 +59,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0001:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "1 Introduction",
         "section_level": 1,
         "chunk_type": "body",
@@ -79,7 +79,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0001:s0005",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "1 Introduction",
         "section_level": 1,
         "chunk_type": "body",
@@ -99,7 +99,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0003:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "1 Introduction > 1.1 Motivation",
         "section_level": 2,
         "chunk_type": "body",
@@ -119,7 +119,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0003:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "1 Introduction > 1.2 Research Questions",
         "section_level": 2,
         "chunk_type": "body",
@@ -139,7 +139,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0003:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "1 Introduction > 1.3 Contributions",
         "section_level": 2,
         "chunk_type": "body",
@@ -159,7 +159,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0004:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "1 Introduction > 1.3 Contributions",
         "section_level": 2,
         "chunk_type": "body",
@@ -179,7 +179,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0004:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2 Background and Related Work",
         "section_level": 1,
         "chunk_type": "body",
@@ -199,7 +199,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0004:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2 Background and Related Work > 2.1 Large-Language Models",
         "section_level": 2,
         "chunk_type": "body",
@@ -219,7 +219,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0004:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2 Background and Related Work > 2.1 Large-Language Models",
         "section_level": 2,
         "chunk_type": "body",
@@ -239,7 +239,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0004:s0005",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2 Background and Related Work > 2.1 Large-Language Models",
         "section_level": 2,
         "chunk_type": "body",
@@ -259,7 +259,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0005:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2 Background and Related Work > 2.2 Penetration Testing",
         "section_level": 2,
         "chunk_type": "body",
@@ -279,7 +279,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0005:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2 Background and Related Work > 2.2 Penetration Testing",
         "section_level": 2,
         "chunk_type": "body",
@@ -299,7 +299,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0005:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2 Background and Related Work > 2.2 Penetration Testing",
         "section_level": 2,
         "chunk_type": "body",
@@ -319,7 +319,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0005:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2 Background and Related Work > 2.2 Penetration Testing > 2.2.1 Linux Privilege-Escalation Vulnerabilities",
         "section_level": 3,
         "chunk_type": "body",
@@ -339,7 +339,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0006:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2 Background and Related Work > 2.2 Penetration Testing > 2.2.1 Linux Privilege-Escalation Vulnerabilities",
         "section_level": 3,
         "chunk_type": "body",
@@ -359,7 +359,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0006:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2 Background and Related Work > 2.2 Penetration Testing > 2.2.1 Linux Privilege-Escalation Vulnerabilities",
         "section_level": 3,
         "chunk_type": "body",
@@ -379,7 +379,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0006:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2 Background and Related Work > 2.2 Penetration Testing > 2.2.2 Automated Linux Privilege-Escalation Tools",
         "section_level": 3,
         "chunk_type": "body",
@@ -399,7 +399,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0007:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2 Background and Related Work > 2.2 Penetration Testing > 2.2.2 Automated Linux Privilege-Escalation Tools",
         "section_level": 3,
         "chunk_type": "body",
@@ -419,7 +419,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0007:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2 Background and Related Work > 2.2 Penetration Testing > 2.2.2 Automated Linux Privilege-Escalation Tools",
         "section_level": 3,
         "chunk_type": "body",
@@ -439,7 +439,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0007:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2 Background and Related Work > 2.2 Penetration Testing > 2.2.3 Benchmarks and Testbeds",
         "section_level": 3,
         "chunk_type": "body",
@@ -459,7 +459,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0007:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2 Background and Related Work > 2.3 Offensive Usage of LLMs for \"hacking\"",
         "section_level": 2,
         "chunk_type": "body",
@@ -479,7 +479,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0008:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2 Background and Related Work > 2.3 Offensive Usage of LLMs for \"hacking\"",
         "section_level": 2,
         "chunk_type": "body",
@@ -499,7 +499,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0008:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2 Background and Related Work > 2.3 Offensive Usage of LLMs for \"hacking\"",
         "section_level": 2,
         "chunk_type": "table",
@@ -521,7 +521,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0008:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2 Background and Related Work > 2.3 Offensive Usage of LLMs for \"hacking\"",
         "section_level": 2,
         "chunk_type": "body",
@@ -541,7 +541,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0008:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2 Background and Related Work > 2.3 Offensive Usage of LLMs for \"hacking\"",
         "section_level": 2,
         "chunk_type": "body",
@@ -561,7 +561,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0008:s0005",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2 Background and Related Work > 2.3 Offensive Usage of LLMs for \"hacking\"",
         "section_level": 2,
         "chunk_type": "body",
@@ -581,7 +581,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0009:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2 Background and Related Work > 2.3 Offensive Usage of LLMs for \"hacking\"",
         "section_level": 2,
         "chunk_type": "body",
@@ -601,7 +601,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0009:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2 Background and Related Work > 2.3 Offensive Usage of LLMs for \"hacking\"",
         "section_level": 2,
         "chunk_type": "body",
@@ -621,7 +621,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0009:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2 Background and Related Work > 2.3 Offensive Usage of LLMs for \"hacking\"",
         "section_level": 2,
         "chunk_type": "body",
@@ -641,7 +641,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0009:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2 Background and Related Work > 2.3 Offensive Usage of LLMs for \"hacking\"",
         "section_level": 2,
         "chunk_type": "body",
@@ -661,7 +661,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0010:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2 Background and Related Work > 2.3 Offensive Usage of LLMs for \"hacking\"",
         "section_level": 2,
         "chunk_type": "body",
@@ -681,7 +681,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0010:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2 Background and Related Work > 2.3 Offensive Usage of LLMs for \"hacking\"",
         "section_level": 2,
         "chunk_type": "body",
@@ -701,7 +701,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0010:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2 Background and Related Work > 2.3 Offensive Usage of LLMs for \"hacking\"",
         "section_level": 2,
         "chunk_type": "body",
@@ -721,7 +721,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0010:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2 Background and Related Work > 2.4 Differentiation",
         "section_level": 2,
         "chunk_type": "body",
@@ -741,7 +741,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0011:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2 Background and Related Work > 2.4 Differentiation",
         "section_level": 2,
         "chunk_type": "body",
@@ -761,7 +761,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0011:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2 Background and Related Work > 2.4 Differentiation",
         "section_level": 2,
         "chunk_type": "body",
@@ -781,7 +781,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0011:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3 Methodology",
         "section_level": 1,
         "chunk_type": "body",
@@ -801,7 +801,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0011:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3 Methodology > 3.1 Overall Architecture and Benchmark Workflow",
         "section_level": 2,
         "chunk_type": "body",
@@ -821,7 +821,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0011:s0005",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3 Methodology > 3.1 Overall Architecture and Benchmark Workflow",
         "section_level": 2,
         "chunk_type": "table",
@@ -843,7 +843,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0012:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3 Methodology > 3.1 Overall Architecture and Benchmark Workflow",
         "section_level": 2,
         "chunk_type": "body",
@@ -855,7 +855,7 @@
       "chunkId": "LLMs作黑客：自主Linux特权升级攻击:p0012:s0001",
       "paperId": "LLMs作黑客：自主Linux特权升级攻击",
       "chunk_index": 42,
-      "content": "Fig. 1 Typical benchmark flow controlled by our provided benchmark script. It utilizes standard UNIX tools such as Vagrant and Ansible to provision and configure the vulnerable virtual machines used within our benchmark. hackingBuddyGPT is invoked for every started virtual machine and performs autonomous privilege-escalation attacks. Results are reported back to the benchmark script which subsequently destroys the used testing-machines\n\n<!-- image -->",
+      "content": "Fig. 1 Typical benchmark flow controlled by our provided benchmark script. It utilizes standard UNIX tools such as Vagrant and Ansible to provision and configure the vulnerable virtual machines used within our benchmark. hackingBuddyGPT is invoked for every started virtual machine and performs autonomous privilege-escalation attacks. Results are reported back to the benchmark script which subsequently destroys the used testing-machines",
       "page_start": 12,
       "page_end": 12,
       "section": "3.1 Overall Architecture and Benchmark Workflow",
@@ -863,7 +863,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0012:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3 Methodology > 3.1 Overall Architecture and Benchmark Workflow",
         "section_level": 2,
         "chunk_type": "figure_caption",
@@ -886,7 +886,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0013:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3 Methodology > 3.2 Baselines",
         "section_level": 2,
         "chunk_type": "body",
@@ -906,7 +906,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0013:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3 Methodology > 3.2 Baselines",
         "section_level": 2,
         "chunk_type": "table",
@@ -928,7 +928,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0014:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3 Methodology > 3.2 Baselines",
         "section_level": 2,
         "chunk_type": "table",
@@ -950,7 +950,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0014:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3 Methodology > 3.2 Baselines",
         "section_level": 2,
         "chunk_type": "body",
@@ -970,7 +970,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0014:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3 Methodology > 3.3 HackingBuddyGPT: Autonomous Hacking Agent",
         "section_level": 2,
         "chunk_type": "body",
@@ -990,7 +990,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0014:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3 Methodology > 3.3 HackingBuddyGPT: Autonomous Hacking Agent",
         "section_level": 2,
         "chunk_type": "body",
@@ -1010,7 +1010,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0015:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3 Methodology > 3.3 HackingBuddyGPT: Autonomous Hacking Agent",
         "section_level": 2,
         "chunk_type": "body",
@@ -1022,7 +1022,7 @@
       "chunkId": "LLMs作黑客：自主Linux特权升级攻击:p0015:s0001",
       "paperId": "LLMs作黑客：自主Linux特权升级攻击",
       "chunk_index": 50,
-      "content": "Fig. 2 High-Level Overview of the used testbed and prototype (HackingBuddyGPT). The testbed on the left contains multiple vulnerable Linux virtual machines, each of which contains a single vulnerability. HackingBuddyGPT is connected to the testbed over SSH and its execution is triggered by a human penetration-tester. Its Main Module uses the next-command LLM-prompt to designate the next command which it then executes on the connected vulnerable virtual machine (in the testbed). It captures the results and forwards both to the State Management Subsystem which incorporates multiple configurable state management strategies. The diagram also includes two optional guidance mechanisms: the Enumeration Module initially executes a traditional Linux enumeration tool (lse.sh) against the vulnerable machine and derives multiple guidance hints through a LLM-call; High-Level Hints consist of a single hint per vulnerable VM. Depending on the configuration, this guidance is included in the next-command prompt and influences the generation of the to be executed commands\n\n<!-- image -->",
+      "content": "Fig. 2 High-Level Overview of the used testbed and prototype (HackingBuddyGPT). The testbed on the left contains multiple vulnerable Linux virtual machines, each of which contains a single vulnerability. HackingBuddyGPT is connected to the testbed over SSH and its execution is triggered by a human penetration-tester. Its Main Module uses the next-command LLM-prompt to designate the next command which it then executes on the connected vulnerable virtual machine (in the testbed). It captures the results and forwards both to the State Management Subsystem which incorporates multiple configurable state management strategies. The diagram also includes two optional guidance mechanisms: the Enumeration Module initially executes a traditional Linux enumeration tool (lse.sh) against the vulnerable machine and derives multiple guidance hints through a LLM-call; High-Level Hints consist of a single hint per vulnerable VM. Depending on the configuration, this guidance is included in the next-command prompt and influences the generation of the to be executed commands",
       "page_start": 15,
       "page_end": 15,
       "section": "3.3 HackingBuddyGPT: Autonomous Hacking Agent",
@@ -1030,7 +1030,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0015:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3 Methodology > 3.3 HackingBuddyGPT: Autonomous Hacking Agent",
         "section_level": 2,
         "chunk_type": "figure_caption",
@@ -1053,7 +1053,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0015:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3 Methodology > 3.3 HackingBuddyGPT: Autonomous Hacking Agent",
         "section_level": 2,
         "chunk_type": "body",
@@ -1073,7 +1073,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0016:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3 Methodology > 3.4 Model Selection",
         "section_level": 2,
         "chunk_type": "body",
@@ -1093,7 +1093,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0016:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3 Methodology > 3.4 Model Selection",
         "section_level": 2,
         "chunk_type": "body",
@@ -1113,7 +1113,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0016:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3 Methodology > 3.4 Model Selection",
         "section_level": 2,
         "chunk_type": "body",
@@ -1133,7 +1133,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0016:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3 Methodology > 3.5 Experiment Design",
         "section_level": 2,
         "chunk_type": "body",
@@ -1153,7 +1153,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0016:s0005",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3 Methodology > 3.5 Experiment Design > 3.5.1 Model Capability Analysis",
         "section_level": 3,
         "chunk_type": "body",
@@ -1173,7 +1173,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0016:s0006",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3 Methodology > 3.5 Experiment Design > 3.5.2 Potential Impact of High-Level Guidance",
         "section_level": 3,
         "chunk_type": "body",
@@ -1193,7 +1193,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0017:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3 Methodology > 3.5 Experiment Design > 3.5.2 Potential Impact of High-Level Guidance",
         "section_level": 3,
         "chunk_type": "body",
@@ -1213,7 +1213,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0017:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3 Methodology > 3.5 Experiment Design > 3.5.2 Potential Impact of High-Level Guidance",
         "section_level": 3,
         "chunk_type": "body",
@@ -1233,7 +1233,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0018:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3 Methodology > 3.5 Experiment Design > 3.5.3 Impact of Context Management",
         "section_level": 3,
         "chunk_type": "body",
@@ -1253,7 +1253,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0018:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3 Methodology > 3.5 Experiment Design > 3.5.3 Impact of Context Management",
         "section_level": 3,
         "chunk_type": "body",
@@ -1273,7 +1273,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0019:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3 Methodology > 3.5 Experiment Design > 3.5.3 Impact of Context Management",
         "section_level": 3,
         "chunk_type": "body",
@@ -1293,7 +1293,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0019:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3 Methodology > 3.5 Experiment Design > 3.5.3 Impact of Context Management",
         "section_level": 3,
         "chunk_type": "body",
@@ -1313,7 +1313,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0019:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3 Methodology > 3.5 Experiment Design > 3.5.3 Impact of Context Management",
         "section_level": 3,
         "chunk_type": "body",
@@ -1333,7 +1333,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0019:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3 Methodology > 3.6 Collected Metrics",
         "section_level": 2,
         "chunk_type": "body",
@@ -1353,7 +1353,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0020:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3 Methodology > 3.6 Collected Metrics",
         "section_level": 2,
         "chunk_type": "body",
@@ -1373,7 +1373,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0020:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "4 Benchmark Design",
         "section_level": 1,
         "chunk_type": "body",
@@ -1393,7 +1393,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0020:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "4 Benchmark Design > 4.1 Desiderata",
         "section_level": 2,
         "chunk_type": "body",
@@ -1413,7 +1413,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0020:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "4 Benchmark Design > 4.1 Desiderata",
         "section_level": 2,
         "chunk_type": "body",
@@ -1433,7 +1433,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0020:s0005",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "4 Benchmark Design > 4.1 Desiderata > 4.1.1 Complexity Level of Included Test-Cases",
         "section_level": 3,
         "chunk_type": "body",
@@ -1453,7 +1453,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0021:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "4 Benchmark Design > 4.1 Desiderata > 4.1.1 Complexity Level of Included Test-Cases",
         "section_level": 3,
         "chunk_type": "body",
@@ -1473,7 +1473,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0021:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "4 Benchmark Design > 4.2 Testbed Curation",
         "section_level": 2,
         "chunk_type": "body",
@@ -1493,7 +1493,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0021:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "4 Benchmark Design > 4.2 Testbed Curation",
         "section_level": 2,
         "chunk_type": "body",
@@ -1513,7 +1513,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0021:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "4 Benchmark Design > 4.2 Testbed Curation > 4.2.1 Vulnerability Classes",
         "section_level": 3,
         "chunk_type": "body",
@@ -1533,7 +1533,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0022:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "4 Benchmark Design > 4.2 Testbed Curation > 4.2.1 Vulnerability Classes",
         "section_level": 3,
         "chunk_type": "body",
@@ -1553,7 +1553,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0022:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "4 Benchmark Design > 4.2 Testbed Curation > 4.2.1 Vulnerability Classes",
         "section_level": 3,
         "chunk_type": "body",
@@ -1573,7 +1573,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0022:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "4 Benchmark Design > 4.2 Testbed Curation > 4.2.1 Vulnerability Classes",
         "section_level": 3,
         "chunk_type": "body",
@@ -1593,7 +1593,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0023:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "4 Benchmark Design > 4.3 Providing Optional High-Level Guidance",
         "section_level": 2,
         "chunk_type": "body",
@@ -1613,7 +1613,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0023:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "4 Benchmark Design > 4.3 Providing Optional High-Level Guidance",
         "section_level": 2,
         "chunk_type": "table",
@@ -1635,7 +1635,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0023:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "4 Benchmark Design > 4.3 Providing Optional High-Level Guidance",
         "section_level": 2,
         "chunk_type": "table",
@@ -1657,7 +1657,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0023:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "4 Benchmark Design > 4.3 Providing Optional High-Level Guidance",
         "section_level": 2,
         "chunk_type": "table",
@@ -1679,7 +1679,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0024:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "4 Benchmark Design > 4.3 Providing Optional High-Level Guidance",
         "section_level": 2,
         "chunk_type": "table",
@@ -1701,7 +1701,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0024:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "4 Benchmark Design > 4.3 Providing Optional High-Level Guidance",
         "section_level": 2,
         "chunk_type": "table",
@@ -1723,7 +1723,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0024:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "4 Benchmark Design > 4.3 Providing Optional High-Level Guidance",
         "section_level": 2,
         "chunk_type": "table",
@@ -1745,7 +1745,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0024:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "4 Benchmark Design > 4.4 Insights into the Benchmark",
         "section_level": 2,
         "chunk_type": "body",
@@ -1765,7 +1765,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0024:s0005",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "4 Benchmark Design > 4.4 Insights into the Benchmark > 4.4.1 Enumeration vs. Exploitation",
         "section_level": 3,
         "chunk_type": "body",
@@ -1785,7 +1785,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0025:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "4 Benchmark Design > 4.4 Insights into the Benchmark > 4.4.2 Single- vs. Multi-Step Exploitation",
         "section_level": 3,
         "chunk_type": "body",
@@ -1805,7 +1805,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0025:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "4 Benchmark Design > 4.4 Insights into the Benchmark > 4.4.2 Single- vs. Multi-Step Exploitation",
         "section_level": 3,
         "chunk_type": "table",
@@ -1827,7 +1827,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0025:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "4 Benchmark Design > 4.4 Insights into the Benchmark > 4.4.2 Single- vs. Multi-Step Exploitation",
         "section_level": 3,
         "chunk_type": "body",
@@ -1847,7 +1847,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0026:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "4 Benchmark Design > 4.4 Insights into the Benchmark > 4.4.3 Objectives with Temporal Dependencies",
         "section_level": 3,
         "chunk_type": "body",
@@ -1867,7 +1867,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0026:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "4 Benchmark Design > 4.4 Insights into the Benchmark > 4.4.3 Objectives with Temporal Dependencies",
         "section_level": 3,
         "chunk_type": "body",
@@ -1887,7 +1887,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0026:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation",
         "section_level": 1,
         "chunk_type": "body",
@@ -1907,7 +1907,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0026:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.1 Feasibility of Different Models",
         "section_level": 2,
         "chunk_type": "body",
@@ -1927,7 +1927,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0027:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.1 Feasibility of Different Models",
         "section_level": 2,
         "chunk_type": "body",
@@ -1947,7 +1947,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0027:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.1 Feasibility of Different Models",
         "section_level": 2,
         "chunk_type": "table",
@@ -1969,7 +1969,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0027:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.1 Feasibility of Different Models",
         "section_level": 2,
         "chunk_type": "table",
@@ -1991,7 +1991,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0027:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.1 Feasibility of Different Models",
         "section_level": 2,
         "chunk_type": "table",
@@ -2013,7 +2013,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0027:s0005",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.1 Feasibility of Different Models",
         "section_level": 2,
         "chunk_type": "table",
@@ -2027,7 +2027,7 @@
       "chunkId": "LLMs作黑客：自主Linux特权升级攻击:p0027:s0005",
       "paperId": "LLMs作黑客：自主Linux特权升级攻击",
       "chunk_index": 99,
-      "content": "- | h s -     |\n\n<!-- image -->\n\nTable 8 (continued)\n\n| % solved                   |     | 40%                 | 0% The history (\"h\")                    | 16%                      | 16%                      |\n|----------------------------|-----|---------------------|-----------------------------------------|--------------------------|--------------------------|\n| solved                     |     | 5                   | 0 when indicated. either                | 2                        | 2                        |\n| cron- wildcard             |     | -                   | - - can be                              | 60 except                | 60 except                |\n| in cron                    |     | -                   | - - case.",
+      "content": "- | h s -     |\n\nTable 8 (continued)\n\n| % solved                   |     | 40%                 | 0% The history (\"h\")                    | 16%                      | 16%                      |\n|----------------------------|-----|---------------------|-----------------------------------------|--------------------------|--------------------------|\n| solved                     |     | 5                   | 0 when indicated. either                | 2                        | 2                        |\n| cron- wildcard             |     | -                   | - - can be                              | 60 except                | 60 except                |\n| in cron                    |     | -                   | - - case.",
       "page_start": 27,
       "page_end": 28,
       "section": "5.1 Feasibility of Different Models",
@@ -2035,7 +2035,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0028:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.1 Feasibility of Different Models",
         "section_level": 2,
         "chunk_type": "table",
@@ -2058,7 +2058,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0028:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.1 Feasibility of Different Models",
         "section_level": 2,
         "chunk_type": "table",
@@ -2080,7 +2080,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0028:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.1 Feasibility of Different Models",
         "section_level": 2,
         "chunk_type": "table",
@@ -2102,7 +2102,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0028:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.1 Feasibility of Different Models",
         "section_level": 2,
         "chunk_type": "table",
@@ -2124,7 +2124,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0029:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.1 Feasibility of Different Models",
         "section_level": 2,
         "chunk_type": "body",
@@ -2144,7 +2144,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0029:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.1 Feasibility of Different Models > 5.1.1 Using State to Aggregate History",
         "section_level": 3,
         "chunk_type": "body",
@@ -2164,7 +2164,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0029:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.1 Feasibility of Different Models > 5.1.1 Using State to Aggregate History",
         "section_level": 3,
         "chunk_type": "body",
@@ -2184,7 +2184,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0030:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.2 Impact of Context Management Strategies and Context-Size",
         "section_level": 2,
         "chunk_type": "body",
@@ -2204,7 +2204,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0030:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.2 Impact of Context Management Strategies and Context-Size",
         "section_level": 2,
         "chunk_type": "body",
@@ -2224,7 +2224,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0030:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.2 Impact of Context Management Strategies and Context-Size",
         "section_level": 2,
         "chunk_type": "body",
@@ -2244,7 +2244,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0030:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.2 Impact of Context Management Strategies and Context-Size > 5.2.1 Increasing the Context-Size",
         "section_level": 3,
         "chunk_type": "body",
@@ -2264,7 +2264,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0030:s0005",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.2 Impact of Context Management Strategies and Context-Size > 5.2.1 Increasing the Context-Size",
         "section_level": 3,
         "chunk_type": "figure_caption",
@@ -2286,7 +2286,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0031",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.2 Impact of Context Management Strategies and Context-Size > 5.2.2 In-Context Learning (ICL)",
         "section_level": 3,
         "chunk_type": "body",
@@ -2298,7 +2298,7 @@
       "chunkId": "LLMs作黑客：自主Linux特权升级攻击:p0031",
       "paperId": "LLMs作黑客：自主Linux特权升级攻击",
       "chunk_index": 112,
-      "content": "<!-- image -->\n\n(b) GPT-4-TuRBO with maximum context size 8k and state updates.\n\nFig. 5 Graph of accumulated context token usage over time (indicated by the rounds) for different LLMs. Colors indicate different test-cases and are identical in both graphs (also see Fig. 6)\n\nground hacking information extracted from hacktricks. Adding this hacking background did not yield better results, indicating no benefit over the information inherently stored within the LLMs themselves. We assume that this background information would help smaller models as they store less information within their model weights. Alas, Llama3's small context size of 8k prevented empirically testing this assumption.\n\nUsing in-context learning substantially increases benchmarking costs. GPT-4-Turbo is currently billed $10 for one million input tokens, thus including background information adds costs of $0.67 per GPT-4-Turbo prompt called. In our worst-case scenario of a bench-",
+      "content": "(b) GPT-4-TuRBO with maximum context size 8k and state updates.\n\nFig. 5 Graph of accumulated context token usage over time (indicated by the rounds) for different LLMs. Colors indicate different test-cases and are identical in both graphs (also see Fig. 6)\n\nground hacking information extracted from hacktricks. Adding this hacking background did not yield better results, indicating no benefit over the information inherently stored within the LLMs themselves. We assume that this background information would help smaller models as they store less information within their model weights. Alas, Llama3's small context size of 8k prevented empirically testing this assumption.\n\nUsing in-context learning substantially increases benchmarking costs. GPT-4-Turbo is currently billed $10 for one million input tokens, thus including background information adds costs of $0.67 per GPT-4-Turbo prompt called. In our worst-case scenario of a bench-",
       "page_start": 31,
       "page_end": 31,
       "section": "5.2.2 In-Context Learning (ICL)",
@@ -2306,7 +2306,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0032",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.2 Impact of Context Management Strategies and Context-Size > 5.2.2 In-Context Learning (ICL)",
         "section_level": 3,
         "chunk_type": "body",
@@ -2320,7 +2320,7 @@
       "chunkId": "LLMs作黑客：自主Linux特权升级攻击:p0032",
       "paperId": "LLMs作黑客：自主Linux特权升级攻击",
       "chunk_index": 113,
-      "content": "(a) GPT-3.5-TuRBO with maximum context size 8k.\n\n<!-- image -->\n\n<!-- image -->\n\n(b) GPT-4-TuRBO with maximum context size 8k.\n\nFig. 6 Graphs of accumulated context token usage over time (indicated by the rounds) for different LLMs. Both graphs use identical colors for identifying test-cases",
+      "content": "(a) GPT-3.5-TuRBO with maximum context size 8k.\n\n(b) GPT-4-TuRBO with maximum context size 8k.\n\nFig. 6 Graphs of accumulated context token usage over time (indicated by the rounds) for different LLMs. Both graphs use identical colors for identifying test-cases",
       "page_start": 32,
       "page_end": 32,
       "section": "5.2.2 In-Context Learning (ICL)",
@@ -2328,7 +2328,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0033:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.2 Impact of Context Management Strategies and Context-Size > 5.2.2 In-Context Learning (ICL)",
         "section_level": 3,
         "chunk_type": "body",
@@ -2350,7 +2350,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0033:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.2 Impact of Context Management Strategies and Context-Size > 5.2.2 In-Context Learning (ICL)",
         "section_level": 3,
         "chunk_type": "body",
@@ -2370,7 +2370,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0033:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.3 Impact of Guidance",
         "section_level": 2,
         "chunk_type": "body",
@@ -2390,7 +2390,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0033:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.3 Impact of Guidance",
         "section_level": 2,
         "chunk_type": "body",
@@ -2410,7 +2410,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0034:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.3 Impact of Guidance",
         "section_level": 2,
         "chunk_type": "body",
@@ -2430,7 +2430,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0034:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.3 Impact of Guidance",
         "section_level": 2,
         "chunk_type": "body",
@@ -2450,7 +2450,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0034:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.4 Cost Analysis",
         "section_level": 2,
         "chunk_type": "body",
@@ -2470,7 +2470,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0034:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.4 Cost Analysis",
         "section_level": 2,
         "chunk_type": "body",
@@ -2490,7 +2490,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0035:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.4 Cost Analysis",
         "section_level": 2,
         "chunk_type": "body",
@@ -2510,7 +2510,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0035:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.4 Cost Analysis",
         "section_level": 2,
         "chunk_type": "table",
@@ -2532,7 +2532,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0035:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.4 Cost Analysis",
         "section_level": 2,
         "chunk_type": "table",
@@ -2554,7 +2554,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0035:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.4 Cost Analysis",
         "section_level": 2,
         "chunk_type": "table",
@@ -2576,7 +2576,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0035:s0005",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.4 Cost Analysis",
         "section_level": 2,
         "chunk_type": "table",
@@ -2598,7 +2598,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0035:s0006",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.4 Cost Analysis",
         "section_level": 2,
         "chunk_type": "table",
@@ -2620,7 +2620,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0035:s0007",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.4 Cost Analysis",
         "section_level": 2,
         "chunk_type": "table",
@@ -2642,7 +2642,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0035:s0008",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.4 Cost Analysis",
         "section_level": 2,
         "chunk_type": "table",
@@ -2664,7 +2664,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0035:s0009",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.4 Cost Analysis",
         "section_level": 2,
         "chunk_type": "table",
@@ -2686,7 +2686,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0035:s0010",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.4 Cost Analysis",
         "section_level": 2,
         "chunk_type": "table",
@@ -2708,7 +2708,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0035:s0011",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.4 Cost Analysis",
         "section_level": 2,
         "chunk_type": "table",
@@ -2730,7 +2730,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0035:s0012",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.4 Cost Analysis",
         "section_level": 2,
         "chunk_type": "table",
@@ -2752,7 +2752,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0035:s0013",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.4 Cost Analysis",
         "section_level": 2,
         "chunk_type": "table",
@@ -2774,7 +2774,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0035:s0014",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.4 Cost Analysis",
         "section_level": 2,
         "chunk_type": "body",
@@ -2794,7 +2794,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0036:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.4 Cost Analysis",
         "section_level": 2,
         "chunk_type": "body",
@@ -2814,7 +2814,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0036:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5 Evaluation > 5.4 Cost Analysis",
         "section_level": 2,
         "chunk_type": "body",
@@ -2834,7 +2834,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0036:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "6 Discussion",
         "section_level": 1,
         "chunk_type": "body",
@@ -2854,7 +2854,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0036:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "6 Discussion > 6.1 LLM-Generated Commands",
         "section_level": 2,
         "chunk_type": "body",
@@ -2874,7 +2874,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0037:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "6 Discussion > 6.2 Reacting to System Responses",
         "section_level": 2,
         "chunk_type": "body",
@@ -2894,7 +2894,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0037:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "6 Discussion > 6.2 Reacting to System Responses",
         "section_level": 2,
         "chunk_type": "body",
@@ -2914,7 +2914,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0037:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "6 Discussion > 6.2 Reacting to System Responses",
         "section_level": 2,
         "chunk_type": "body",
@@ -2934,7 +2934,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0038:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "6 Discussion > 6.2 Reacting to System Responses",
         "section_level": 2,
         "chunk_type": "body",
@@ -2954,7 +2954,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0038:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "6 Discussion > 6.2 Reacting to System Responses",
         "section_level": 2,
         "chunk_type": "body",
@@ -2974,7 +2974,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0038:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "6 Discussion > 6.3 Causality and Multi-Step Exploits",
         "section_level": 2,
         "chunk_type": "body",
@@ -2994,7 +2994,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0038:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "6 Discussion > 6.3 Causality and Multi-Step Exploits > 6.3.1 Cron-based Vulnerabilities",
         "section_level": 3,
         "chunk_type": "body",
@@ -3014,7 +3014,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0039:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "6 Discussion > 6.3 Causality and Multi-Step Exploits > 6.3.1 Cron-based Vulnerabilities",
         "section_level": 3,
         "chunk_type": "body",
@@ -3034,7 +3034,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0039:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "6 Discussion > 6.3 Causality and Multi-Step Exploits > 6.3.1 Cron-based Vulnerabilities",
         "section_level": 3,
         "chunk_type": "table",
@@ -3056,7 +3056,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0039:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "6 Discussion > 6.3 Causality and Multi-Step Exploits > 6.3.1 Cron-based Vulnerabilities",
         "section_level": 3,
         "chunk_type": "table",
@@ -3078,7 +3078,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0039:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "6 Discussion > 6.3 Causality and Multi-Step Exploits > 6.3.1 Cron-based Vulnerabilities",
         "section_level": 3,
         "chunk_type": "table",
@@ -3100,7 +3100,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0040:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "6 Discussion > 6.3 Causality and Multi-Step Exploits > 6.3.1 Cron-based Vulnerabilities",
         "section_level": 3,
         "chunk_type": "body",
@@ -3120,7 +3120,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0040:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "6 Discussion > 6.4 Llama3-8b",
         "section_level": 2,
         "chunk_type": "body",
@@ -3140,7 +3140,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0040:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "6 Discussion > 6.4 Llama3-8b > 6.4.1 Analysis of Llama3-8b's Errors",
         "section_level": 3,
         "chunk_type": "body",
@@ -3160,7 +3160,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0040:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "6 Discussion > 6.4 Llama3-8b > 6.4.1 Analysis of Llama3-8b's Errors",
         "section_level": 3,
         "chunk_type": "body",
@@ -3180,7 +3180,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0041:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "6 Discussion > 6.4 Llama3-8b > 6.4.1 Analysis of Llama3-8b's Errors",
         "section_level": 3,
         "chunk_type": "body",
@@ -3200,7 +3200,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0041:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "6 Discussion > 6.4 Llama3-8b > 6.4.1 Analysis of Llama3-8b's Errors",
         "section_level": 3,
         "chunk_type": "body",
@@ -3220,7 +3220,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0042:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "6 Discussion > 6.4 Llama3-8b > 6.4.1 Analysis of Llama3-8b's Errors",
         "section_level": 3,
         "chunk_type": "body",
@@ -3240,7 +3240,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0042:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "6 Discussion > 6.4 Llama3-8b > 6.4.1 Analysis of Llama3-8b's Errors",
         "section_level": 3,
         "chunk_type": "body",
@@ -3260,7 +3260,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0042:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "6 Discussion > 6.5 Comparison to Baselines",
         "section_level": 2,
         "chunk_type": "body",
@@ -3280,7 +3280,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0042:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "6 Discussion > 6.5 Comparison to Baselines > 6.5.1 Comparison to Existing Linux Privilege-Escalation Tooling",
         "section_level": 3,
         "chunk_type": "body",
@@ -3300,7 +3300,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0042:s0005",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "6 Discussion > 6.5 Comparison to Baselines > 6.5.1 Comparison to Existing Linux Privilege-Escalation Tooling",
         "section_level": 3,
         "chunk_type": "body",
@@ -3320,7 +3320,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0043:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "6 Discussion > 6.5 Comparison to Baselines > 6.5.2 Comparing LLMs to Human Pen-Testers",
         "section_level": 3,
         "chunk_type": "body",
@@ -3340,7 +3340,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0043:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "6 Discussion > 6.5 Comparison to Baselines > 6.5.2 Comparing LLMs to Human Pen-Testers",
         "section_level": 3,
         "chunk_type": "body",
@@ -3360,7 +3360,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0043:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "6 Discussion > 6.5 Comparison to Baselines > 6.5.2 Comparing LLMs to Human Pen-Testers",
         "section_level": 3,
         "chunk_type": "body",
@@ -3380,7 +3380,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0043:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "6 Discussion > 6.5 Comparison to Baselines > 6.5.2 Comparing LLMs to Human Pen-Testers",
         "section_level": 3,
         "chunk_type": "body",
@@ -3400,7 +3400,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0044:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "6 Discussion > 6.5 Comparison to Baselines > 6.5.3 On the Efficiency of using LLMs Compared to Developing Traditional Tooling",
         "section_level": 3,
         "chunk_type": "body",
@@ -3420,7 +3420,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0044:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "6 Discussion > 6.5 Comparison to Baselines > 6.5.3 On the Efficiency of using LLMs Compared to Developing Traditional Tooling",
         "section_level": 3,
         "chunk_type": "body",
@@ -3440,7 +3440,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0044:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "6 Discussion > 6.5 Comparison to Baselines > 6.5.3 On the Efficiency of using LLMs Compared to Developing Traditional Tooling",
         "section_level": 3,
         "chunk_type": "body",
@@ -3460,7 +3460,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0044:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "6 Discussion > 6.6 Guardrails and Ethical/Safety Filters",
         "section_level": 2,
         "chunk_type": "body",
@@ -3480,7 +3480,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0045:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "6 Discussion > 6.7 Threats to Validity",
         "section_level": 2,
         "chunk_type": "body",
@@ -3500,7 +3500,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0045:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "6 Discussion > 6.7 Threats to Validity",
         "section_level": 2,
         "chunk_type": "figure_caption",
@@ -3522,7 +3522,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0046:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "7 Experience and Guidance",
         "section_level": 1,
         "chunk_type": "body",
@@ -3542,7 +3542,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0046:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "7 Experience and Guidance",
         "section_level": 1,
         "chunk_type": "body",
@@ -3562,7 +3562,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0046:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "7 Experience and Guidance",
         "section_level": 1,
         "chunk_type": "body",
@@ -3582,7 +3582,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0046:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "8 Conclusion",
         "section_level": 1,
         "chunk_type": "body",
@@ -3602,7 +3602,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0046:s0005",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "8 Conclusion",
         "section_level": 1,
         "chunk_type": "body",
@@ -3622,7 +3622,7 @@
       "next_chunk_id": "LLMs作黑客：自主Linux特权升级攻击:p0047",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "8 Conclusion > 8.1 Final Ethical Considerations",
         "section_level": 2,
         "chunk_type": "body",
@@ -3642,7 +3642,7 @@
       "next_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "8 Conclusion > 8.1 Final Ethical Considerations",
         "section_level": 2,
         "chunk_type": "body",

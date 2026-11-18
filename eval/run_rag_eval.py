@@ -357,10 +357,10 @@ def _render_summary(payload: dict[str, Any], ks: list[int]) -> str:
         "",
         "## 4. 说明",
         "",
-        "- `noise@k` 是启发式标签（无 chunk_type 的 baseline），不是强事实判定。",
+        "- `noise@k` 是启发式标签，不是强事实判定；当前索引默认排除 front_matter/back_matter/image。",
         "- `citation_*` 只验证引用是否命中 gold / 预期论文，不等同于事实忠实度。",
         "- `ref_*_f1` 只是与 reference_answer 的字符/token 粗略重叠，不是正确率。",
-        "- 本次未做 chunk_type、前置元数据过滤、reranker 或 prompt 优化。",
+        "- 本次已完成 chunk_type 标注与前置元数据过滤；未做 reranker、混合检索或 prompt 优化。",
         "",
     ]
     return "\n".join(lines) + "\n"

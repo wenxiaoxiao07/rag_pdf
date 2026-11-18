@@ -13,8 +13,8 @@
 
 ## 当前状态
 
-10 篇论文、178 页、547 个 chunk；索引 dim=1024；检索、单轮答案、后端 API/SSE、
-60 条 RAG 评测集与检索/生成 baseline 均已跑通。
+10 篇论文、178 页、源 547 个 chunk；索引 538 chunks（已排除前置元数据/文末/纯图片），
+dim=1024；检索、单轮答案、后端 API/SSE、60 条 RAG 评测集与 baseline 均已跑通。
 
 进度、未完成项和下一步**以 [`doc/项目状态.md`](doc/项目状态.md) 为唯一事实源**；
 评测指标见 [`doc/rag_eval_baseline.md`](doc/rag_eval_baseline.md)。

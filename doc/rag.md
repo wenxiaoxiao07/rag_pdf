@@ -9,7 +9,8 @@ data/paper_cache/*/chunk.json
   → python -m rag.query "问题" --top-k 5
 ```
 
-当前规模 547 个 chunk，用 numpy 做余弦暴力检索即可（毫秒级）；后续可换 FAISS/Chroma/Qdrant。
+当前索引 538 个 chunk（源 547，排除 front_matter/back_matter/image），用 numpy 做余弦
+暴力检索即可（毫秒级）；后续可换 FAISS/Chroma/Qdrant。
 
 ## 代码
 
@@ -78,14 +79,28 @@ python -m rag.build_index
 
 ```text
 data/index/
-├── embeddings.npy   float32, L2 normalized, (547, 1024)
+├── embeddings.npy   float32, L2 normalized, (538, 1024)
 ├── chunks.jsonl     每行一个 chunk（元数据 + content）
-└── manifest.json    backend/model/dim/chunk_count/query_instruction/…
+└── manifest.json    backend/model/dim/chunk_count/source_chunk_count/
+                     chunk_type_counts/excluded_types/query_instruction/…
 ```
 
-当前实测：10 篇、547 chunks、dim=1024、索引约 3 MB。
+当前实测：10 篇、源 547 chunks、索引 538 chunks、dim=1024、索引约 3 MB。
 
 `data/index/` 是生成物，已加入 `.gitignore`；换模型或 chunker 版本变化后重建。
+
+默认过滤与增量重建：
+
+```bash
+# 默认排除 front_matter/back_matter/image（title/abstract/table 保留）
+python -m rag.build_index
+
+# 临时索引全部非空块（纯图片块内容为空，仍不会进入索引）
+python -m rag.build_index --exclude-types ""
+
+# 只改了一部分 chunk 内容时，复用旧索引中未变化块的 embeddings
+python -m rag.build_index --reuse-embeddings-from /path/to/old/index
+```
 
 ## 查询
 
@@ -195,12 +210,12 @@ python -m rag.answer "多智能体系统有哪些安全防护技术？" --top-k 
 
 ## 当前验证
 
-- `hash` 后端：547 chunks、dim=512、索引约 1.9 MB，建/查/过滤流程正常。
+- `hash` 后端：索引流程正常（检索质量没有意义，只用于 smoke test）。
 - Qwen3-Embedding-0.6B：GPU、dim=1024、向量归一化正常。
 - 真实查询：
   - `大模型如何用于自动化渗透测试？` → 自动化渗透测试综述（0.7107）、PentestGPT（0.7076）等；
   - `恶意域名检测 异构图 大语言模型` → 王闪闪那篇前 3 条（0.8584 / 0.8258 / 0.8173）。
-- 正式 `data/index/` 已生成（547 chunks，dim=1024）；chunk 或模型变化后运行
+- 正式 `data/index/` 已生成（源 547 → 索引 538 chunks，dim=1024）；chunk 或模型变化后运行
   `python -m rag.build_index` 重建。
 
 ## 重建规则
@@ -224,7 +239,7 @@ python -m rag.diagnostics --json
 
 ## 规模扩展
 
-- 当前 547 chunks：numpy 余弦足够；
+- 当前索引 538 chunks：numpy 余弦足够；
 - 1 万+：换 FAISS（本地、快）或 Chroma/Qdrant（元数据过滤/增量）；
 - 查询时每次加载 0.6B 模型约几秒；高频查询可做常驻服务或缓存 query embedding；
 - 嵌入模型/索引版本应写入 manifest，重建时据此判断。

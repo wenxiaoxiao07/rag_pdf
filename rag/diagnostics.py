@@ -21,6 +21,7 @@ import hashlib
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 from .config import EMBEDDING_MODEL, INDEX_DIR
@@ -133,7 +134,11 @@ def analyze(records: list[dict], tokenizer_path: str | None) -> dict:
             1 for record in records if record.get("page_start") != record.get("page_end")
         ),
         "empty_section_path": sum(1 for record in records if not record.get("section_path")),
-        "no_text": sum(1 for record in records if not TEXT.search(record.get("content") or "")),
+        "no_text": sum(
+            1
+            for record in records
+            if not TEXT.search(unicodedata.normalize("NFKC", record.get("content") or ""))
+        ),
         "front_matter_like": len(front),
         "table_like": len(tables),
         "chunk_types": dict(sorted(chunk_types.items())),
@@ -164,6 +169,17 @@ def analyze(records: list[dict], tokenizer_path: str | None) -> dict:
     return result
 
 
+def _load_manifest(chunks_path: Path) -> dict:
+    """读取同目录的 manifest.json；不存在时返回空字典。"""
+
+    path = chunks_path.parent / "manifest.json"
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return payload if isinstance(payload, dict) else {}
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="分块质量诊断（只读）")
     parser.add_argument("--chunks", default=str(INDEX_DIR / "chunks.jsonl"))
@@ -180,6 +196,20 @@ def main(argv: list[str] | None = None) -> int:
 
     tokenizer_path = None if args.tokenizer in ("", "none") else args.tokenizer
     report = analyze(records, tokenizer_path)
+    manifest = _load_manifest(Path(args.chunks).expanduser().resolve())
+    if manifest:
+        report["index"] = {
+            key: manifest.get(key)
+            for key in (
+                "index_version",
+                "chunk_count",
+                "source_chunk_count",
+                "chunker_versions",
+                "excluded_types",
+                "excluded_counts",
+                "source_chunk_type_counts",
+            )
+        }
 
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
@@ -202,6 +232,13 @@ def main(argv: list[str] | None = None) -> int:
     print(f"no-text chunks: {report['no_text']}")
     print(f"front-matter-like: {report['front_matter_like']}")
     print(f"table-like (>=3 pipe lines): {report['table_like']}")
+    index = report.get("index") or {}
+    if index:
+        print(
+            f"index: version={index.get('index_version')} chunks={index.get('chunk_count')} "
+            f"source={index.get('source_chunk_count')} excluded={index.get('excluded_counts')}"
+        )
+        print(f"source chunk types: {index.get('source_chunk_type_counts')}")
     print(f"chunk types: {report['chunk_types']}")
     print(f"chunk flags: {report['chunk_flags']}")
     print(f"tags: {report['tags']}")

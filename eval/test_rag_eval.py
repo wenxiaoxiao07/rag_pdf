@@ -220,10 +220,17 @@ class RealFileTest(unittest.TestCase):
                 self.assertEqual(self.gold[query["id"]]["gold_chunk_ids"], [])
 
     def test_index_manifest(self) -> None:
-        self.assertEqual(self.manifest["chunk_count"], 547)
+        self.assertEqual(self.manifest["chunk_count"], 538)
+        self.assertEqual(self.manifest["source_chunk_count"], 547)
         self.assertEqual(self.manifest["paper_count"], 10)
         self.assertEqual(self.manifest["dim"], 1024)
-        self.assertEqual(len({r["chunkId"] for r in self.records}), 547)
+        self.assertEqual(self.manifest["chunker_versions"], [8])
+        self.assertEqual(self.manifest["excluded_types"], ["back_matter", "front_matter", "image"])
+        self.assertEqual(
+            self.manifest["excluded_counts"],
+            {"back_matter": 1, "front_matter": 7, "image": 1},
+        )
+        self.assertEqual(len({r["chunkId"] for r in self.records}), 538)
 
 
 if __name__ == "__main__":

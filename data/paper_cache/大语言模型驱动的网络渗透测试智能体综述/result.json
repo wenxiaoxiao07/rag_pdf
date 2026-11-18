@@ -12,7 +12,7 @@
   "chunk": {
     "file": "data/paper_cache/大语言模型驱动的网络渗透测试智能体综述/chunk.json",
     "count": 70,
-    "avg_chars": 402.2,
+    "avg_chars": 395.0,
     "max_chars": 1200,
     "headings": 63,
     "seconds": 0.0

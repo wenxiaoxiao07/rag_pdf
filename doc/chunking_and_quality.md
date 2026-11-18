@@ -1,12 +1,11 @@
 # 切块规则与质量审计
 
-> 当前 chunker 为 **v7**：在 v6 的清洗/切块规则上增加了 `chunk_type` /
-> `is_front_matter` / `chunk_flags` 标注，切块边界和 chunk 数保持不变。
-> **第一步只做标注**，索引仍包含所有块；下一步才会在索引/检索层过滤
-> `front_matter` / `back_matter` / `image`。字段设计见
-> [项目优化清单.md](项目优化清单.md) 第 6 节。
+> 当前 chunker 为 **v8**：v7 增加 `chunk_type` / `is_front_matter` / `chunk_flags`
+> 标注；v8 在同一批边界上清理图片占位、块首重复标题和混入的前置元数据行。
+> 索引默认排除 `front_matter` / `back_matter` / `image`，源 547 chunks → 索引 538。
+> 字段设计见 [项目优化清单.md](项目优化清单.md) 第 6 节。
 
-## chunker v7 规则
+## chunker v8 规则
 
 清洗阶段（`preprocess_markdown_body`）：
 
@@ -55,8 +54,20 @@
 
 - 同一块可能同时命中多个信号（例如“标题+作者+摘要”或“摘要+收稿日期”），
   `chunk_flags` 会全部记录，`chunk_type` 只取主类型；
-- `chunk_type` 目前**不影响检索**，所有块仍然进入索引；过滤策略在 P0 第二步实施；
 - 表格（79 个）默认保留，不能一刀切当噪声；对比类问题经常需要表格证据。
+
+v8 内容清理（只对 `title/abstract/body/table/figure_caption` 生效）：
+
+- 删除 `<!-- image -->` 占位 token；纯图片块清空内容、保留 `image` 类型用于审计；
+- 块首连续多级标题只保留最近的叶子标题（完整层级仍在 `section_path`）；
+- 删除混入正文/标题块的 `收稿日期`、`基金项目`、`作者简介`、`通信作者`、`中图分类号`、
+  引用格式、DOI 等行。
+
+索引过滤（`rag/build_index.py`）：
+
+- 默认排除 `front_matter` / `back_matter` / `image`；
+- 保留 `title` / `abstract` / `table` / `body` / `figure_caption`；
+- 可以用 `--exclude-types ""` 临时索引全部非空块（纯图片块内容为空，仍不会进入索引）。
 
 ## chunk.json 结构
 
@@ -65,7 +76,7 @@
   "paperId": "…",
   "paper": {"title": "…", "authors": ["…"], "year": 2026, "venue": "…", "doi": "…"},
   "chunker": "page",
-  "chunker_version": 7,
+  "chunker_version": 8,
   "markdown_sha256": "…",
   "chunks": [
     {
@@ -80,7 +91,7 @@
       "next_chunk_id": "…",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2 背景 > 2.2 … > 2.2.1 …",
         "section_level": 3,
         "chunk_type": "body",
@@ -111,7 +122,9 @@
 
 合计：178 页，547 个 chunk。
 
-v7 类型分布（547 chunks）：
+v8 类型分布：
+
+源 `chunk.json`（547 chunks）：
 
 | 类型 | 数量 |
 |---|---:|
@@ -124,33 +137,52 @@ v7 类型分布（547 chunks）：
 | image | 1 |
 | back_matter | 1 |
 
-另有 17 个块带 `front_matter` 信号，但主类型是 `title` 或 `body`（例如“标题+作者+摘要”、
-“正文+收稿日期”），需要看 `chunk_flags`；这类混合块不能在索引层整块丢弃，后续应按行清理。
-`<!-- image -->` 出现在 75 个块中，其中只有 1 个是纯图片块，其余是“正文/图注 + 图片占位”。
+索引 `data/index`（538 chunks，排除 9）：
+
+| 类型 | 数量 |
+|---|---:|
+| body | 432 |
+| table | 79 |
+| title | 18 |
+| abstract | 3 |
+| figure_caption | 6 |
+
+说明：
+
+- 17 个块带 `front_matter` 信号但主类型是 `title`/`body`；v8 会删除这些块里的前置元数据行，
+  纯 `front_matter` 块则整块不进入索引；
+- `<!-- image -->` 出现在 75 个块中；v8 删除非图片块里的 token，纯图片块内容清空并排除；
+- 表格 79 个保留在索引里；对比类问题需要表格证据，不能默认当噪声；
+- v8 诊断（538 索引 chunks）：`multiple heading lines=2`（v7 是 18）、
+  `front-matter-like=0`（v7 是 15）、`no-text=0`、`tiny <200 chars=53`。
 
 - 10/10 使用 Docling；3 篇扫描件 OCR 成功。
 - 参考文献标题在 10 篇里均已清除。
 - chunkId 全部唯一；每篇都有 `paper` 书目块。
 - 未发现明显乱码（仅“大语言模型驱动”有 1 个替换字符）。
 
-## 已知非阻塞噪声
+## 已知非阻塞噪声（v8 后）
 
 1. **大语言模型驱动的网络渗透测试智能体综述**
-   - 有 1 个 14 字的纯图片块 `<!-- image -->`；
-   - 21 个 <200 字的块，多数是章节导语/表格标题，内容有效但偏短。
+   - 纯图片块内容已清空，`image` 类型不进入索引；
+   - 21 个 <200 字的短块仍在，多数是章节导语/表格标题，内容有效但偏短。
 2. **中文论文第一页脚注**
-   - `一种基于多智能体…`、`基于本体…`、`多智能体系统…` 的 `作者简介`、`基金项目`、`收稿日期`
-     段落仍在正文块里（这些在首页，不在后半篇，所以文末声明截断不会处理）。
+   - `作者简介`、`基金项目`、`收稿日期`、`通信作者` 行已从 title/body 块中删除；
+     纯前置元数据块整体不进入索引；
+   - 若某些期刊使用非常规写法，仍可能有少量行残留。
 3. **LLMs 作黑客**
-   - `Author Contributions`、`Funding` 段落仍在（Declarations 标题前后顺序导致截断点在其后）。
+   - `Author Contributions`/`Funding` 这类段落标题格式不固定，可能仍有残留；
+     目前按 `back_matter` 标注/排除，未做逐段语义判断。
 4. **融合异构图…_王闪闪**
-   - 第一个块包含期刊页眉（`西安邮电大学学报`），约 122 字。
+   - 期刊页眉块已标为 `front_matter` 并排除，不再进入检索。
 5. **PyMuPDF 未安装**
    - `eval/run_eval.py` 的 `raw_pymupdf` 对照列为空；不影响正式数据集。
 
-这些噪声不影响文本检索的可用性；可以在检索层按 `section_path`/内容过滤，或在后续 chunker 版本中增加：
-- 纯图片/纯 HTML 注释块过滤；
-- `作者简介`、`基金项目`、`Author Contributions`、`Funding` 等段落前缀过滤；
-- 首页期刊页眉过滤。
+后续仍可继续优化：
+
+- 全角字符/OCR 错位的正文级 NFKC 归一化（当前只用于匹配，不改写正文）；
+- `<200` 字的章节导语并入第一个子小节；
+- 表格摘要/分组（P1）；
+- 语义边界切分与 overlap（P1）。
 
 修改清洗/切块规则时记得递增 `CHUNKER_VERSION`，旧缓存会自动重建。

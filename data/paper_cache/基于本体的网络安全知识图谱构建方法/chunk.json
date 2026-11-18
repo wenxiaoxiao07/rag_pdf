@@ -1,7 +1,7 @@
 {
   "paperId": "基于本体的网络安全知识图谱构建方法",
   "chunker": "page",
-  "chunker_version": 7,
+  "chunker_version": 8,
   "markdown_sha256": "6d195ddb0f701a99c590e5c4f945b9e22ff122d77a6d554b6804028679fbd721",
   "chunks": [
     {
@@ -16,7 +16,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0001:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "基于本体的网络安全知识图谱构建方法",
         "section_level": 1,
         "chunk_type": "title",
@@ -38,7 +38,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0001:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "中图分类号：TP309 文献标志码：A 文章编号：1671-1122（2025）03-0451-16",
         "section_level": 1,
         "chunk_type": "front_matter",
@@ -52,7 +52,7 @@
       "chunkId": "基于本体的网络安全知识图谱构建方法:p0001:s0003",
       "paperId": "基于本体的网络安全知识图谱构建方法",
       "chunk_index": 2,
-      "content": "## Construction Method of Cybersecurity Knowledge Graph Based on Ontology\n\nXU Zhishuang1, ZHANG Kun2, FAN Junchao1, CHANG Xiaolin1\n\n(1. School of Cyberspace Science and Technology, Beijing Jiaotong University, Beijing 100044, China; 2. State Information Center, Beijing 100045, China)\n\nAbstract: With the rapid development of information technology, the connection between cyberspace and the real world has become increasingly close. Applying knowledge graph technology to the field of cybersecurity allows for the extraction and integration of frri v  v  v  a v s  ing support for decision-making. Existing methods face issues such as the lack of a unified standard for ontology models and poor knowledge extraction performance. This paper\n\n收稿日期：2024-12-30\n\n基金项目：国家自然科学基金[62272028]\n\n作者简介：许智双(1999—)，女，山东，硕士研究生，主要研究方向为网络安全；张昆(1976—)，男，甘肃，高级工程师，本科，主 要研究方向为网络安全；范俊超(1998—)，男，湖北，博士研究生，主要研究方向为人工智能安全；常晓林(1971—)，女，福建，教授， 博士，CCF会员，主要研究方向为网络安全与隐私保护。\n\n通信作者：常晓林 xlchang@bjtu.edu.cn",
+      "content": "## Construction Method of Cybersecurity Knowledge Graph Based on Ontology\n\nXU Zhishuang1, ZHANG Kun2, FAN Junchao1, CHANG Xiaolin1\n\n(1. School of Cyberspace Science and Technology, Beijing Jiaotong University, Beijing 100044, China; 2. State Information Center, Beijing 100045, China)\n\nAbstract: With the rapid development of information technology, the connection between cyberspace and the real world has become increasingly close. Applying knowledge graph technology to the field of cybersecurity allows for the extraction and integration of frri v  v  v  a v s  ing support for decision-making. Existing methods face issues such as the lack of a unified standard for ontology models and poor knowledge extraction performance. This paper",
       "page_start": 1,
       "page_end": 1,
       "section": "Construction Method of Cybersecurity Knowledge Graph Based on Ontology",
@@ -60,7 +60,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0002:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "Construction Method of Cybersecurity Knowledge Graph Based on Ontology",
         "section_level": 1,
         "chunk_type": "title",
@@ -83,7 +83,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0002:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "0引言",
         "section_level": 1,
         "chunk_type": "body",
@@ -103,7 +103,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0002:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "0引言",
         "section_level": 1,
         "chunk_type": "body",
@@ -123,7 +123,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0003:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "1 相关工作",
         "section_level": 1,
         "chunk_type": "body",
@@ -143,7 +143,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0003:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "1 相关工作 > 1.1 本体构建",
         "section_level": 2,
         "chunk_type": "body",
@@ -163,7 +163,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0004:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "1 相关工作 > 1.2 信息抽取",
         "section_level": 2,
         "chunk_type": "body",
@@ -175,7 +175,7 @@
       "chunkId": "基于本体的网络安全知识图谱构建方法:p0004:s0001",
       "paperId": "基于本体的网络安全知识图谱构建方法",
       "chunk_index": 8,
-      "content": "## 2图谱构建方法设计\n\n网络空间安全知识图谱逻辑上分为模式层和数 据层两个层次，如图1所示。本文采用自顶向下的 方式构建网络安全知识图谱，依次完成模式层和数 据层的构建，然后通过知识融合和知识存储形成最 终的网络安全知识图谱。模式层是网络安全知识图 谱的核心，其本质是建立网络安全数据的知识模式， 模式层构建主要包括本体的设计与构建。数据层负 责处理具体的互联网上多源异构的网络安全数据， 在已构建的模式层基础上，实现知识图谱的结构化； 数据层构建包括数据预处理、知识抽取、知识融合 和知识存储4部分。本文提出的网络安全知识图谱构 建方法包含模式层和数据层的设计，分别在2.2节和 2.3节进行详细介绍。\n\na）模式层\n\n<!-- image -->\n\nb）数据层\n\n<!-- image -->\n\n图 1 网络安全知识图谱框架",
+      "content": "## 2图谱构建方法设计\n\n网络空间安全知识图谱逻辑上分为模式层和数 据层两个层次，如图1所示。本文采用自顶向下的 方式构建网络安全知识图谱，依次完成模式层和数 据层的构建，然后通过知识融合和知识存储形成最 终的网络安全知识图谱。模式层是网络安全知识图 谱的核心，其本质是建立网络安全数据的知识模式， 模式层构建主要包括本体的设计与构建。数据层负 责处理具体的互联网上多源异构的网络安全数据， 在已构建的模式层基础上，实现知识图谱的结构化； 数据层构建包括数据预处理、知识抽取、知识融合 和知识存储4部分。本文提出的网络安全知识图谱构 建方法包含模式层和数据层的设计，分别在2.2节和 2.3节进行详细介绍。\n\na）模式层\n\nb）数据层\n\n图 1 网络安全知识图谱框架",
       "page_start": 4,
       "page_end": 4,
       "section": "2图谱构建方法设计",
@@ -183,7 +183,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0004:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2图谱构建方法设计",
         "section_level": 1,
         "chunk_type": "body",
@@ -205,7 +205,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0004:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2图谱构建方法设计 > 2.1 构建方法总述",
         "section_level": 2,
         "chunk_type": "body",
@@ -225,7 +225,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0004:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2图谱构建方法设计 > 2.2 模式层构建",
         "section_level": 2,
         "chunk_type": "body",
@@ -237,7 +237,7 @@
       "chunkId": "基于本体的网络安全知识图谱构建方法:p0004:s0004",
       "paperId": "基于本体的网络安全知识图谱构建方法",
       "chunk_index": 11,
-      "content": "## 2.3 数据层构建\n\n本文基于VMware虚拟化软件搭建的内网环境构 建网络安全知识图谱，该图谱使用的基础数据主要分 为情报信息和拓扑信息两部分，情报信息部分主要来 源于开源的网络安全报告，这些报告提供了丰富的网 络安全情报，属于非结构化数据。拓扑信息部分通过\n\n图 2 网络安全领域本体模型\n\n<!-- image -->\n\n自动化扫描工具对网络环境中的拓扑结构和主机信息 进行探测而获得，具体的网络拓扑如图3所示，其信 息属于结构化数据。之后对获取到的数据进行预处理， 并对这些数据进行知识抽取，得到形式化的知识，然 后对其进行知识融合和知识存储，完成网络安全知识 图谱的构建。\n\n图 3 网络拓扑\n\n<!-- image -->\n\n知识抽取是从多个来源、不同结构的数据中使用 不同的方法获取知识，然后对获取到的知识进行深入 分析，分类抽取出实体、关系和属性的过程。本文使 用的网络安全数据来源广泛，涵盖了来自互联网的公 开非结构化文本数据（如安全公告）和来自网络拓扑 的结构化数据。针对非结构化数据，需要进行知识抽取， 知识抽取的过程主要分为命名实体识别和关系抽取两 部分。知识融合的目的是协调关于同一实体或者概念 的多源描述信息。知识存储是将知识融合后的数据有 效存储，从而构建成完整的知识图谱。",
+      "content": "## 2.3 数据层构建\n\n本文基于VMware虚拟化软件搭建的内网环境构 建网络安全知识图谱，该图谱使用的基础数据主要分 为情报信息和拓扑信息两部分，情报信息部分主要来 源于开源的网络安全报告，这些报告提供了丰富的网 络安全情报，属于非结构化数据。拓扑信息部分通过\n\n图 2 网络安全领域本体模型\n\n自动化扫描工具对网络环境中的拓扑结构和主机信息 进行探测而获得，具体的网络拓扑如图3所示，其信 息属于结构化数据。之后对获取到的数据进行预处理， 并对这些数据进行知识抽取，得到形式化的知识，然 后对其进行知识融合和知识存储，完成网络安全知识 图谱的构建。\n\n图 3 网络拓扑\n\n知识抽取是从多个来源、不同结构的数据中使用 不同的方法获取知识，然后对获取到的知识进行深入 分析，分类抽取出实体、关系和属性的过程。本文使 用的网络安全数据来源广泛，涵盖了来自互联网的公 开非结构化文本数据（如安全公告）和来自网络拓扑 的结构化数据。针对非结构化数据，需要进行知识抽取， 知识抽取的过程主要分为命名实体识别和关系抽取两 部分。知识融合的目的是协调关于同一实体或者概念 的多源描述信息。知识存储是将知识融合后的数据有 效存储，从而构建成完整的知识图谱。",
       "page_start": 4,
       "page_end": 5,
       "section": "2.3 数据层构建",
@@ -245,7 +245,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0005",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2图谱构建方法设计 > 2.3 数据层构建",
         "section_level": 2,
         "chunk_type": "body",
@@ -259,7 +259,7 @@
       "chunkId": "基于本体的网络安全知识图谱构建方法:p0005",
       "paperId": "基于本体的网络安全知识图谱构建方法",
       "chunk_index": 12,
-      "content": "## 2.3.1 命名实体识别\n\n命名实体识别的目标是从文本中识别和分类出具\n\n有特定意义的命名实体。传统的命名实体识别方法采 用统计方法依赖于人工提取特征，存在难以准确识别 实体以及命名实体识别效果不佳的问题，因此，本文 提出一种结合BERT预训练模型、BiLSTM、MHA和 CRF的命名实体识别模型BERT-BiLSTM-MHA-CRF。 该模型将实体识别任务转化为序列标注问题，模型的 整体结构如图4所示。\n\n图 4 BERT-BiLSTM-MHA-CRF 模型的整体结构\n\n<!-- image -->\n\n该模型包括文本输入层、基于BERT的词嵌入层、 基于BiLSTM的特征提取层、MHA层、CRF层和输 出层6个层次。通过文本输入层输入待标注的序列到 BERT层，经过BERT模型的预训练生成包含字符级、 词级和句子级的词向量，在某些复杂句子中，BERT难 以有效处理句子中的长距离依赖关系和局部顺序信息， 因此，在BERT层后面引入BiLSTM层，通过BiLSTM 模型的前向和反向传播来解决该问题。然而，BiLSTM 模型未能突出某些词语在命名实体识别任务中的重 要性。为了解决这一问题，将BiLSTM层的输出结果 输入到MHA层，MHA能够通过不同的注意力头为 BiLSTM输出的特征分配不同的权重，突出对实体识 别至关重要的局部信息，同时抑制与实体识别无关的 特征，从而实现更精准的实体识别，提高模型的效果。 然后通过CRF层进行标签预测任务，确保标签序列符 合特定的规则，并通过全局优化选择最合适的标签序 列。最终将得到的结果输入到输出层，输出层输出标\n\n注完成的序列。",
+      "content": "## 2.3.1 命名实体识别\n\n命名实体识别的目标是从文本中识别和分类出具\n\n有特定意义的命名实体。传统的命名实体识别方法采 用统计方法依赖于人工提取特征，存在难以准确识别 实体以及命名实体识别效果不佳的问题，因此，本文 提出一种结合BERT预训练模型、BiLSTM、MHA和 CRF的命名实体识别模型BERT-BiLSTM-MHA-CRF。 该模型将实体识别任务转化为序列标注问题，模型的 整体结构如图4所示。\n\n图 4 BERT-BiLSTM-MHA-CRF 模型的整体结构\n\n该模型包括文本输入层、基于BERT的词嵌入层、 基于BiLSTM的特征提取层、MHA层、CRF层和输 出层6个层次。通过文本输入层输入待标注的序列到 BERT层，经过BERT模型的预训练生成包含字符级、 词级和句子级的词向量，在某些复杂句子中，BERT难 以有效处理句子中的长距离依赖关系和局部顺序信息， 因此，在BERT层后面引入BiLSTM层，通过BiLSTM 模型的前向和反向传播来解决该问题。然而，BiLSTM 模型未能突出某些词语在命名实体识别任务中的重 要性。为了解决这一问题，将BiLSTM层的输出结果 输入到MHA层，MHA能够通过不同的注意力头为 BiLSTM输出的特征分配不同的权重，突出对实体识 别至关重要的局部信息，同时抑制与实体识别无关的 特征，从而实现更精准的实体识别，提高模型的效果。 然后通过CRF层进行标签预测任务，确保标签序列符 合特定的规则，并通过全局优化选择最合适的标签序 列。最终将得到的结果输入到输出层，输出层输出标\n\n注完成的序列。",
       "page_start": 5,
       "page_end": 6,
       "section": "2.3.1 命名实体识别",
@@ -267,7 +267,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0006:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2图谱构建方法设计 > 2.3 数据层构建 > 2.3.1 命名实体识别",
         "section_level": 3,
         "chunk_type": "body",
@@ -281,7 +281,7 @@
       "chunkId": "基于本体的网络安全知识图谱构建方法:p0006:s0001",
       "paperId": "基于本体的网络安全知识图谱构建方法",
       "chunk_index": 13,
-      "content": "## 1）BERT层\n\nBERT模型处理文本的整体流程如图5所示，BERT 模型可以分为输入嵌入层、编码器层和输出层3部分。 其中，当文本序列输入BERT模型时，首先会在开始处 添加[CLS]标志，然后在每个句子之间添加[SEP]标志， 通过输入嵌入层，会得到词嵌入、位置嵌入和分段嵌入 3部分的嵌入向量。词嵌入表示的是每个词的语义信息， 位置嵌入表示的是每个词在句子中的位置，分段嵌入则 表示的是句子在上下文中的位置。这3种嵌入向量相加， 形成了输入文本序列的综合表示并传递给编码层。编码 器层是双层Transform编码器，能够获取更加丰富的多 维度的信息特征。输出层输出每个词的最终表示向量， 作为下游任务的词嵌入向量，从而帮助模型更好地理解 文本中的语义和结构。\n\n<!-- image -->",
+      "content": "## 1）BERT层\n\nBERT模型处理文本的整体流程如图5所示，BERT 模型可以分为输入嵌入层、编码器层和输出层3部分。 其中，当文本序列输入BERT模型时，首先会在开始处 添加[CLS]标志，然后在每个句子之间添加[SEP]标志， 通过输入嵌入层，会得到词嵌入、位置嵌入和分段嵌入 3部分的嵌入向量。词嵌入表示的是每个词的语义信息， 位置嵌入表示的是每个词在句子中的位置，分段嵌入则 表示的是句子在上下文中的位置。这3种嵌入向量相加， 形成了输入文本序列的综合表示并传递给编码层。编码 器层是双层Transform编码器，能够获取更加丰富的多 维度的信息特征。输出层输出每个词的最终表示向量， 作为下游任务的词嵌入向量，从而帮助模型更好地理解 文本中的语义和结构。",
       "page_start": 6,
       "page_end": 6,
       "section": "1）BERT层",
@@ -289,7 +289,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0006:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "1）BERT层",
         "section_level": 1,
         "chunk_type": "body",
@@ -311,7 +311,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0006:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2）BiLSTM层",
         "section_level": 1,
         "chunk_type": "body",
@@ -331,7 +331,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0007:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "4）CRF层",
         "section_level": 1,
         "chunk_type": "body",
@@ -343,7 +343,7 @@
       "chunkId": "基于本体的网络安全知识图谱构建方法:p0007:s0001",
       "paperId": "基于本体的网络安全知识图谱构建方法",
       "chunk_index": 16,
-      "content": "## 2.3.2 关系抽取\n\n关系抽取是知识抽取的另一项重要的任务，旨在 从非结构化数据中自动识别出实体之间某种语义关系。 通过结合得到的实体，最终实现将非结构化的文本信 息转换成结构化的数据。针对网络安全领域非结构化 的威胁情报，关系抽取任务可以建模成对特定关系的 分类问题，其中两个实体之间的相关性将会被划分到 预定义的关系类别中。传统的关系抽取方法对语言学 和领域知识非常依赖，需要大量人工设计语法和语义 的规则。\n\n因此，为了更加准确和高效地实现威胁情报中关 系的抽取，本文设计了一种结合BERT预训练模型、 SA和CNN的关系抽取模型BERT-SA-CNN。该模型的 整体架构如图6所示，该模型包括输入层、BERT层、 SA层、CNN层和输出层5个层次。输入层负责将原始 文本数据输入到模型中，然后经过BERT层中预训练 好的BERT模型来生成高维词嵌入，捕捉每个词的上 下文信息。BERT在处理长文本时无法充分捕捉到复杂\n\n的长距离依赖和局部特征，因此，在BERT层之后引 入SA层，帮助模型进一步捕捉语义关联和长距离依赖 信息，从而提高对复杂关系的理解，同时增强模型对 文本序列中重要特征的聚焦能力。CNN层负责对经过 SA处理的词向量进行局部特征提取，最后输出层生成 结构化的关系标签，表明文本中各个实体之间的具体 关系类型。\n\n<!-- image -->",
+      "content": "## 2.3.2 关系抽取\n\n关系抽取是知识抽取的另一项重要的任务，旨在 从非结构化数据中自动识别出实体之间某种语义关系。 通过结合得到的实体，最终实现将非结构化的文本信 息转换成结构化的数据。针对网络安全领域非结构化 的威胁情报，关系抽取任务可以建模成对特定关系的 分类问题，其中两个实体之间的相关性将会被划分到 预定义的关系类别中。传统的关系抽取方法对语言学 和领域知识非常依赖，需要大量人工设计语法和语义 的规则。\n\n因此，为了更加准确和高效地实现威胁情报中关 系的抽取，本文设计了一种结合BERT预训练模型、 SA和CNN的关系抽取模型BERT-SA-CNN。该模型的 整体架构如图6所示，该模型包括输入层、BERT层、 SA层、CNN层和输出层5个层次。输入层负责将原始 文本数据输入到模型中，然后经过BERT层中预训练 好的BERT模型来生成高维词嵌入，捕捉每个词的上 下文信息。BERT在处理长文本时无法充分捕捉到复杂\n\n的长距离依赖和局部特征，因此，在BERT层之后引 入SA层，帮助模型进一步捕捉语义关联和长距离依赖 信息，从而提高对复杂关系的理解，同时增强模型对 文本序列中重要特征的聚焦能力。CNN层负责对经过 SA处理的词向量进行局部特征提取，最后输出层生成 结构化的关系标签，表明文本中各个实体之间的具体 关系类型。",
       "page_start": 7,
       "page_end": 7,
       "section": "2.3.2 关系抽取",
@@ -351,7 +351,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0007:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "4）CRF层 > 2.3.2 关系抽取",
         "section_level": 3,
         "chunk_type": "body",
@@ -373,7 +373,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0008:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "1）SA层",
         "section_level": 1,
         "chunk_type": "body",
@@ -393,7 +393,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0008:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2）CNN层",
         "section_level": 1,
         "chunk_type": "body",
@@ -413,7 +413,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0008:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2）CNN层 > 2.3.3 知识融合",
         "section_level": 3,
         "chunk_type": "body",
@@ -433,7 +433,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0008:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2）CNN层 > 2.3.4 知识存储",
         "section_level": 3,
         "chunk_type": "body",
@@ -453,7 +453,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0009:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3 实验结果及分析",
         "section_level": 1,
         "chunk_type": "body",
@@ -465,7 +465,7 @@
       "chunkId": "基于本体的网络安全知识图谱构建方法:p0009:s0001",
       "paperId": "基于本体的网络安全知识图谱构建方法",
       "chunk_index": 22,
-      "content": "## 3.1 图谱构建方法的实例验证\n\n## 3.1.1 命名实体识别实验\n\n## 1）数据集构建\n\n原始数据来源于预处理之后的非结构化情报信息， 针对命名实体识别任务，从中筛选出4430条语句，对 这些数据进行实体标注。本文针对本体模型中涉及到 的16种实体，对文本进行识别。对这16种实体，本 文使用BIO标注模式[23]进行标注，BIO标注法是一种 用于标注训练语料的方法，用来训练命名实体识别模 型。模型通过学习BIO标注法中的实体开始、内部和 外部的模式，能够较好地理解文本中实体的结构和边 界。一旦模型经过训练，就可以用于新的未见过的文本。 模型根据在训练中学到的知识，尝试识别并对新文本 中的命名实体进行分类。B-X表示实体X的开始部分， I-X表示实体X的其余部分，O表示其它非实体的部分。 BIO模式命名的标注符号及其含义如表1所示。\n\n将已经完成标注的数据按照70%、20%和10%的 比例依次划分成训练集、测试集和验证集。这样的划 分比例有助于在模型训练过程中提供足够的数据用于 学习，同时保留一部分数据用于验证模型的泛化能力 和最终评估模型的性能。各部分数据集所包含的语句 数、实体总数以及其各类实体数量如表2所示。",
+      "content": "## 1）数据集构建\n\n原始数据来源于预处理之后的非结构化情报信息， 针对命名实体识别任务，从中筛选出4430条语句，对 这些数据进行实体标注。本文针对本体模型中涉及到 的16种实体，对文本进行识别。对这16种实体，本 文使用BIO标注模式[23]进行标注，BIO标注法是一种 用于标注训练语料的方法，用来训练命名实体识别模 型。模型通过学习BIO标注法中的实体开始、内部和 外部的模式，能够较好地理解文本中实体的结构和边 界。一旦模型经过训练，就可以用于新的未见过的文本。 模型根据在训练中学到的知识，尝试识别并对新文本 中的命名实体进行分类。B-X表示实体X的开始部分， I-X表示实体X的其余部分，O表示其它非实体的部分。 BIO模式命名的标注符号及其含义如表1所示。\n\n将已经完成标注的数据按照70%、20%和10%的 比例依次划分成训练集、测试集和验证集。这样的划 分比例有助于在模型训练过程中提供足够的数据用于 学习，同时保留一部分数据用于验证模型的泛化能力 和最终评估模型的性能。各部分数据集所包含的语句 数、实体总数以及其各类实体数量如表2所示。",
       "page_start": 9,
       "page_end": 9,
       "section": "1）数据集构建",
@@ -473,7 +473,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0009:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "1）数据集构建",
         "section_level": 1,
         "chunk_type": "body",
@@ -493,7 +493,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0009:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2）实验环境配置",
         "section_level": 1,
         "chunk_type": "body",
@@ -513,7 +513,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0009:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3）评价指标",
         "section_level": 1,
         "chunk_type": "table",
@@ -535,7 +535,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0009:s0005",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3）评价指标",
         "section_level": 1,
         "chunk_type": "table",
@@ -557,7 +557,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0010:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3）评价指标",
         "section_level": 1,
         "chunk_type": "table",
@@ -579,7 +579,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0010:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3）评价指标",
         "section_level": 1,
         "chunk_type": "body",
@@ -599,7 +599,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0010:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "4）参数设置",
         "section_level": 1,
         "chunk_type": "table",
@@ -621,7 +621,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0010:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5）实验结果",
         "section_level": 1,
         "chunk_type": "table",
@@ -643,7 +643,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0011:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5）实验结果",
         "section_level": 1,
         "chunk_type": "body",
@@ -663,7 +663,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0011:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5）实验结果",
         "section_level": 1,
         "chunk_type": "body",
@@ -675,7 +675,7 @@
       "chunkId": "基于本体的网络安全知识图谱构建方法:p0011:s0002",
       "paperId": "基于本体的网络安全知识图谱构建方法",
       "chunk_index": 32,
-      "content": "## 3.1.2 关系抽取实验\n\n## 1）数据集构建\n\n与命名实体识别任务类似，当前没有公开发布的 通用网络安全领域关系抽取实验数据集，因此，使用 收集到的情报信息作为原始数据，情报信息主要来源\n\n图 7 5 种实体类型的精确率对比结果\n\n<!-- image -->\n\n图 8 5 种实体类型的召回率对比结果\n\n<!-- image -->\n\n图 9 5 种实体类型的 F1 值对比结果\n\n<!-- image -->\n\n于360安全[28]、国家计算机网络应急技术处理协调中 心[29]等平台发布的开源网络安全报告。针对关系抽取 任务，筛选出3918条语句，根据本体模型中预定义的 关系类型对其进行标注。完成数据标注之后，为能够 在数据集上科学合理地评估所提出方法的性能，将已",
+      "content": "## 1）数据集构建\n\n与命名实体识别任务类似，当前没有公开发布的 通用网络安全领域关系抽取实验数据集，因此，使用 收集到的情报信息作为原始数据，情报信息主要来源\n\n图 7 5 种实体类型的精确率对比结果\n\n图 8 5 种实体类型的召回率对比结果\n\n图 9 5 种实体类型的 F1 值对比结果\n\n于360安全[28]、国家计算机网络应急技术处理协调中 心[29]等平台发布的开源网络安全报告。针对关系抽取 任务，筛选出3918条语句，根据本体模型中预定义的 关系类型对其进行标注。完成数据标注之后，为能够 在数据集上科学合理地评估所提出方法的性能，将已",
       "page_start": 11,
       "page_end": 11,
       "section": "1）数据集构建",
@@ -683,7 +683,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0012:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "1）数据集构建",
         "section_level": 1,
         "chunk_type": "body",
@@ -705,7 +705,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0012:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "1）数据集构建",
         "section_level": 1,
         "chunk_type": "table",
@@ -727,7 +727,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0012:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "2）实验环境配置",
         "section_level": 1,
         "chunk_type": "body",
@@ -747,7 +747,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0012:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "3）评价标准",
         "section_level": 1,
         "chunk_type": "body",
@@ -767,7 +767,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0012:s0005",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "4）参数设置",
         "section_level": 1,
         "chunk_type": "table",
@@ -789,7 +789,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0012:s0006",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5）实验结果",
         "section_level": 1,
         "chunk_type": "table",
@@ -803,7 +803,7 @@
       "chunkId": "基于本体的网络安全知识图谱构建方法:p0012:s0006",
       "paperId": "基于本体的网络安全知识图谱构建方法",
       "chunk_index": 38,
-      "content": "本文提出的模型BERT-SA-CNN的精确率、召回率 和F1值都最高，分别为86.27%、86.14%和86.20%。这 是因为该模型融合了BERT的词嵌入提供了丰富的语 义信息和上下文知识，同时利用SA增强对文本的远距 离依赖的捕捉能力以及使用CNN对局部特征进行有效 提取。这种融合方式使得BERT-SA-CNN模型能够更好\n\n地理解和处理复杂的文本数据，从而在关系抽取任务 中取得了最优的效果，同时通过精确识别实体间的关 系，促进了知识图谱中关系部分的构建，为智能化检 索任务提供了更加精准的关系信息支持。\n\n本文针对上述的4种模型对管理、拥有、暴露、 使用和属于5种关系类别上的精确率、召回率和F1值 进行详细的统计分析，结果分别如图10~图12所示。 通过对每种关系类别的性能进行评估，能够全面了解 不同模型在处理特定关系类型时的表现差异。\n\n图10 5 种关系类型的精确率对比结果\n\n<!-- image -->\n\n图11 5 种关系类型的召回率对比结果\n\n<!-- image -->\n\n100%\n\n图 12 5 种关系类型的 F1 值对比结果\n\n<!-- image -->",
+      "content": "本文提出的模型BERT-SA-CNN的精确率、召回率 和F1值都最高，分别为86.27%、86.14%和86.20%。这 是因为该模型融合了BERT的词嵌入提供了丰富的语 义信息和上下文知识，同时利用SA增强对文本的远距 离依赖的捕捉能力以及使用CNN对局部特征进行有效 提取。这种融合方式使得BERT-SA-CNN模型能够更好\n\n地理解和处理复杂的文本数据，从而在关系抽取任务 中取得了最优的效果，同时通过精确识别实体间的关 系，促进了知识图谱中关系部分的构建，为智能化检 索任务提供了更加精准的关系信息支持。\n\n本文针对上述的4种模型对管理、拥有、暴露、 使用和属于5种关系类别上的精确率、召回率和F1值 进行详细的统计分析，结果分别如图10~图12所示。 通过对每种关系类别的性能进行评估，能够全面了解 不同模型在处理特定关系类型时的表现差异。\n\n图10 5 种关系类型的精确率对比结果\n\n图11 5 种关系类型的召回率对比结果\n\n100%\n\n图 12 5 种关系类型的 F1 值对比结果",
       "page_start": 12,
       "page_end": 13,
       "section": "5）实验结果",
@@ -811,7 +811,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0013:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5）实验结果",
         "section_level": 1,
         "chunk_type": "body",
@@ -825,7 +825,7 @@
       "chunkId": "基于本体的网络安全知识图谱构建方法:p0013:s0001",
       "paperId": "基于本体的网络安全知识图谱构建方法",
       "chunk_index": 39,
-      "content": "## 3.1.3 图谱展示\n\n完成命名实体识别和关系抽取过程之后，需要对\n\n知识进行融合以及存储，形成最终的网络安全知识图 谱，实现对知识的形式化表示。最终构建的部分网络 安全知识图谱如图13所示。\n\n属于\n\n图13部分网络安全知识图谱\n\n<!-- image -->",
+      "content": "## 3.1.3 图谱展示\n\n完成命名实体识别和关系抽取过程之后，需要对\n\n知识进行融合以及存储，形成最终的网络安全知识图 谱，实现对知识的形式化表示。最终构建的部分网络 安全知识图谱如图13所示。\n\n属于\n\n图13部分网络安全知识图谱",
       "page_start": 13,
       "page_end": 13,
       "section": "3.1.3 图谱展示",
@@ -833,7 +833,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0013:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5）实验结果 > 3.1.3 图谱展示",
         "section_level": 3,
         "chunk_type": "body",
@@ -847,7 +847,7 @@
       "chunkId": "基于本体的网络安全知识图谱构建方法:p0013:s0002",
       "paperId": "基于本体的网络安全知识图谱构建方法",
       "chunk_index": 40,
-      "content": "## 3.2 图谱智能化检索实验\n\n基于网络安全知识图谱的智能化检索利用知识 图谱技术和高级查询语言，相较于传统检索方式，提 供更加丰富的语义特征和结构化的表示形式，可以对 关键实体进行结构化表示，支持可视化查询和分析。 Cypher语言是一种基于Neo4j数据库的描述性图形查询 语言，具有较高的效率。在检索过程中，Cypher语言 能够将用户的查询请求转换成子图匹配任务，与网络 安全知识图谱进行匹配。网络安全知识图谱识别检索 式中的实体，并对实体间的结构关系进行查询扩展与 推理。最后，对检索处理的结果进行相关性排序，向 用户返回图形化知识结构。基于网络安全知识图谱的 智能化检索过程如图14所示。针对给定的主机节点 \"主机1\"，利用文本分类模型识别出给定的实体，规范 实体名称。通过Cypher语言对已确定的实体名称进行 搜索，可以查询出与该节点相关的实体，如软件、硬 件和操作系统。智能化检索结果如图15所示。在实际 网络安全场景中，基于图谱的智能化检索能够发掘出\n\n传统检索方法无法发现的潜在安全威胁以及使得网络 安全团队能够更高效地进行威胁分析和相关防御措施 制定。\n\n图14 知识图谱的智能化检索过程\n\n<!-- image -->\n\n存在\n\n<!-- image -->\n\n拥有\n\n图 15 智能化检索结果",
+      "content": "## 3.2 图谱智能化检索实验\n\n基于网络安全知识图谱的智能化检索利用知识 图谱技术和高级查询语言，相较于传统检索方式，提 供更加丰富的语义特征和结构化的表示形式，可以对 关键实体进行结构化表示，支持可视化查询和分析。 Cypher语言是一种基于Neo4j数据库的描述性图形查询 语言，具有较高的效率。在检索过程中，Cypher语言 能够将用户的查询请求转换成子图匹配任务，与网络 安全知识图谱进行匹配。网络安全知识图谱识别检索 式中的实体，并对实体间的结构关系进行查询扩展与 推理。最后，对检索处理的结果进行相关性排序，向 用户返回图形化知识结构。基于网络安全知识图谱的 智能化检索过程如图14所示。针对给定的主机节点 \"主机1\"，利用文本分类模型识别出给定的实体，规范 实体名称。通过Cypher语言对已确定的实体名称进行 搜索，可以查询出与该节点相关的实体，如软件、硬 件和操作系统。智能化检索结果如图15所示。在实际 网络安全场景中，基于图谱的智能化检索能够发掘出\n\n传统检索方法无法发现的潜在安全威胁以及使得网络 安全团队能够更高效地进行威胁分析和相关防御措施 制定。\n\n图14 知识图谱的智能化检索过程\n\n存在\n\n拥有\n\n图 15 智能化检索结果",
       "page_start": 13,
       "page_end": 14,
       "section": "3.2 图谱智能化检索实验",
@@ -855,7 +855,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0014:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5）实验结果 > 3.2 图谱智能化检索实验",
         "section_level": 2,
         "chunk_type": "body",
@@ -869,7 +869,7 @@
       "chunkId": "基于本体的网络安全知识图谱构建方法:p0014:s0001",
       "paperId": "基于本体的网络安全知识图谱构建方法",
       "chunk_index": 41,
-      "content": "## 3.3 图谱自动更新实验\n\n图谱自动更新实验在已有知识图谱的基础上，通 过自动化的方式将新增数据动态融入图谱中，同时保 持图谱的一致性、完整性和准确率。针对网络安全知 识图谱中的节点\"主机1\"的自动更新，系统通过动 态增量数据的采集与处理实现知识的实时扩展与融合。 首先，从本文使用的数据中提取与该节点相关的新增 实体和关系，然后将其转换为结构化的三元组形式， 通过自动化脚本，将这些增量数据插入到知识图谱中， 并且和现有的节点和关系进行融合，避免出现重复和 冲突。自动更新前的知识图谱如图16所示，自动更新 后知识图谱如图17所示。\n\n拥有\n\n图16更新前的知识图谱\n\n<!-- image -->\n\n图17更新后的知识图谱\n\n<!-- image -->\n\n在实际网络环境中，知识图谱的自动更新极大增 强了网络安全的动态响应能力。通过自动更新机制， 系统能够实时提取最新的信息，确保知识图谱始终反 映当前的威胁态势。这不仅能提升安全防护的准确率， 还能在攻击发生时迅速调整应对策略，减少人工干预， 提高应急响应效率。",
+      "content": "## 3.3 图谱自动更新实验\n\n图谱自动更新实验在已有知识图谱的基础上，通 过自动化的方式将新增数据动态融入图谱中，同时保 持图谱的一致性、完整性和准确率。针对网络安全知 识图谱中的节点\"主机1\"的自动更新，系统通过动 态增量数据的采集与处理实现知识的实时扩展与融合。 首先，从本文使用的数据中提取与该节点相关的新增 实体和关系，然后将其转换为结构化的三元组形式， 通过自动化脚本，将这些增量数据插入到知识图谱中， 并且和现有的节点和关系进行融合，避免出现重复和 冲突。自动更新前的知识图谱如图16所示，自动更新 后知识图谱如图17所示。\n\n拥有\n\n图16更新前的知识图谱\n\n图17更新后的知识图谱\n\n在实际网络环境中，知识图谱的自动更新极大增 强了网络安全的动态响应能力。通过自动更新机制， 系统能够实时提取最新的信息，确保知识图谱始终反 映当前的威胁态势。这不仅能提升安全防护的准确率， 还能在攻击发生时迅速调整应对策略，减少人工干预， 提高应急响应效率。",
       "page_start": 14,
       "page_end": 14,
       "section": "3.3 图谱自动更新实验",
@@ -877,7 +877,7 @@
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0014:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "5）实验结果 > 3.3 图谱自动更新实验",
         "section_level": 2,
         "chunk_type": "body",
@@ -899,7 +899,7 @@
       "next_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 7,
+        "chunker_version": 8,
         "section_path": "4 结束语",
         "section_level": 1,
         "chunk_type": "body",
