@@ -6,9 +6,11 @@
     ├── original.pdf        原始全文
     ├── metadata.json       书目信息 + 来源指纹（sha256）
     ├── paper.md            解析出的 Markdown（带 `<!-- page: N -->` 标记）
-    ├── chunk.json          分块结果（提取与入库共用的上下文）
-    ├── extraction.json     结构化提取结果（接了模型才有）
+    ├── chunk.json          分块结果（RAG 索引的唯一输入）
     └── result.json         本次处理的逐阶段状态
+
+结构化抽取/核查模块（`extraction.json`）已归档到 `archive/read_utils_extraction/`，
+不在当前入库链路中。
 
 所有阶段都按同一套路径找产物，所以"某一步做过了"就等于"那个文件存在且非空"，
 不需要额外的状态数据库。
@@ -45,24 +47,5 @@ def paper_dir(cache_root: str | Path, paper: PaperDocument) -> Path:
     """返回单篇论文的缓存目录（不一定存在）。"""
 
     return Path(cache_root) / safe_name(paper_key(paper))
-
-
-def has_content(path: Path) -> bool:
-    """文件存在且非空。链路上判断缓存是否可用统一走这里。"""
-
-    try:
-        return path.is_file() and path.stat().st_size > 0
-    except OSError:
-        return False
-
-
-def find_cached_fulltext(doc_dir: Path) -> Path | None:
-    """找出已存放的原始全文，命中则不重复拷贝。"""
-
-    for name in ("original.pdf", "original.html"):
-        candidate = doc_dir / name
-        if has_content(candidate):
-            return candidate
-    return None
 
 

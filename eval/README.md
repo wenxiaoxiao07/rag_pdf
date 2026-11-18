@@ -1,0 +1,30 @@
+# eval
+
+这里有两代评测脚本。产物都在 `eval/` 下且已 gitignore，**都不是正式数据集**；
+正式入库请用 `python -m utils.read_utils`。
+
+## RAG 评测（当前主用）
+
+| 文件 | 用途 |
+|---|---|
+| `run_rag_eval.py` | 校验评测集、跑检索指标、跑生成 baseline |
+| `test_rag_eval.py` | 评测核心单测（18 项，不加载 embedding/LLM） |
+| `rag_results/` | 生成物：`<run>/{queries,retrieval,answers,summary}` |
+
+评测集：`rag/eval_queries.jsonl`；别名：`rag/eval_aliases.json`。
+方法见 [../doc/rag_eval.md](../doc/rag_eval.md)，当前指标见
+[../doc/rag_eval_baseline.md](../doc/rag_eval_baseline.md)。
+
+## 解析质量评测（历史流程，仍可用）
+
+| 文件 | 用途 |
+|---|---|
+| `run_eval.py` | 批量解析并记录页数/字符/分块/噪声/耗时 |
+| `smoke_test.py` | 单篇解析冒烟 |
+| `summarize.py` | 把 `results/results.json` 汇总成表 |
+| `collect_results.py` | 打包 `eval/results/` + `eval/work/` 为回传 zip |
+| `test_parser_fallback.py` | Docling/pypdf 回退链路测试（19 项） |
+| `work/`、`results/` | 生成物 |
+
+注意：`run_eval.py` 每次重新解析并 `rmtree` 对应 `eval/work/<slug>`，不适合大规模重复评测；
+它的产物不要用于建 RAG 索引。

@@ -8,8 +8,9 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from .models import PaperDocument
-from .Prompts import VERIFY_EXTRACTION_SYSTEM_PROMPT
+from utils.read_utils.models import PaperDocument
+
+from .prompts import VERIFY_EXTRACTION_SYSTEM_PROMPT
 
 
 JsonObject = dict[str, Any]

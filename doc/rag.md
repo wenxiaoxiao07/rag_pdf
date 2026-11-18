@@ -15,10 +15,17 @@ data/paper_cache/*/chunk.json
 
 ```text
 rag/
-├── config.py         模型路径占位符、索引目录、query instruction、batch/device
+├── config.py         模型路径、索引目录、query instruction、batch/device
 ├── embedder.py       Qwen3Embedder（transformers 直接加载）+ HashEmbedder（smoke）
+├── index_store.py    manifest/chunks/embeddings 统一加载与一致性检查
 ├── build_index.py    读 chunk.json，embedding，写索引
-└── query.py          加载索引，embedding query，top-k + 过滤
+├── retriever.py      唯一检索实现：过滤 + top-k
+├── query.py          检索 CLI（薄封装）
+├── answer_service.py 检索 → 上下文 → LLM → 引用校验
+├── llm.py            echo / openai / local provider
+├── answer.py         答案 CLI
+├── diagnostics.py    分块质量诊断
+└── evaluation.py     RAG 评测核心
 ```
 
 ## Embedding 模型
@@ -31,7 +38,7 @@ rag/
 - 模型目录可以在项目外；代码只读，不复制。
 - 如果使用 HF 仓库名而不是本地路径，模型会下载到项目 `.hf`（`runtime_env.py` 已固定）。
 
-填写模型路径（三选一）：
+模型路径三选一（`rag/config.py` 已默认指向本机路径）：
 
 ```bash
 # 1. 环境变量（推荐，临时）
@@ -193,7 +200,8 @@ python -m rag.answer "多智能体系统有哪些安全防护技术？" --top-k 
 - 真实查询：
   - `大模型如何用于自动化渗透测试？` → 自动化渗透测试综述（0.7107）、PentestGPT（0.7076）等；
   - `恶意域名检测 异构图 大语言模型` → 王闪闪那篇前 3 条（0.8584 / 0.8258 / 0.8173）。
-- 正式 `data/index/` 尚未生成；填好模型路径后运行 `python -m rag.build_index` 即可。
+- 正式 `data/index/` 已生成（547 chunks，dim=1024）；chunk 或模型变化后运行
+  `python -m rag.build_index` 重建。
 
 ## 重建规则
 

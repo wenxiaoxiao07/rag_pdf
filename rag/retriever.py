@@ -2,13 +2,13 @@
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 import numpy as np
 
 from .config import BATCH_SIZE, DEVICE, INDEX_DIR, MAX_LENGTH
 from .embedder import build_embedder
+from .index_store import load_index
 
 
 class Retriever:
@@ -24,21 +24,7 @@ class Retriever:
         query_instruction: str | None = None,
     ) -> None:
         self.index_dir = Path(index_dir).expanduser().resolve()
-        manifest_path = self.index_dir / "manifest.json"
-        if not manifest_path.is_file():
-            raise FileNotFoundError(f"找不到 {manifest_path}，请先运行 python -m rag.build_index")
-
-        self.manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        embeddings_path = self.index_dir / self.manifest.get("embeddings_file", "embeddings.npy")
-        chunks_path = self.index_dir / self.manifest.get("chunks_file", "chunks.jsonl")
-        self.embeddings = np.load(embeddings_path, allow_pickle=False)
-        self.records = [
-            json.loads(line)
-            for line in chunks_path.read_text(encoding="utf-8").splitlines()
-            if line.strip()
-        ]
-        if len(self.records) != self.embeddings.shape[0]:
-            raise ValueError(f"索引不一致：chunks={len(self.records)} embeddings={self.embeddings.shape}")
+        self.manifest, self.embeddings, self.records = load_index(self.index_dir)
 
         self.backend = backend or self.manifest.get("backend", "qwen3")
         self.model_path = model or self.manifest.get("model_path") or ""
@@ -78,16 +64,15 @@ class Retriever:
             if index != position and self.records[index].get("paperId") == paper
         ]
 
-    def search(
+    def _candidate_mask(
         self,
-        query: str,
         *,
-        top_k: int = 5,
         paper_id: str = "",
         year: int = 0,
         section: str = "",
-    ) -> list[dict]:
-        query_vector = self.embedder.encode_query(query)
+    ) -> np.ndarray:
+        """按 paper/year/section 生成候选掩码；检索和候选计数共用。"""
+
         mask = np.ones(len(self.records), dtype=bool)
         if paper_id:
             mask &= np.array([record.get("paperId") == paper_id for record in self.records])
@@ -106,8 +91,32 @@ class Retriever:
                     for record in self.records
                 ]
             )
+        return mask
 
-        candidate_indices = np.where(mask)[0]
+    def candidate_count(
+        self,
+        *,
+        paper_id: str = "",
+        year: int = 0,
+        section: str = "",
+    ) -> int:
+        """返回符合过滤条件的 chunk 数，供 CLI 展示。"""
+
+        return int(np.count_nonzero(self._candidate_mask(paper_id=paper_id, year=year, section=section)))
+
+    def search(
+        self,
+        query: str,
+        *,
+        top_k: int = 5,
+        paper_id: str = "",
+        year: int = 0,
+        section: str = "",
+    ) -> list[dict]:
+        query_vector = self.embedder.encode_query(query)
+        candidate_indices = np.where(
+            self._candidate_mask(paper_id=paper_id, year=year, section=section)
+        )[0]
         if candidate_indices.size == 0:
             return []
         scores = self.embeddings[candidate_indices] @ query_vector

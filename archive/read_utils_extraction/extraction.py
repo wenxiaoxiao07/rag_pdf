@@ -6,8 +6,8 @@ import re
 from pathlib import Path
 from typing import Any
 
-from .chunkers import TextChunk, load_chunks_file
-from .models import LLMResponse, PaperDocument
+from utils.read_utils.chunkers import TextChunk, load_chunks_file
+from utils.read_utils.models import LLMResponse, PaperDocument
 
 
 JsonObject = dict[str, Any]

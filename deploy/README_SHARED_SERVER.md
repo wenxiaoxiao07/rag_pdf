@@ -47,6 +47,14 @@ WITH_CUDA=1 bash deploy/setup_user.sh    # 加 CUDA 版 torch，多约 2.5 GB
 4. 需要 GPU 时再替换 CUDA 版 torch；
 5. 装完清空 uv 缓存，打印各目录占用。
 
+RAG/后端还依赖 `numpy`、`transformers`、`fastapi`、`uvicorn`、`httpx`；当前项目 `.venv`
+已包含，但 `setup_user.sh` 还没有把它们写进安装步骤（见 `doc/项目状态.md` P4）。
+新环境可补：
+
+```bash
+uv pip install numpy transformers fastapi uvicorn httpx
+```
+
 > 为什么不用 `pip` 直接装：pip 在 docling 的依赖树上会长时间回溯（本地实测 15 分钟
 > 零网络活动、纯 CPU 空转）。uv 约 3 分钟。
 
@@ -61,6 +69,10 @@ bash deploy/check_isolation.sh
 ### 4. 先跑 1 篇看效果
 
 ```bash
+# 正式入库（写 data/paper_cache）
+python -m utils.read_utils --dir data --limit 1 --cache data/paper_cache --prefer auto
+
+# 或只做解析质量评测（写 eval/work，不碰正式数据集）
 bash deploy/run.sh --limit 1
 ```
 
@@ -68,7 +80,6 @@ bash deploy/run.sh --limit 1
 
 ```bash
 export HF_ENDPOINT=https://hf-mirror.com
-bash deploy/run.sh --limit 1
 ```
 
 ### 5. 看「每一步做了什么」
@@ -87,12 +98,30 @@ python -m utils.read_utils --dir data --limit 3
 
 `data/paper_cache/<paperId>/` 下就是最终结果：`paper.md`、`chunk.json`、`result.json`。
 
-### 6. 批量 + 回传
+### 6. 批量入库
 
 ```bash
-bash deploy/run.sh                  # 全部
-python eval/collect_results.py      # 打成 results_bundle.zip 传回本地
+python -m utils.read_utils --dir data --cache data/paper_cache --prefer auto
 ```
+
+解析质量评测/回传（可选，产物不是正式数据集）：
+
+```bash
+bash deploy/run.sh
+python eval/collect_results.py      # 打成 results_bundle.zip
+```
+
+### 7. RAG 索引与服务
+
+```bash
+python -m rag.build_index
+python -m rag.query "多智能体系统有哪些安全防护技术？" --top-k 5
+python eval/run_rag_eval.py --validate-only
+uvicorn server.main:app --host 127.0.0.1 --port 8000
+```
+
+Backend API/SSE 细节见 [../doc/backend.md](../doc/backend.md)；RAG 配置见
+[../doc/rag.md](../doc/rag.md)。
 
 ## 共用机器的礼貌
 

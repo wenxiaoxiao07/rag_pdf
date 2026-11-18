@@ -1,4 +1,4 @@
-"""论文阅读链路：PDF 解析 → Markdown → 分块 → 结构化提取 → 事实核查。"""
+"""论文入库链路：PDF 解析 → Markdown → 清洗/分块 → chunk.json。"""
 
 from .runtime_env import ensure_local_caches
 

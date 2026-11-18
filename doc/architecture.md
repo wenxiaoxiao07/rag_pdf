@@ -2,13 +2,29 @@
 
 ## 目标
 
-把 PDF 变成可检索、可引用的正文片段：
+把 PDF 变成可检索、可引用的知识库：
 
 ```text
-PDF → paper.md（带页码标记）→ chunk.json（按章节切块）→ 向量库/检索
+PDF → paper.md（带页码标记）→ chunk.json → 向量索引
+    → 检索 → 答案（带 chunkId 引用）→ 后端 API / SSE
 ```
 
-当前项目负责入库链路；embedding、向量库、检索接口尚未实现。
+## 分层与模块职责
+
+| 层 | 目录 | 职责 | 不应依赖 |
+|---|---|---|---|
+| 入库 | `utils/read_utils/` | PDF 解析、书目信息、清洗、切块 | rag / server |
+| 索引与检索 | `rag/` | embedding、索引构建、检索、答案、评测核心 | server |
+| 评测入口 | `eval/` | 解析质量评测 + RAG 评测 CLI/测试 | 正式数据集产物 |
+| 后端 | `server/` | 会话/命令/任务/事件/API/SSE | 除 `adapters/rag_unit.py` 外不 import rag |
+| 归档 | `archive/` | 当前链路未使用的旧模块 | 主链路 |
+
+关键约定：
+
+- `rag/retriever.py` 是**唯一检索实现**；`rag/query.py` 只是 CLI。
+- `rag/index_store.py` 是**唯一索引文件加载入口**（manifest/chunks/embeddings）。
+- `rag/answer_service.py` 是**唯一答案编排逻辑**；CLI 和后端 worker 共用。
+- `server/services/` 只依赖 `server/domain/ports.py`，换 SQLite/Redis/Postgres 只改 adapters。
 
 ## 目录
 
@@ -22,25 +38,46 @@ utils/read_utils/
 ├── paths.py              缓存目录与文件名约定
 ├── runtime_env.py        把 HF/torch/临时缓存固定在项目目录内
 ├── cli.py / __main__.py  `python -m utils.read_utils` 入口
-├── models.py             PaperDocument / LLMResponse / TextChunk
-├── extraction.py         结构化抽取（需要 LLM，尚未接入 CLI）
-├── verify_extraction.py  事实核查（需要 LLM，尚未接入 CLI）
-└── Prompts.py            核查提示词
+└── models.py             PaperDocument / LLMResponse
 
-eval/                     批量评测（eval/work、eval/results）
-deploy/                   安装/运行脚本与部署说明
-data/                     PDF、sidecar、正式缓存
-doc/                      项目文档
+rag/
+├── config.py             embedding/LLM 配置、索引目录、query instruction
+├── embedder.py           Qwen3Embedder + HashEmbedder
+├── index_store.py        manifest/chunks/embeddings 统一加载
+├── build_index.py        chunk.json → data/index
+├── retriever.py          唯一检索实现（过滤 + top-k）
+├── query.py              检索 CLI（薄封装）
+├── answer_service.py     检索 → 上下文 → LLM → 引用校验
+├── llm.py                echo / openai / local provider
+├── answer.py             答案 CLI
+├── diagnostics.py        分块质量诊断
+└── evaluation.py         RAG 评测核心（无模型依赖）
+
+server/
+├── domain/               模型 + Store/TaskQueue/AnswerUnit 协议
+├── adapters/             SQLiteStore / MemoryTaskQueue / RagAnswerUnit
+├── services/             Scheduler / Worker
+├── api/                  routes / schemas / security
+├── main.py               create_app + uvicorn 入口
+└── tests/                FakeAnswerUnit 驱动的 API 测试
+
+archive/read_utils_extraction/   已归档的结构化抽取/核查模块（未接入主链路）
 ```
 
-## 两个入口
+## 数据流与入口
 
-| 入口 | 产物位置 | 是否复用缓存 | 用途 |
+| 入口 | 输入 | 产物 | 用途 |
 |---|---|---|---|
-| `python -m utils.read_utils` | `data/paper_cache/<paperId>/` | 是 | **正式数据集** |
-| `eval/run_eval.py` | `eval/work/<slug>/` + `eval/results/*.json` | 否（每次重新解析） | 质量评测/对比 |
+| `python -m utils.read_utils` | `data/*.pdf` | `data/paper_cache/<paperId>/` | **正式数据集** |
+| `python -m rag.build_index` | `data/paper_cache/*/chunk.json` | `data/index/` | 建索引 |
+| `python -m rag.query` | 问题 | top-k chunk | 检索调试 |
+| `python -m rag.answer` | 问题 | 答案 + sources | 单轮答案 |
+| `uvicorn server.main:app` | HTTP/SSE | 会话/run/事件 | 后端服务 |
+| `eval/run_eval.py` | `data/*.pdf` | `eval/work/`、`eval/results/` | 解析质量评测 |
+| `eval/run_rag_eval.py` | 评测集 + 索引 | `eval/rag_results/<run>/` | RAG 检索/生成评测 |
 
-后续 RAG 只读 `data/paper_cache/*/chunk.json`；`eval/work` 只用于人工检查评测结果。
+RAG 建索引只读 `data/paper_cache/*/chunk.json`；**不要从 `eval/work` 建索引**，
+否则同一篇会出现两套 paperId/chunkId。
 
 ## 单篇管线（process.py）
 
@@ -71,12 +108,15 @@ process_pdf(pdf)
 - `docling`：强制 Docling；导入失败、解析异常、抽不到正文 → pypdf，`notes` 记录原因。
 - `pypdf`：强制 pypdf。
 
-Docling 的价值：双栏阅读顺序、标题层级、表格转 Markdown、扫描件 OCR；pypdf 保证任何环境都有一条可跑通的路径。
+Docling 的价值：双栏阅读顺序、标题层级、表格转 Markdown、扫描件 OCR；pypdf 保证任何环境
+都有一条可跑通的路径。
 
 ## 缓存与版本
 
-- `paper.md`：存在且非空即复用。**已知限制：没有按源 PDF 内容 hash 失效**，同一 `paperId` 换了 PDF 仍会复用旧 `paper.md`。未来应加 `source_sha256`。
-- `chunk.json`：只有 `chunker_version` 和 `markdown_sha256` 都匹配、且块长合法时才复用；清洗/切块规则变化时递增 `CHUNKER_VERSION`。
+- `paper.md`：存在且非空即复用。**已知限制：没有按源 PDF 内容 hash 失效**，同一 `paperId`
+  换了 PDF 仍会复用旧 `paper.md`。未来应加 `source_sha256`。
+- `chunk.json`：只有 `chunker_version` 和 `markdown_sha256` 都匹配、且块长合法时才复用；
+  清洗/切块规则变化时递增 `CHUNKER_VERSION`。
 - `metadata.json`：每次运行都会从 sidecar/paper.md 重新生成；`paper.md` 头部同步重写。
 - `result.json`：本次处理的统计；缓存命中时 `parse.seconds` 接近 0。
 
@@ -96,12 +136,14 @@ PIP_CACHE_DIR=.pipcache
 UV_CACHE_DIR=.uvcache
 ```
 
-`deploy/setup.sh`、`deploy/setup_user.sh`、`deploy/run.sh` 也设置了同样的路径。
+`deploy/setup.sh`、`deploy/setup_user.sh`、`deploy/run.sh` 也设置了同样的路径
+（目前有重复，后续可抽成 `deploy/env.sh`）。
 
 ## 当前设计限制
 
 - `paper.md` 缓存不按源文件 hash 失效（见上）。
 - `eval/run_eval.py` 每次都重新解析，且会 `rmtree` 对应 `eval/work/<slug>`；不适合大规模重复评测。
 - Docling 转换器在每个文档解析时重新构造，模型会重复加载；千级数据需要按 worker 复用。
-- 抽取/核查模块（`extraction.py`、`verify_extraction.py`）需要 LLM provider，目前没有接入 CLI。
-- 尚无 embedding、向量库、检索接口。
+- 结构化抽取/核查模块已归档到 `archive/read_utils_extraction/`，主链路不依赖 LLM 抽取。
+- 后端尚无 token 级流式输出；SSE 目前推 `retrieval.completed` + 最终 `answer.completed`。
+- 检索仍会把首页元数据/引用格式当作正文（见 [项目优化清单.md](项目优化清单.md) P0）。

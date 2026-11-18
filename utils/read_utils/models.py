@@ -1,4 +1,8 @@
-"""论文阅读链路用到的两个数据模型：论文本身，以及一次 LLM 调用的结果。"""
+"""论文阅读链路用到的两个数据模型：论文本身，以及一次 LLM 调用的结果。
+
+`LLMResponse` 目前只被 `archive/read_utils_extraction/` 使用；主链路只依赖
+`PaperDocument`。
+"""
 
 from __future__ import annotations
 

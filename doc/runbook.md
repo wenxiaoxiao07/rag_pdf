@@ -119,7 +119,9 @@ data/paper_cache/<paperId>/chunk.json
 
 ## 5. 评测（可选）
 
-`eval/run_eval.py` 是质量评测工具，产物在 `eval/work` 和 `eval/results`，不是正式数据集。
+### 5.1 解析质量评测
+
+`eval/run_eval.py` 是解析质量评测工具，产物在 `eval/work` 和 `eval/results`，不是正式数据集。
 
 ```bash
 # 只跑指定文件，结果单独写到 results_rest.json
@@ -136,6 +138,27 @@ python eval/run_eval.py \
 - 直接 `python eval/run_eval.py` 前先确认 `venv=True docling=True`。
 - PyMuPDF 未安装时 `raw_pymupdf` 列为空。
 
+### 5.2 RAG 评测
+
+评测集和别名在 `rag/eval_queries.jsonl`、`rag/eval_aliases.json`，产物在
+`eval/rag_results/`（已 gitignore）。
+
+```bash
+# 只校验评测集与 gold 映射（不加载模型）
+python eval/run_rag_eval.py --validate-only
+
+# 检索指标
+python eval/run_rag_eval.py --retrieval --top-k 5,10 --run-name baseline
+
+# 检索 + 生成（Qwen3-1.7B / 8B 均可）
+python eval/run_rag_eval.py --all --provider local \
+  --model-path /abs/path/to/Qwen3-1.7B \
+  --top-k 5,10 --answer-top-k 6 \
+  --run-name baseline --summary doc/rag_eval_baseline.md
+```
+
+指标定义见 [rag_eval.md](rag_eval.md)；当前结果见 [rag_eval_baseline.md](rag_eval_baseline.md)。
+
 ## 6. 为 RAG 建索引
 
 只读：
@@ -144,32 +167,21 @@ python eval/run_eval.py \
 data/paper_cache/*/chunk.json
 ```
 
-建议索引字段：
-
-```python
-{
-    "chunkId": chunk["chunkId"],
-    "content": chunk["content"],
-    "paperId": chunk["paperId"],
-    "title": paper.get("title"),
-    "authors": paper.get("authors", []),
-    "year": paper.get("year"),
-    "doi": paper.get("doi"),
-    "section": chunk["section"],
-    "section_path": chunk["metadata"].get("section_path"),
-    "page_start": chunk["page_start"],
-    "page_end": chunk["page_end"],
-}
+```bash
+export RAG_EMBEDDING_MODEL=/abs/path/to/Qwen3-Embedding-0.6B   # 可选，config.py 已有默认值
+python -m rag.build_index
 ```
 
-检索命中后可用 `previous_chunk_id`/`next_chunk_id` 扩上下文，用 `page_start` 回查
-`paper.md` 的 `<!-- page: N -->`。
+索引记录字段由 `rag/build_index.py` 的 `load_records` 决定：`chunkId / content / paperId /
+title / authors / year / venue / doi / section / section_path / section_level /
+page_start / page_end`。检索命中后可用 `previous_chunk_id`/`next_chunk_id` 扩上下文，
+用 `page_start` 回查 `paper.md` 的 `<!-- page: N -->`。
 
 不要从 `eval/work` 和 `data/paper_cache` 同时建索引。
 
 ## 7. Git
 
-仓库已初始化（`git init`），尚未提交。`.gitignore` 默认：
+仓库已有多次提交（最新 `472ff7a`），当前没有 remote。`.gitignore` 默认：
 
 - 忽略：`.venv/`、`.hf/`、`.uvcache/`、`.pipcache/`、`.cache/`、`.tmp/`、`.python/`、
   `__pycache__/`、`*.pyc`、`eval/work/`、`eval/results/`、`*.log`、
@@ -190,11 +202,13 @@ data/paper_cache/*/original.pdf
 data/paper_cache/
 ```
 
-首次提交：
+提交前先跑测试，确认整理/改动没有破坏行为：
 
 ```bash
-git add .
-git commit -m "Initial commit: PDF ingestion pipeline and dataset"
+python -m unittest discover -s server/tests -v
+python eval/test_rag_eval.py
+python eval/test_parser_fallback.py
+python eval/run_rag_eval.py --validate-only
 ```
 
 ## 8. 权限

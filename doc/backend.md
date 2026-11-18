@@ -109,9 +109,9 @@ OpenAPI 文档：`http://127.0.0.1:8000/docs`。
 # 默认 LLM provider 是 echo（不接生成模型，验证链路）
 uvicorn server.main:app --host 127.0.0.1 --port 8000
 
-# 接本地生成模型
+# 接本地生成模型（1.7B 用于流程验证，8B 用于正式效果）
 RAG_LLM_BACKEND=local \
-RAG_LLM_MODEL_PATH=/home/user/data/2025/wen/Pre_Models/Qwen3_1.7B \
+RAG_LLM_MODEL_PATH=/home/user/data/2025/wen/Pre_Models/Qwen3_8B \
 uvicorn server.main:app --host 127.0.0.1 --port 8000
 
 # 接 OpenAI 兼容服务
@@ -154,7 +154,8 @@ SSE 可以手工用 `curl -N` 验证，或用 `TestClient.stream`。
 - 运行中取消是协作式的：worker 在检索后/生成后检查；本地生成模型无法中途逐 token 中断；
 - 鉴权是开发期 `X-User-Id`，限流是进程内内存版；
 - 单 worker、单进程；多 worker 需要 Postgres/Redis 与任务租约；
-- 还没有多轮对话、答案评测、人工审批。
+- 还没有多轮对话、答案忠实度评测、人工审批；检索/生成 baseline 已建（见
+  [rag_eval_baseline.md](rag_eval_baseline.md)）。
 
 ## 下一步
 

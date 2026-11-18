@@ -15,9 +15,10 @@ __pycache__/
 .cache/
 .tmp/
 
-# 评测生成物（run_eval.py 可重新生成）
+# 评测生成物（run_eval.py / run_rag_eval.py 可重新生成）
 eval/work/
 eval/results/
+eval/rag_results/
 
 # RAG 索引（build_index.py 可重新生成，依赖 embedding 模型）
 data/index/

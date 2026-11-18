@@ -1,5 +1,8 @@
 # 切块规则与质量审计
 
+> 当前 chunker v6 **还没有 `chunk_type`**；P0 计划增加类型标记并升级到 v7，
+> 然后重建 `chunk.json` 与 `data/index`。字段设计见 [项目优化清单.md](项目优化清单.md) 第 6 节。
+
 ## chunker v6 规则
 
 清洗阶段（`preprocess_markdown_body`）：

@@ -363,8 +363,8 @@ def build_chunks_file(
 ) -> ChunkBuildResult:
     """读取 Markdown，清理非正文内容后切分，并写入 chunk.json。
 
-    中文注释：这个文件是后续全文提取和向量化共同使用的“同一份上下文”。这样
-    extraction.json 里引用的 chunkId，和向量库里的 chunkId 可以保持一致。
+    中文注释：这个文件是 RAG 索引的唯一输入；chunkId 会随索引写入
+    chunks.jsonl，并在答案引用中保持稳定。
     """
 
     output_path = chunks_path or markdown_path.parent / "chunk.json"
