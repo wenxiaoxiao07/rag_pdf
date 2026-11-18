@@ -128,6 +128,10 @@ eval/rag_results/<run>/
 指标只在 [rag_eval_baseline.md](rag_eval_baseline.md) 维护，本文件不再复制数字。
 该文档由评测脚本生成，包含检索/生成聚合、分类型表现、未命中 query 和负例统计。
 
+> 2026-11-18 P0 第一步：索引升到 `index_version=2`，只增加 `chunk_type` 等元数据，
+> chunk 文本、顺序和 embeddings 均未变化，因此 baseline 指标仍然可比；第二步做索引过滤后
+> 需要重新跑 baseline。
+
 更新 baseline：
 
 ```bash

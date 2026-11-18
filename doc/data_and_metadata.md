@@ -50,6 +50,10 @@ data/
 
 `chunk.json` 顶层还有一份 `paper` 书目块，内容与 metadata 的 title/authors/year/venue/doi 对齐，检索时不必再回查 metadata.json。
 
+chunker v7 起，每个 chunk 的 `metadata` 还包含 `chunk_type`、`is_front_matter` 和
+`chunk_flags`；建索引时这些字段会提升到 `chunks.jsonl` 记录顶层，供诊断和后续过滤使用。
+类型定义见 [chunking_and_quality.md](chunking_and_quality.md)。
+
 ## 当前 10 篇的元数据
 
 | paperId | 标题 | 作者 | 年份 | 期刊/会议 | DOI |

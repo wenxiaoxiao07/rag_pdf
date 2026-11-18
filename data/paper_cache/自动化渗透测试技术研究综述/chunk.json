@@ -1,7 +1,7 @@
 {
   "paperId": "自动化渗透测试技术研究综述",
   "chunker": "page",
-  "chunker_version": 6,
+  "chunker_version": 7,
   "markdown_sha256": "23ce8bc8fe8de4977f96fb8b514e365b94551ab52cb3ea54a0cc6f2e0a61917b",
   "chunks": [
     {
@@ -16,9 +16,15 @@
       "next_chunk_id": "自动化渗透测试技术研究综述:p0001:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "自动化渗透测试技术研究综述 *",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "title",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "front_matter",
+          "title"
+        ]
       }
     },
     {
@@ -33,9 +39,15 @@
       "next_chunk_id": "自动化渗透测试技术研究综述:p0001:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "Survey on Automated Penetration Testing Technology Research",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "title",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "image",
+          "title"
+        ]
       }
     },
     {
@@ -50,9 +62,14 @@
       "next_chunk_id": "自动化渗透测试技术研究综述:p0002:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "Survey on Automated Penetration Testing Technology Research",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "image"
+        ]
       }
     },
     {
@@ -67,9 +84,12 @@
       "next_chunk_id": "自动化渗透测试技术研究综述:p0002:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "Survey on Automated Penetration Testing Technology Research",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -84,9 +104,14 @@
       "next_chunk_id": "自动化渗透测试技术研究综述:p0002:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "Survey on Automated Penetration Testing Technology Research",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "table",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "table"
+        ]
       }
     },
     {
@@ -101,9 +126,14 @@
       "next_chunk_id": "自动化渗透测试技术研究综述:p0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "1 渗透测试技术相关标准和规范",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "image"
+        ]
       }
     },
     {
@@ -118,9 +148,14 @@
       "next_chunk_id": "自动化渗透测试技术研究综述:p0005:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "1 渗透测试技术相关标准和规范",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "image"
+        ]
       }
     },
     {
@@ -135,9 +170,14 @@
       "next_chunk_id": "自动化渗透测试技术研究综述:p0005:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "2 基于规则的自动化渗透",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "image"
+        ]
       }
     },
     {
@@ -152,9 +192,14 @@
       "next_chunk_id": "自动化渗透测试技术研究综述:p0005:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "2 基于规则的自动化渗透 > 2.1 基于单类规则的自动渗透",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "table",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "table"
+        ]
       }
     },
     {
@@ -169,9 +214,12 @@
       "next_chunk_id": "自动化渗透测试技术研究综述:p0006:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "2 基于规则的自动化渗透 > 2.2 基于多类规则的集成化自动渗透",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -186,9 +234,14 @@
       "next_chunk_id": "自动化渗透测试技术研究综述:p0006:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "2 基于规则的自动化渗透 > 2.2 基于多类规则的集成化自动渗透",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "image"
+        ]
       }
     },
     {
@@ -203,9 +256,14 @@
       "next_chunk_id": "自动化渗透测试技术研究综述:p0007:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "2 基于规则的自动化渗透 > 2.3 渗透规则提取技术与方法",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "image"
+        ]
       }
     },
     {
@@ -220,9 +278,12 @@
       "next_chunk_id": "自动化渗透测试技术研究综述:p0007:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "2 基于规则的自动化渗透 > 2.3 渗透规则提取技术与方法",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -237,9 +298,12 @@
       "next_chunk_id": "自动化渗透测试技术研究综述:p0007:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "2 基于规则的自动化渗透 > 2.4 漏洞利用载荷及辅助信息的自动生成",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -254,9 +318,12 @@
       "next_chunk_id": "自动化渗透测试技术研究综述:p0008:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "2 基于规则的自动化渗透 > 2.5 小 结",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -271,9 +338,14 @@
       "next_chunk_id": "自动化渗透测试技术研究综述:p0008:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "3 基于模型的自动化渗透",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "image"
+        ]
       }
     },
     {
@@ -288,9 +360,12 @@
       "next_chunk_id": "自动化渗透测试技术研究综述:p0009:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "3 基于模型的自动化渗透 > 3.1 渗透场景的机器理解",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -305,9 +380,12 @@
       "next_chunk_id": "自动化渗透测试技术研究综述:p0009:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "3 基于模型的自动化渗透 > 3.1 渗透场景的机器理解",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -322,9 +400,12 @@
       "next_chunk_id": "自动化渗透测试技术研究综述:p0009:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "3 基于模型的自动化渗透 > 3.2 渗透路径规划",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -339,9 +420,12 @@
       "next_chunk_id": "自动化渗透测试技术研究综述:p0010:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "3 基于模型的自动化渗透 > 3.2 渗透路径规划",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -356,9 +440,12 @@
       "next_chunk_id": "自动化渗透测试技术研究综述:p0010:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "3 基于模型的自动化渗透 > 3.2 渗透路径规划",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -373,9 +460,12 @@
       "next_chunk_id": "自动化渗透测试技术研究综述:p0010:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "3 基于模型的自动化渗透 > 3.3 渗透知识库",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -390,9 +480,12 @@
       "next_chunk_id": "自动化渗透测试技术研究综述:p0011:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "3 基于模型的自动化渗透 > 3.3 渗透知识库",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -407,9 +500,14 @@
       "next_chunk_id": "自动化渗透测试技术研究综述:p0011:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "3 基于模型的自动化渗透 > 3.4 渗透过程的自主决策",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "image"
+        ]
       }
     },
     {
@@ -424,9 +522,12 @@
       "next_chunk_id": "自动化渗透测试技术研究综述:p0012:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "3 基于模型的自动化渗透 > 3.4 渗透过程的自主决策",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -441,9 +542,12 @@
       "next_chunk_id": "自动化渗透测试技术研究综述:p0012:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "3 基于模型的自动化渗透 > 3.4 渗透过程的自主决策",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -458,9 +562,14 @@
       "next_chunk_id": "自动化渗透测试技术研究综述:p0012:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "3 基于模型的自动化渗透 > 3.5 小 结",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "table",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "table"
+        ]
       }
     },
     {
@@ -475,9 +584,14 @@
       "next_chunk_id": "自动化渗透测试技术研究综述:p0013:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "3 基于模型的自动化渗透 > 3.5 小 结",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "table",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "table"
+        ]
       }
     },
     {
@@ -492,9 +606,14 @@
       "next_chunk_id": "自动化渗透测试技术研究综述:p0013:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "3 基于模型的自动化渗透 > 3.5 小 结",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "table",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "table"
+        ]
       }
     },
     {
@@ -509,9 +628,12 @@
       "next_chunk_id": "自动化渗透测试技术研究综述:p0013:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "4 总结与展望",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -526,9 +648,14 @@
       "next_chunk_id": "自动化渗透测试技术研究综述:p0014:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "4 总结与展望 > 4.1 基于RPC的渗透框架",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "image"
+        ]
       }
     },
     {
@@ -543,9 +670,12 @@
       "next_chunk_id": "自动化渗透测试技术研究综述:p0014:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "4 总结与展望 > 4.2 动作空间构建与渗透动作优选",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -560,9 +690,12 @@
       "next_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "4 总结与展望 > 4.3 漏洞组合利用",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     }
   ],

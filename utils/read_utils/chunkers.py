@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import unicodedata
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -14,7 +15,19 @@ from .models import PaperDocument
 JsonObject = dict[str, Any]
 
 # chunk.json 的结构版本。改了切分/清洗规则就加一，旧缓存会自动重建。
-CHUNKER_VERSION = 6
+CHUNKER_VERSION = 7
+
+# 块类型：默认检索只应使用 body；其余类型由索引/检索层按策略过滤或降权。
+CHUNK_TYPES = (
+    "front_matter",
+    "title",
+    "abstract",
+    "body",
+    "table",
+    "figure_caption",
+    "image",
+    "back_matter",
+)
 
 
 def count_headings(markdown: str) -> int:
@@ -153,6 +166,7 @@ class PageChunker(BaseChunker):
         )
         _renumber_chunks(chunks, paper_id)
         _attach_neighbors(chunks)
+        _apply_chunk_types(chunks, paper)
         return chunks
 
 
@@ -744,6 +758,216 @@ def _is_back_matter_heading(line: str) -> bool:
     """判断一行是否是文末声明类标题（伦理、利益冲突、致谢等）。"""
 
     return _normalise_label(line) in _BACK_MATTER_LABELS
+
+
+# ---- chunk 类型标注 ----
+# 目标：先给每个块打标签，不改切分边界，也不在第一步改变检索行为。
+# 索引/检索层后续可以按 chunk_type 过滤 front_matter/back_matter/image。
+
+_FRONT_MATTER_PATTERN = re.compile(
+    r"(?m)^\s*(?:#{1,6}\s*)?(?:"
+    r"中图分类号|文献标志码|文章编号|中文引用格式|英文引用格式|引用格式|"
+    r"收稿日期|收稿时间|修改时间|采用时间|基金项目|作者简介|通信作者|"
+    r"DOI\s*[:：]|doi\s*[:：]"
+    r")",
+    re.I,
+)
+_JOURNAL_PATTERN = re.compile(
+    r"学\s*报|JOURNAL\s+OF|USENIX|ADVANCED\s+COMPUTING\s+SYSTEMS\s+ASSOCIATION|"
+    r"Proceedings|Symposium|Conference\s+on",
+    re.I,
+)
+_ABSTRACT_START_PATTERN = re.compile(
+    r"^\s*#{0,6}\s*(?:摘\s*要|abstract)\s*[:：]",
+    re.I,
+)
+_BACK_MATTER_START_PATTERN = re.compile(
+    r"^\s*#{0,6}\s*(?:"
+    r"references?|bibliography|acknowledg(?:e)?ments?|author\s+contributions?|"
+    r"funding|declarations?|data\s+availability|conflict\s+of\s+interest"
+    r")",
+    re.I,
+)
+_TABLE_LINE = re.compile(r"(?m)^\s*\|")
+_IMAGE_PLACEHOLDER = re.compile(r"<!--\s*image\s*-->", re.I)
+_TEXT_PATTERN = re.compile(r"[A-Za-z一-鿿]")
+_FIGURE_CAPTION_PATTERN = re.compile(
+    r"^(?:#{1,6}\s*)?(?:fig(?:ure)?\.?|图)\s*[0-9０-９一二三四五六七八九十]+",
+    re.I,
+)
+_AFFILIATION_PATTERN = re.compile(
+    r"大学|学院|研究所|研究院|中心|有限公司|university|institute|college|school|center|"
+    r"@|e-?mail",
+    re.I,
+)
+_NUMBERED_HEADING = re.compile(r"^#{1,6}\s*\d+(?:\.\d+)*\s+\S")
+_PAPER_LEVEL_LABELS = _ABSTRACT_LABELS | _BODY_START_LABELS | _BACK_MATTER_LABELS | {
+    "keywords",
+    "关键词",
+}
+
+
+def _normalise_for_match(value: Any) -> str:
+    """NFKC + 去空白 + casefold，用于标题/章节标签比较。"""
+
+    text = unicodedata.normalize("NFKC", str(value or "")).casefold()
+    return re.sub(r"\s+", "", text)
+
+
+def _nfkc_casefold(value: Any) -> str:
+    """NFKC + casefold，但保留空白，用于正则匹配全角字符。"""
+
+    return unicodedata.normalize("NFKC", str(value or "")).casefold()
+
+
+def _looks_like_title_block(
+    text: str,
+    section: str,
+    paper_title: str,
+    page: int | None,
+) -> bool:
+    """判断首页块是否主要是论文标题/作者块。"""
+
+    if page != 1:
+        return False
+    first_line = next((line.strip() for line in text.splitlines() if line.strip()), "")
+    # 中图分类号/引用格式/期刊页眉经常也包含论文标题，必须先排除，
+    # 否则“标题命中”会把它们误当成 title 块。
+    if first_line:
+        first_norm = _nfkc_casefold(first_line)
+        if _FRONT_MATTER_PATTERN.search(first_norm) or _JOURNAL_PATTERN.search(first_norm):
+            return False
+
+    title_key = _normalise_for_match(paper_title).strip("*")
+    head = _normalise_for_match(text[:400])
+    if title_key and len(title_key) >= 5 and title_key in head:
+        return True
+
+    # 注意：不能只凭 section == title 判断——同一章节下的摘要/正文块
+    # 也会共享这个 section，必须要求正文里真的出现标题或作者/单位。
+    if not first_line.startswith("#") or _NUMBERED_HEADING.match(first_line):
+        return False
+    first_label = _normalise_label(first_line)
+    if first_label in _PAPER_LEVEL_LABELS:
+        return False
+    return bool(_AFFILIATION_PATTERN.search(text[:500]))
+
+
+def _looks_like_abstract(text: str, section: str) -> bool:
+    """摘要 / Abstract / Keywords 块。"""
+
+    label = _normalise_label(section)
+    if label in _ABSTRACT_LABELS or label in {"keywords", "关键词"}:
+        return True
+    return bool(_ABSTRACT_START_PATTERN.match(unicodedata.normalize("NFKC", text[:200])))
+
+
+def _looks_like_back_matter(text: str, section: str, page: int | None) -> bool:
+    """参考文献/致谢/Funding/Author Contributions 等文末内容。"""
+
+    label = _normalise_label(section)
+    if page != 1 and (
+        label in _BACK_MATTER_LABELS
+        or label.startswith("acknowledg")
+        or label.startswith("appendix")
+        or label.startswith("附录")
+    ):
+        return True
+    return bool(
+        _BACK_MATTER_START_PATTERN.match(unicodedata.normalize("NFKC", text[:200]))
+    )
+
+
+def _front_matter_signal(text: str, section: str, page: int | None) -> tuple[bool, bool]:
+    """返回 (是否含前置元数据信号, 是否是强前置块)。
+
+    strong=True 表示信号出现在块的前 200 字符，块本身基本就是引用格式/期刊页眉；
+    strong=False 可能是摘要/正文末尾附带的收稿日期/基金项目，后续应按行清理而不是整块丢弃。
+    """
+
+    if page != 1:
+        return False, False
+    normalised = _nfkc_casefold(text)
+    match = _FRONT_MATTER_PATTERN.search(normalised)
+    journal = bool(_JOURNAL_PATTERN.search(_nfkc_casefold(section + " " + text[:200])))
+    any_signal = bool(match) or journal
+    # 只把块开头附近（前 120 字符）的引用格式/收稿日期当作“整块前置元数据”；
+    # 正文中间或末尾附带的一行收稿日期不应把整块判成 front_matter。
+    strong = journal or bool(match and match.start() <= 120)
+    return any_signal, strong
+
+
+def classify_chunk(
+    *,
+    content: str,
+    page_start: int | None,
+    section: str,
+    paper_title: str,
+) -> tuple[str, bool, list[str]]:
+    """给一个 chunk 标注 (chunk_type, is_front_matter, chunk_flags)。
+
+    `chunk_type` 是主类型；`chunk_flags` 记录混合块里的所有信号，例如
+    “标题 + 摘要 + 收稿日期”会同时带 title/abstract/front_matter 标记。
+    `is_front_matter` 只在主类型为 front_matter 时为 True，避免把混合块整块误删。
+    """
+
+    text = str(content or "").strip()
+    stripped = _IMAGE_PLACEHOLDER.sub("", text).strip()
+    flags: set[str] = set()
+
+    if _IMAGE_PLACEHOLDER.search(text):
+        flags.add("image")
+    # 全角英文（如 Ａｂｓｔｒａｃｔ）先 NFKC 再判断是否有正文，
+    # 否则会被误判成纯图片块。
+    if not _TEXT_PATTERN.search(_nfkc_casefold(stripped)):
+        return "image", False, ["image"]
+
+    if _looks_like_back_matter(text, section, page_start):
+        flags.add("back_matter")
+    if _looks_like_title_block(text, section, paper_title, page_start):
+        flags.add("title")
+    any_front, strong_front = _front_matter_signal(text, section, page_start)
+    if any_front:
+        flags.add("front_matter")
+    if _looks_like_abstract(text, section):
+        flags.add("abstract")
+    if len(_TABLE_LINE.findall(text)) >= 3:
+        flags.add("table")
+    if _FIGURE_CAPTION_PATTERN.match(stripped):
+        flags.add("figure_caption")
+
+    if "back_matter" in flags:
+        chunk_type = "back_matter"
+    elif "title" in flags:
+        chunk_type = "title"
+    elif strong_front:
+        chunk_type = "front_matter"
+    elif "abstract" in flags:
+        chunk_type = "abstract"
+    elif "table" in flags:
+        chunk_type = "table"
+    elif "figure_caption" in flags:
+        chunk_type = "figure_caption"
+    else:
+        chunk_type = "body"
+
+    return chunk_type, chunk_type == "front_matter", sorted(flags)
+
+
+def _apply_chunk_types(chunks: list[TextChunk], paper: PaperDocument) -> None:
+    """把类型字段写进每个 chunk 的 metadata；不改变内容与边界。"""
+
+    paper_title = str(paper.title or "")
+    for chunk in chunks:
+        chunk_type, is_front_matter, flags = classify_chunk(
+            content=chunk.content,
+            page_start=chunk.page_start,
+            section=chunk.section,
+            paper_title=paper_title,
+        )
+        chunk.metadata["chunk_type"] = chunk_type
+        chunk.metadata["is_front_matter"] = is_front_matter
+        chunk.metadata["chunk_flags"] = flags
 
 
 def _split_by_page_marker(markdown: str) -> list[JsonObject]:

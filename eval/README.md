@@ -9,6 +9,7 @@
 |---|---|
 | `run_rag_eval.py` | 校验评测集、跑检索指标、跑生成 baseline |
 | `test_rag_eval.py` | 评测核心单测（18 项，不加载 embedding/LLM） |
+| `test_chunk_types.py` | chunk 类型标注单测（10 项，不加载 PDF/模型） |
 | `rag_results/` | 生成物：`<run>/{queries,retrieval,answers,summary}` |
 
 评测集：`rag/eval_queries.jsonl`；别名：`rag/eval_aliases.json`。

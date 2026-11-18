@@ -3,7 +3,7 @@
 产物（默认 data/index/）：
     embeddings.npy   float32, L2 normalized
     chunks.jsonl     每个 chunk 的元数据 + 正文
-    manifest.json    模型、维度、chunk 数、query instruction 等
+    manifest.json    模型、维度、chunk 数、chunk_type 分布、query instruction 等
 
 用法：
     # 真实模型（先在 rag/config.py 或环境变量里填模型路径）
@@ -73,6 +73,9 @@ def load_records(cache_dir: Path) -> tuple[list[dict], int, list[int]]:
                     "section": chunk.get("section") or "",
                     "section_path": metadata.get("section_path") or "",
                     "section_level": metadata.get("section_level") or 0,
+                    "chunk_type": metadata.get("chunk_type") or "",
+                    "is_front_matter": bool(metadata.get("is_front_matter")),
+                    "chunk_flags": list(metadata.get("chunk_flags") or []),
                     "page_start": chunk.get("page_start"),
                     "page_end": chunk.get("page_end"),
                     "content": content,
@@ -154,8 +157,13 @@ def main(argv: list[str] | None = None) -> int:
         for record in records:
             handle.write(json.dumps(record, ensure_ascii=False) + "\n")
 
+    chunk_type_counts: dict[str, int] = {}
+    for record in records:
+        chunk_type = str(record.get("chunk_type") or "untagged")
+        chunk_type_counts[chunk_type] = chunk_type_counts.get(chunk_type, 0) + 1
+
     manifest = {
-        "index_version": 1,
+        "index_version": 2,
         "created_at": datetime.now().astimezone().isoformat(timespec="seconds"),
         "backend": args.backend,
         "model": getattr(embedder, "model_path", args.model),
@@ -168,6 +176,7 @@ def main(argv: list[str] | None = None) -> int:
         "chunk_count": len(records),
         "paper_count": paper_count,
         "chunker_versions": versions,
+        "chunk_type_counts": dict(sorted(chunk_type_counts.items())),
         "source_dir": str(cache_dir),
         "embeddings_file": embeddings_path.name,
         "chunks_file": chunks_path.name,

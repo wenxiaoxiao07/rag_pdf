@@ -5,6 +5,7 @@
 - 句末标点、标题开头、重复标题行
 - 跨页块、空 section_path、纯图片块
 - 前置元数据类块、表格类块、重复块
+- v7 `chunk_type` / `chunk_flags` 分布（索引记录没有类型字段时显示 untagged）
 - 每篇 chunk 数、最小块示例、前置元数据示例
 
 用法：
@@ -84,6 +85,19 @@ def analyze(records: list[dict], tokenizer_path: str | None) -> dict:
         paper = str(record.get("paperId") or "")
         per_paper[paper] = per_paper.get(paper, 0) + 1
 
+    chunk_types: dict[str, int] = {}
+    chunk_flags: dict[str, int] = {}
+    tags: dict[str, int] = {}
+    for record in records:
+        metadata = record.get("metadata") or {}
+        # 索引记录把类型字段提升到了顶层；旧索引则可能只在 metadata 里。
+        chunk_type = str(record.get("chunk_type") or metadata.get("chunk_type") or "untagged")
+        chunk_types[chunk_type] = chunk_types.get(chunk_type, 0) + 1
+        if record.get("is_front_matter") or metadata.get("is_front_matter"):
+            tags["is_front_matter"] = tags.get("is_front_matter", 0) + 1
+        for flag in record.get("chunk_flags") or metadata.get("chunk_flags") or []:
+            chunk_flags[str(flag)] = chunk_flags.get(str(flag), 0) + 1
+
     result = {
         "chunks": len(records),
         "chars": {
@@ -122,6 +136,9 @@ def analyze(records: list[dict], tokenizer_path: str | None) -> dict:
         "no_text": sum(1 for record in records if not TEXT.search(record.get("content") or "")),
         "front_matter_like": len(front),
         "table_like": len(tables),
+        "chunk_types": dict(sorted(chunk_types.items())),
+        "chunk_flags": dict(sorted(chunk_flags.items())),
+        "tags": dict(sorted(tags.items())),
         "duplicate_groups": sum(1 for ids in hashes.values() if len(ids) > 1),
         "chunks_in_duplicate_groups": sum(len(ids) for ids in hashes.values() if len(ids) > 1),
         "per_paper": dict(sorted(per_paper.items(), key=lambda item: -item[1])),
@@ -185,6 +202,9 @@ def main(argv: list[str] | None = None) -> int:
     print(f"no-text chunks: {report['no_text']}")
     print(f"front-matter-like: {report['front_matter_like']}")
     print(f"table-like (>=3 pipe lines): {report['table_like']}")
+    print(f"chunk types: {report['chunk_types']}")
+    print(f"chunk flags: {report['chunk_flags']}")
+    print(f"tags: {report['tags']}")
     print(
         f"duplicate groups: {report['duplicate_groups']} "
         f"(chunks: {report['chunks_in_duplicate_groups']})"

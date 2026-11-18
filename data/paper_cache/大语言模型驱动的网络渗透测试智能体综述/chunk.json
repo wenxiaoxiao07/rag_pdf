@@ -1,7 +1,7 @@
 {
   "paperId": "大语言模型驱动的网络渗透测试智能体综述",
   "chunker": "page",
-  "chunker_version": 6,
+  "chunker_version": 7,
   "markdown_sha256": "b4276b2a9bf0499b7ec2236bd65e7e45b7d1bedf1e26c098c7e371811dc30c88",
   "chunks": [
     {
@@ -16,9 +16,14 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0001:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "",
-        "section_level": 0
+        "section_level": 0,
+        "chunk_type": "image",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "image"
+        ]
       }
     },
     {
@@ -33,9 +38,14 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0001:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "大语言模型驱动的网络渗透测试智能体综述",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "title",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "title"
+        ]
       }
     },
     {
@@ -50,9 +60,14 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0001:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "A Review of Large Language Model-Driven Network Penetration Testing Agents",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "title",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "title"
+        ]
       }
     },
     {
@@ -67,9 +82,14 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0002:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "A Review of Large Language Model-Driven Network Penetration Testing Agents",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "front_matter"
+        ]
       }
     },
     {
@@ -84,9 +104,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0002:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "A Review of Large Language Model-Driven Network Penetration Testing Agents",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -101,9 +124,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0002:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "1 基本架构和现实挑战 > 1.1 基本架构",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -118,9 +144,14 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0003:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "1 基本架构和现实挑战 > 1.2 现实挑战",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "table",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "table"
+        ]
       }
     },
     {
@@ -135,9 +166,15 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0003:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "1 基本架构和现实挑战 > 1.2 现实挑战",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "figure_caption",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "figure_caption",
+          "image"
+        ]
       }
     },
     {
@@ -152,9 +189,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0003:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "2 角色设定模块",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -169,9 +209,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0004:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "2 角色设定模块 > 2.1 角色能力解锁",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -186,9 +229,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0004:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "2 角色设定模块 > 2.1 角色能力解锁",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -203,9 +249,14 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0004:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "1）AutoAttacker 框架",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "image"
+        ]
       }
     },
     {
@@ -220,9 +271,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0004:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "2）PentestAgent 框架",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -237,9 +291,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0004:s0005",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "采用多轮反馈式方法应对 LLMs 的动态拦截。",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -254,9 +311,14 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0005:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "采用多轮反馈式方法应对 LLMs 的动态拦截。 > 2.2 场景化角色适配",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "image"
+        ]
       }
     },
     {
@@ -271,9 +333,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0005:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "采用多轮反馈式方法应对 LLMs 的动态拦截。 > 2.2 场景化角色适配",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -288,9 +353,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0005:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "3 任务规划模块",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -305,9 +373,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0005:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "3 任务规划模块 > 3.1 任务规划技术",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -322,9 +393,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0005:s0005",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "1）结构化约束",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -339,9 +413,14 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0006:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "2）协同分工",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "image"
+        ]
       }
     },
     {
@@ -356,9 +435,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0006:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "（1）层级指挥模式",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -373,9 +455,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0006:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "（2）流程协作模式",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -390,9 +475,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0006:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "3）状态转换",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -407,9 +495,14 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0006:s0005",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "3）状态转换 > 3.2 自适应优化技术",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "image"
+        ]
       }
     },
     {
@@ -424,9 +517,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0007:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "2）针对纠错能力不足",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -441,9 +537,14 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0007:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "3）\"迭代困境\"和流程僵化",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "image"
+        ]
       }
     },
     {
@@ -458,9 +559,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0007:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "4 记忆管理模块",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -475,9 +579,14 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0008:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "4 记忆管理模块 > 4.1 记忆增强技术",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "table",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "table"
+        ]
       }
     },
     {
@@ -492,9 +601,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0008:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "4 记忆管理模块 > 4.1 记忆增强技术",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -509,9 +621,15 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0008:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "4 记忆管理模块 > 4.2 知识结构优化技术",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "table",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "image",
+          "table"
+        ]
       }
     },
     {
@@ -526,9 +644,14 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0009",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "4 记忆管理模块 > 4.2 知识结构优化技术",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "image"
+        ]
       }
     },
     {
@@ -543,9 +666,14 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0010:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "4 记忆管理模块 > 4.2 知识结构优化技术",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "image"
+        ]
       }
     },
     {
@@ -560,9 +688,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0010:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "5 交互执行模块",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -577,9 +708,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0010:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "5 交互执行模块 > 5.1 工具集成技术",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -594,9 +728,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0010:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "1）AutoPentest [47]",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -611,9 +748,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0010:s0005",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "2）Pentest Copilot",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -628,9 +768,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0010:s0006",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "2）Pentest Copilot > 5.2 错误处理技术",
-        "section_level": 2
+        "section_level": 2,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -645,9 +788,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0010:s0007",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "1）先前经验比对机制",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -662,9 +808,14 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0011:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "2）差异化处理策略",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "image"
+        ]
       }
     },
     {
@@ -679,9 +830,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0011:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "6 讨论",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -696,9 +850,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0012:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "6 讨论 > 6.1 局限性及挑战 > 6.1.1 多模态识别和处理能力缺失",
-        "section_level": 3
+        "section_level": 3,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -713,9 +870,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0012:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "6 讨论 > 6.1 局限性及挑战 > 6.1.2 自动化程度与用户交互依赖的矛盾",
-        "section_level": 3
+        "section_level": 3,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -730,9 +890,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0012:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "6 讨论 > 6.1 局限性及挑战 > 6.1.3 上下文感知与长时记忆管理缺陷",
-        "section_level": 3
+        "section_level": 3,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -747,9 +910,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0012:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "6 讨论 > 6.1 局限性及挑战 > 6.1.4 漏洞检测利用能力的局限性",
-        "section_level": 3
+        "section_level": 3,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -764,9 +930,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0012:s0005",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "6 讨论 > 6.1 局限性及挑战 > 6.1.5 经验迁移与创造性攻击思维缺失",
-        "section_level": 3
+        "section_level": 3,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -781,9 +950,14 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0013:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "6 讨论 > 6.1 局限性及挑战 > 6.1.6 评估体系与现实场景的割裂问题",
-        "section_level": 3
+        "section_level": 3,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "image"
+        ]
       }
     },
     {
@@ -798,9 +972,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0013:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "表4 主流LLMs 驱动的网络渗透测试智能体框架模型使用及评估场景",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -815,9 +992,14 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0013:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "评估场景",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "table",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "table"
+        ]
       }
     },
     {
@@ -832,9 +1014,14 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0013:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "评估场景",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "table",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "table"
+        ]
       }
     },
     {
@@ -849,9 +1036,14 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0013:s0005",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "评估场景",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "table",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "table"
+        ]
       }
     },
     {
@@ -866,9 +1058,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0014:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "评估场景 > 6.2 未来研究方向 > 6.2.1 多模态特征融合与图形界面交互技术",
-        "section_level": 3
+        "section_level": 3,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -883,9 +1078,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0014:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "评估场景 > 6.2 未来研究方向 > 6.2.1 多模态特征融合与图形界面交互技术",
-        "section_level": 3
+        "section_level": 3,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -900,9 +1098,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0014:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "评估场景 > 6.2 未来研究方向 > 6.2.2 分层记忆与强化学习融合技术",
-        "section_level": 3
+        "section_level": 3,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -917,9 +1118,14 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0015:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "1）分层记忆 [83] 模块",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "image"
+        ]
       }
     },
     {
@@ -934,9 +1140,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0015:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "1）分层记忆 [83] 模块",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -951,9 +1160,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0015:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "1）分层记忆 [83] 模块 > 6.2.3 知识图谱驱动的精细化漏洞检测技术",
-        "section_level": 3
+        "section_level": 3,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -968,9 +1180,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0015:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "1）构建渗透测试专用的知识图谱 [87]",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -985,9 +1200,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0015:s0005",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "2）多源信息融合以实现细粒度的组件识别 [88]",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -1002,9 +1220,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0015:s0006",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "3）采用主动探索算法探测非直观漏洞",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -1019,9 +1240,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0015:s0007",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "3）采用主动探索算法探测非直观漏洞 > 6.2.4 对抗性训练与创造性生成技术",
-        "section_level": 3
+        "section_level": 3,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -1036,9 +1260,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0015:s0008",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "1）结构化案例库构建",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -1053,9 +1280,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0015:s0009",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "2）创造性攻击路径生成 [91]",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -1070,9 +1300,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0015:s0010",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "3）对抗训练以提升攻击隐蔽性",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -1087,9 +1320,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0016:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "3）对抗训练以提升攻击隐蔽性 > 6.2.5 工具认知对齐与协议增强技术",
-        "section_level": 3
+        "section_level": 3,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -1104,9 +1340,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0016:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "1）渗透测试工具认知对齐模块 [96]",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -1121,9 +1360,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0016:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "2� ）场景增强型模块",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -1138,9 +1380,12 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0016:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "3）安全性与可靠性保障机制",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     },
     {
@@ -1155,9 +1400,14 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0016:s0005",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "3）安全性与可靠性保障机制 > 6.2.6 建立逼真且可比对的评估与基准体系",
-        "section_level": 3
+        "section_level": 3,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "image"
+        ]
       }
     },
     {
@@ -1172,9 +1422,14 @@
       "next_chunk_id": "大语言模型驱动的网络渗透测试智能体综述:p0017",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "系，包括 4 个互补的路径。",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": [
+          "image"
+        ]
       }
     },
     {
@@ -1189,9 +1444,12 @@
       "next_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 6,
+        "chunker_version": 7,
         "section_path": "7 结 语",
-        "section_level": 1
+        "section_level": 1,
+        "chunk_type": "body",
+        "is_front_matter": false,
+        "chunk_flags": []
       }
     }
   ],
