@@ -173,15 +173,16 @@ python -m rag.build_index
 ```
 
 索引记录字段由 `rag/build_index.py` 的 `load_records` 决定：`chunkId / content / paperId /
-title / authors / year / venue / doi / section / section_path / section_level /
-page_start / page_end`。检索命中后可用 `previous_chunk_id`/`next_chunk_id` 扩上下文，
+title / authors / keywords / year / venue / doi / section / section_path / section_level /
+parent_chunk_id / page_start / page_end`。父块另存 `parents.jsonl`；检索命中后可用
+`parent_chunk_id` 回填父块，或用 `previous_chunk_id`/`next_chunk_id` 扩上下文，
 用 `page_start` 回查 `paper.md` 的 `<!-- page: N -->`。
 
 不要从 `eval/work` 和 `data/paper_cache` 同时建索引。
 
 ## 7. Git
 
-仓库已有多次提交（最新 `472ff7a`），当前没有 remote。`.gitignore` 默认：
+仓库已有多次提交（最新 `18aae6c`），当前没有 remote。`.gitignore` 默认：
 
 - 忽略：`.venv/`、`.hf/`、`.uvcache/`、`.pipcache/`、`.cache/`、`.tmp/`、`.python/`、
   `__pycache__/`、`*.pyc`、`eval/work/`、`eval/results/`、`*.log`、
@@ -207,6 +208,7 @@ data/paper_cache/
 ```bash
 python -m unittest discover -s server/tests -v
 python eval/test_chunk_types.py
+python eval/test_parent_child.py
 python eval/test_rag_eval.py
 python eval/test_parser_fallback.py
 python eval/run_rag_eval.py --validate-only

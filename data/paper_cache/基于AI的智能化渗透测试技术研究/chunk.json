@@ -1,7 +1,7 @@
 {
   "paperId": "基于AI的智能化渗透测试技术研究",
   "chunker": "page",
-  "chunker_version": 8,
+  "chunker_version": 9,
   "markdown_sha256": "60b5c83c785dce7b7237029f0a5a8f57074e178463a7beb8e15580c61c0c708d",
   "chunks": [
     {
@@ -14,9 +14,10 @@
       "section": "Research on Intelligent Penetration Testing Technology Based on AI",
       "previous_chunk_id": null,
       "next_chunk_id": "基于AI的智能化渗透测试技术研究:p0001:s0002",
+      "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "Research on Intelligent Penetration Testing Technology Based on AI",
         "section_level": 1,
         "chunk_type": "title",
@@ -36,9 +37,10 @@
       "section": "摘 要：",
       "previous_chunk_id": "基于AI的智能化渗透测试技术研究:p0001:s0001",
       "next_chunk_id": "基于AI的智能化渗透测试技术研究:p0001:s0003",
+      "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "摘 要：",
         "section_level": 1,
         "chunk_type": "abstract",
@@ -58,9 +60,10 @@
       "section": "Abstract：",
       "previous_chunk_id": "基于AI的智能化渗透测试技术研究:p0001:s0002",
       "next_chunk_id": "基于AI的智能化渗透测试技术研究:p0001:s0004",
+      "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "Abstract：",
         "section_level": 1,
         "chunk_type": "abstract",
@@ -80,9 +83,10 @@
       "section": "Keywords：",
       "previous_chunk_id": "基于AI的智能化渗透测试技术研究:p0001:s0003",
       "next_chunk_id": "基于AI的智能化渗透测试技术研究:p0001:s0005",
+      "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "Keywords：",
         "section_level": 1,
         "chunk_type": "title",
@@ -104,9 +108,10 @@
       "section": "1 概述",
       "previous_chunk_id": "基于AI的智能化渗透测试技术研究:p0001:s0004",
       "next_chunk_id": "基于AI的智能化渗透测试技术研究:p0001:s0006",
+      "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "1 概述",
         "section_level": 1,
         "chunk_type": "body",
@@ -126,9 +131,10 @@
       "section": "2 智能化渗透测试",
       "previous_chunk_id": "基于AI的智能化渗透测试技术研究:p0001:s0005",
       "next_chunk_id": "基于AI的智能化渗透测试技术研究:p0001:s0007",
+      "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "2 智能化渗透测试",
         "section_level": 1,
         "chunk_type": "body",
@@ -146,9 +152,10 @@
       "section": "关键词：",
       "previous_chunk_id": "基于AI的智能化渗透测试技术研究:p0001:s0006",
       "next_chunk_id": "基于AI的智能化渗透测试技术研究:p0002",
+      "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "关键词：",
         "section_level": 1,
         "chunk_type": "front_matter",
@@ -170,16 +177,18 @@
       "section": "2.1 智能化资产识别",
       "previous_chunk_id": "基于AI的智能化渗透测试技术研究:p0001:s0007",
       "next_chunk_id": "基于AI的智能化渗透测试技术研究:p0003:s0001",
+      "parent_chunk_id": "基于AI的智能化渗透测试技术研究:par:p0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "关键词： > 2.1 智能化资产识别",
         "section_level": 2,
         "chunk_type": "body",
         "is_front_matter": false,
         "chunk_flags": [
           "image"
-        ]
+        ],
+        "parent_chunk_id": "基于AI的智能化渗透测试技术研究:par:p0002"
       }
     },
     {
@@ -192,16 +201,18 @@
       "section": "2.1 智能化资产识别",
       "previous_chunk_id": "基于AI的智能化渗透测试技术研究:p0002",
       "next_chunk_id": "基于AI的智能化渗透测试技术研究:p0003:s0002",
+      "parent_chunk_id": "基于AI的智能化渗透测试技术研究:par:p0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "关键词： > 2.1 智能化资产识别",
         "section_level": 2,
         "chunk_type": "body",
         "is_front_matter": false,
         "chunk_flags": [
           "image"
-        ]
+        ],
+        "parent_chunk_id": "基于AI的智能化渗透测试技术研究:par:p0002"
       }
     },
     {
@@ -214,9 +225,10 @@
       "section": "2.1.2 资产数据分类识别技术",
       "previous_chunk_id": "基于AI的智能化渗透测试技术研究:p0003:s0001",
       "next_chunk_id": "基于AI的智能化渗透测试技术研究:p0003:s0003",
+      "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "关键词： > 2.1 智能化资产识别 > 2.1.2 资产数据分类识别技术",
         "section_level": 3,
         "chunk_type": "body",
@@ -236,9 +248,10 @@
       "section": "2.2 智能化攻击载荷生成",
       "previous_chunk_id": "基于AI的智能化渗透测试技术研究:p0003:s0002",
       "next_chunk_id": "基于AI的智能化渗透测试技术研究:p0004",
+      "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "关键词： > 2.2 智能化攻击载荷生成",
         "section_level": 2,
         "chunk_type": "body",
@@ -258,9 +271,10 @@
       "section": "2.3 攻击路径动态规划",
       "previous_chunk_id": "基于AI的智能化渗透测试技术研究:p0003:s0003",
       "next_chunk_id": "基于AI的智能化渗透测试技术研究:p0005",
+      "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "关键词： > 2.3 攻击路径动态规划",
         "section_level": 2,
         "chunk_type": "body",
@@ -280,16 +294,18 @@
       "section": "2.4 攻击过程智能决策",
       "previous_chunk_id": "基于AI的智能化渗透测试技术研究:p0004",
       "next_chunk_id": "基于AI的智能化渗透测试技术研究:p0006:s0001",
+      "parent_chunk_id": "基于AI的智能化渗透测试技术研究:par:p0005",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "关键词： > 2.4 攻击过程智能决策",
         "section_level": 2,
         "chunk_type": "body",
         "is_front_matter": false,
         "chunk_flags": [
           "image"
-        ]
+        ],
+        "parent_chunk_id": "基于AI的智能化渗透测试技术研究:par:p0005"
       }
     },
     {
@@ -302,16 +318,18 @@
       "section": "2.4 攻击过程智能决策",
       "previous_chunk_id": "基于AI的智能化渗透测试技术研究:p0005",
       "next_chunk_id": "基于AI的智能化渗透测试技术研究:p0006:s0002",
+      "parent_chunk_id": "基于AI的智能化渗透测试技术研究:par:p0005",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "关键词： > 2.4 攻击过程智能决策",
         "section_level": 2,
         "chunk_type": "body",
         "is_front_matter": false,
         "chunk_flags": [
           "image"
-        ]
+        ],
+        "parent_chunk_id": "基于AI的智能化渗透测试技术研究:par:p0005"
       }
     },
     {
@@ -324,9 +342,10 @@
       "section": "2.4.2 价值度量技术",
       "previous_chunk_id": "基于AI的智能化渗透测试技术研究:p0006:s0001",
       "next_chunk_id": "基于AI的智能化渗透测试技术研究:p0006:s0003",
+      "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "关键词： > 2.4 攻击过程智能决策 > 2.4.2 价值度量技术",
         "section_level": 3,
         "chunk_type": "body",
@@ -346,14 +365,16 @@
       "section": "2.4.3 攻击智能体迭代进化",
       "previous_chunk_id": "基于AI的智能化渗透测试技术研究:p0006:s0002",
       "next_chunk_id": "基于AI的智能化渗透测试技术研究:p0007:s0001",
+      "parent_chunk_id": "基于AI的智能化渗透测试技术研究:par:p0006:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "关键词： > 2.4 攻击过程智能决策 > 2.4.3 攻击智能体迭代进化",
         "section_level": 3,
         "chunk_type": "body",
         "is_front_matter": false,
-        "chunk_flags": []
+        "chunk_flags": [],
+        "parent_chunk_id": "基于AI的智能化渗透测试技术研究:par:p0006:s0003"
       }
     },
     {
@@ -366,16 +387,18 @@
       "section": "2.4.3 攻击智能体迭代进化",
       "previous_chunk_id": "基于AI的智能化渗透测试技术研究:p0006:s0003",
       "next_chunk_id": "基于AI的智能化渗透测试技术研究:p0007:s0002",
+      "parent_chunk_id": "基于AI的智能化渗透测试技术研究:par:p0006:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "关键词： > 2.4 攻击过程智能决策 > 2.4.3 攻击智能体迭代进化",
         "section_level": 3,
         "chunk_type": "body",
         "is_front_matter": false,
         "chunk_flags": [
           "image"
-        ]
+        ],
+        "parent_chunk_id": "基于AI的智能化渗透测试技术研究:par:p0006:s0003"
       }
     },
     {
@@ -388,14 +411,77 @@
       "section": "3 智能化渗透测试的总结和展望",
       "previous_chunk_id": "基于AI的智能化渗透测试技术研究:p0007:s0001",
       "next_chunk_id": null,
+      "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "3 智能化渗透测试的总结和展望",
         "section_level": 1,
         "chunk_type": "body",
         "is_front_matter": false,
         "chunk_flags": []
+      }
+    }
+  ],
+  "parents": [
+    {
+      "parentId": "基于AI的智能化渗透测试技术研究:par:p0002",
+      "paperId": "基于AI的智能化渗透测试技术研究",
+      "parent_index": 0,
+      "content": "## 2.1 智能化资产识别\n\n通常，攻击渗透的目标内部资产数量庞大、种类 繁多、应用场景以及应用方式复杂多样，传统的资产 识别方式基于规则匹配，识别速度慢，覆盖种类不全 面，无法准确、高效地识别资产。因此，需要研制一种 智能化的资产识别方式，以提升资产识别的准确率及 效率 ［5］ 。\n\n2.1.1 资产数据降噪技术\n\n建立精确稳定的资产识别模型需要对攻击过程\n\n图1 智能化渗透测试流程\n\n中产生的攻击数据进行有效的概括和表示，然而这些 数据具有数据量大、内容嘈杂、格式多样、维度过高、 且噪声分布广等特点，难以被有效地概括和表示。\n\n堆叠去噪自编码器（Stacked Denoising Autoencoders，SDAE）模型是一种重要的深度学习方法，已经广 泛应用于图像分类、行为识别、自然语言处理等领域。 SDAE模型是由单层的去噪自编码（Denoising AutoEncoder，DAE）堆叠而成 ［6］ ，可对资产数据进行深层次的 去噪和特征提取。SDAE 的核心思想是利用多个 DAE 模块的级联效应，以递进的方式提炼出数据中的关键 信息，同时抑制噪声的影响 ［7］ ，SDAE 网络结构如图 2 所示。\n\n图2 SDAE网络结构\n\nSDAE 模型的层叠结构使得网络能够逐渐学习到 数据的更高层次的特征，在每一层中，DAE 都会对输 入数据添加噪声，然后尝试重构出无噪声的数据，这 种层叠的方式不仅增强了模型对噪声的鲁棒性，而且 还有助于捕捉数据中的复杂模式和结构。在资产数 据去噪的应用场景中，SDAE 模型能够有效地处理大 规模、高维度且含有噪声的数据。通过逐层去噪和特 征提取，SDAE 能够为资产指纹识别提供更加准确和 鲁棒的数据表示。这对于提高网络安全防御系统的 资产识别能力具有重要意义，尤其是面对复杂网络攻 击和大量异构数据场景。",
+      "child_ids": [
+        "基于AI的智能化渗透测试技术研究:p0002",
+        "基于AI的智能化渗透测试技术研究:p0003:s0001"
+      ],
+      "page_start": 2,
+      "page_end": 3,
+      "section": "2.1 智能化资产识别",
+      "metadata": {
+        "chunker": "page",
+        "chunker_version": 9,
+        "section_path": "关键词： > 2.1 智能化资产识别",
+        "section_level": 2,
+        "child_count": 2
+      }
+    },
+    {
+      "parentId": "基于AI的智能化渗透测试技术研究:par:p0005",
+      "paperId": "基于AI的智能化渗透测试技术研究",
+      "parent_index": 1,
+      "content": "## 2.4 攻击过程智能决策\n\n在渗透攻击过程中，如何针对目标环境，从海量 的攻击方法中选取有效的攻击方法，是智能化攻击决 策的关键，这就需要基于安全专家的经验常识及渗透 经验数据集形成策略模型。在非规划的情况下，该策 略模型能够预测生成成功率高的攻击路径和攻击行 为，并根据每次攻击成功与否及产出，形成价值判断， 从而优化并指导下一步的攻击行为。\n\n智能化网络攻击的重要一环是自动化渗透攻击 工具能够智能化地根据网络信息状态进行自主决策， 判定需要执行的攻击行为，并实施\"由浅入深\"的攻击 方法。因此，智能决策是系统内网攻击重要的一环。\n\n如图 7 所示，攻击决策模型应用在自动化渗透攻 击系统中的攻击行为选择阶段，在每次攻击迭代过程\n\n中，当需要攻击决策模型做出决策时，决策模型会获 取当前状态下目标的漏洞结果信息、攻击利用结果信 息以及资产结果信息，并根据这些数据统筹决策来判 断当前环境下可用攻击行为的成功概率。\n\n2.4.1 面向攻击事件的统筹决策技术\n\n在内网攻击过程中，生成攻击行为之后，如果使 用全量化的攻击手段，往往会导致攻击暴露风险大、 对目标造成极强的损伤，常规的解决办法是利用规则 匹配的方式，只允许规则覆盖之内的攻击组件在其定 义的环境下运行。然而，在面对新的攻击目标时，规 则匹配往往无法覆盖，导致无法进一步完成攻击。此 外，内网环境复杂，无法利用有限的规则去覆盖多种 内网场景，导致攻击方法匮乏，因此，需要采用智能化 的攻击决策技术来应对各种攻击场景。\n\n为了能够针对复杂的网络环境做出最优的攻击 决策，需要对当前的网络环境进行攻击单元的挖掘， 将攻击事件拆解成最细粒度的执行单元，如图 8 所示。\n\n图7 攻击过程智能决策\n\n图8 攻击单元模式挖掘流程\n\n通过对大量数据的模式挖掘，能够获取众多攻击单元 的组合方法。在自动化渗透攻击系统中，随着攻击的 不断深入和资产的不断清晰，能够动态地组合大量的 攻击单元。在单次迭代攻击过程中，首先获取上次迭 代攻击动态产出的结果数据，从数据中提取攻击单 元，并将现有攻击单元与新产生的攻击单元结合，动 态生成新的攻击行为。然后，通过图 9 所示的攻击决 策模型对组合生成的大量攻击行为进行优选并执 行 ［13］ ，执行成功后，将会获取新的攻击结果数据，进入 下次迭代攻击。\n\n图9 迭代攻击流程\n\n将网络安全攻击事件抽离为攻击原子后，以攻击 原子为数据建模基础，以攻击事件为模型数据集，构 建一张深度卷积神经网络作为攻击决策网络，攻击决 策网络能够将决策结果映射为攻击组件的概率分布。 在实际攻击过程中，通过输入可用的攻击行为与当前 执行环节的状态结果，攻击决策网络能够根据深度神 经网络的权重矩阵生成新的攻击概率矩阵，以指导下 一步的攻击。\n\n如图 10 所示，攻击决策模型采用 DCN 模型作为 架构基础，将目标当前状态下的漏洞结果信息、利用 结果信息、资产指纹信息、上次迭代攻击行为及本次 攻击行为转化为向量数据并进行拼接组合后输入至 DCN 模型，模型接收这些拼接向量，并输出该攻击行 为的攻击概率。对于攻击概率大于阈值的攻击行为，\n\n图10 攻击决策模型\n\n则会在价值评估后进行优先攻击；对于攻击概率低于 阈值的攻击行为，认定该攻击无法成功，则舍弃该攻 击任务 ［14］ 。",
+      "child_ids": [
+        "基于AI的智能化渗透测试技术研究:p0005",
+        "基于AI的智能化渗透测试技术研究:p0006:s0001"
+      ],
+      "page_start": 5,
+      "page_end": 6,
+      "section": "2.4 攻击过程智能决策",
+      "metadata": {
+        "chunker": "page",
+        "chunker_version": 9,
+        "section_path": "关键词： > 2.4 攻击过程智能决策",
+        "section_level": 2,
+        "child_count": 2
+      }
+    },
+    {
+      "parentId": "基于AI的智能化渗透测试技术研究:par:p0006:s0003",
+      "paperId": "基于AI的智能化渗透测试技术研究",
+      "parent_index": 2,
+      "content": "## 2.4.3 攻击智能体迭代进化\n\n一旦自动化攻击渗透智能体构建完成，如果其不 能根据不同的攻击环境不断学习，那么随着网络环境 的进一步改变与发展，其攻击效能将会持续下降。因 此，需要设计攻击智能体的自学习方法，使其能够通 过各种环境不断攻击尝试的结果进行迭代进化，不断 增强智能体的攻击能力。\n\n强化学习目前在机器自我学习进化方向上有很 多结合应用，它包含 4 个主要元素：智能体代理、环境 状态、行动及奖励。攻击渗透智能体在学习历史经验 数据后，能够在一定环境下做出攻击过程的智能决 策。然而，随着目标攻击环境的不断变化、攻击方法 的不断丰富，攻击智能体也需要具备根据不同的环境 进行自我学习进化的能力 ［15］ 。智能体学习反馈如图\n\n12 所示。\n\n图12 智能体学习反馈\n\n网络靶场通常用来仿真真实网络环境，攻击渗透 智能体能够根据不断地攻击网络靶场以及不同的真 实攻击环境来提升自身的能力。在这个过程中，以目 标环境的系统资产信息、漏洞信息、风险信息作为强 化学习智能体的环境状态信息，以当前攻击系统中的 可用攻击行为作为行动信息，以对目标是否攻击成功 作为智能体的奖励信息。每当攻击成功时，智能体接 收到正向奖励，并更新当前状态下的智能体的攻击决 策网络。通过不断地变化环境，迭代式地实施攻击尝 试，实现攻击智能体的进化。",
+      "child_ids": [
+        "基于AI的智能化渗透测试技术研究:p0006:s0003",
+        "基于AI的智能化渗透测试技术研究:p0007:s0001"
+      ],
+      "page_start": 6,
+      "page_end": 7,
+      "section": "2.4.3 攻击智能体迭代进化",
+      "metadata": {
+        "chunker": "page",
+        "chunker_version": 9,
+        "section_path": "关键词： > 2.4 攻击过程智能决策 > 2.4.3 攻击智能体迭代进化",
+        "section_level": 3,
+        "child_count": 2
       }
     }
   ],
@@ -408,6 +494,18 @@
       "刘兵",
       "熊琛",
       "王昭顺"
+    ],
+    "keywords": [
+      "Penetration test",
+      "Reinforcement cognition and decision-making",
+      "Attack decision-making agent",
+      "Self-evolution learning",
+      "Intelligent penetration testing",
+      "渗透测试",
+      "强化认知决策",
+      "攻击决策智能体",
+      "自进化学习",
+      "智能化渗透测试"
     ],
     "year": 2024,
     "venue": "邮电设计技术",

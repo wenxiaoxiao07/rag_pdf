@@ -30,6 +30,7 @@ data/
   "paperId": "LLMs作黑客：自主Linux特权升级攻击",
   "title": "LLMs as Hackers: Autonomous Linux Privilege Escalation Attacks",
   "authors": ["Andreas Happe", "Aaron Kaplan", "Jürgen Cito"],
+  "keywords": ["LLM", "Autonomous security-testing", "Privilege-escalation"],
   "year": 2026,
   "venue": "…",
   "doi": "10.1007/s10664-025-10758-3",
@@ -43,17 +44,22 @@ data/
 字段来源优先级（高 → 低）：
 
 1. 命令行参数（单篇）：`--title/--authors/--year/--venue/--doi`
-2. `data/<pdf_stem>.meta.json` sidecar
-3. `paper.md` 首页规则（标题行、作者行、`Published online`/`©`/`收稿日期`/引用格式、DOI）
+2. `data/<pdf_stem>.meta.json` sidecar（支持 `keywords` / `关键词`）
+3. `paper.md` 首页规则（标题行、作者行、关键词行、`Published online`/`©`/`收稿日期`/引用格式、DOI）
 4. PDF 内嵌元数据（`/Title`、`/Author`）
 5. 文件名（仅 title 的最终兜底）
 
-`chunk.json` 顶层还有一份 `paper` 书目块，内容与 metadata 的 title/authors/year/venue/doi 对齐，检索时不必再回查 metadata.json。
+`chunk.json` 顶层还有一份 `paper` 书目块，内容与 metadata 的
+title/authors/keywords/year/venue/doi 对齐，检索时不必再回查 metadata.json。
 
-chunker v8 起，每个 chunk 的 `metadata` 还包含 `chunk_type`、`is_front_matter` 和
-`chunk_flags`；建索引时这些字段会提升到 `chunks.jsonl` 记录顶层。`rag/build_index.py`
-默认排除 `front_matter` / `back_matter` / `image`，所以源 547 chunks → 索引 538。
-类型定义与过滤规则见 [chunking_and_quality.md](chunking_and_quality.md)。
+chunker v9 起：
+
+- 每个 chunk 的 `metadata` 包含 `chunk_type`、`is_front_matter`、`chunk_flags`；
+- 同一章节内多个子块会生成 `parents` 父块，子块带 `parent_chunk_id`；
+- `paper.keywords` 写入 `chunk.json`，建索引时提升到 `chunks.jsonl` 记录顶层；
+- `rag/build_index.py` 默认排除 `front_matter` / `back_matter` / `image`，
+  所以源 547 chunks → 索引 538，父块 132 个。
+类型定义、父块和过滤规则见 [chunking_and_quality.md](chunking_and_quality.md)。
 
 ## 当前 10 篇的元数据
 
@@ -71,6 +77,10 @@ chunker v8 起，每个 chunk 的 `metadata` 还包含 `chunk_type`、`is_front_
 | 融合异构图网络与大语言模型推理的恶意域名检测方法_王闪闪 | 融合异构图网络与大语言模型推理的恶意域名检测方法 | 王闪闪、马昊、李群、潘岳、陈贞翔 | 2026 | 西安邮电大学学报 | 10.13682/j.issn.2095-6533.2026.05.011 |
 
 `—` 表示原文档未明确给出，或当前未补；不影响检索文本，但用于展示/过滤时可补 sidecar。
+
+关键词：9/10 篇从首页 `关键词` / `Keywords` 行提取成功，写入 `metadata.json`；
+PentestGPT 原文没有关键词行，保持为空。中英文关键词会合并去重，供 `--keyword` 过滤和
+后续 BM25 使用。
 
 ## Sidecar 修正记录
 

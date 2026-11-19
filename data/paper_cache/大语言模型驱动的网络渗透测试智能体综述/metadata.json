@@ -15,5 +15,19 @@
   "source": "local_upload",
   "originalFile": "大语言模型驱动的网络渗透测试智能体综述.pdf",
   "sha256": "d583051384cc44155110bfec598a1b18527252e3203f5e62044898c967abd5cc",
-  "processedAt": "2026-11-18T20:08:32+08:00"
+  "processedAt": "2026-11-18T20:08:32+08:00",
+  "keywords": [
+    "large language model",
+    "agent",
+    "penetration testing",
+    "multimodal",
+    "reinforcement learning",
+    "retrievalaugmented generation",
+    "大语言模型",
+    "智能体",
+    "渗透测试",
+    "多模态",
+    "强化学习",
+    "检索增强生成"
+  ]
 }

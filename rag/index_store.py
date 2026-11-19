@@ -1,7 +1,7 @@
-"""索引文件读取：manifest.json + chunks.jsonl (+ embeddings.npy)。
+"""索引文件读取：manifest.json + chunks.jsonl + parents.jsonl (+ embeddings.npy)。
 
 `Retriever`、`rag/query.py` 和评测代码共用这一份加载逻辑，避免每个入口各写
-一套 `manifest/chunks/embeddings` 解析与一致性检查。
+一套 `manifest/chunks/parents/embeddings` 解析与一致性检查。
 """
 
 from __future__ import annotations
@@ -41,6 +41,21 @@ def load_records(
         if line.strip()
     ]
     return manifest, records
+
+
+def load_parents(index_dir: str | Path, manifest: dict | None = None) -> list[dict]:
+    """读取父块文件；旧索引没有 parents.jsonl 时返回空列表。"""
+
+    directory = Path(index_dir)
+    manifest = manifest if manifest is not None else load_manifest(directory)
+    path = directory / manifest.get("parents_file", "parents.jsonl")
+    if not path.is_file():
+        return []
+    return [
+        json.loads(line)
+        for line in path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
 
 
 def load_index(index_dir: str | Path) -> tuple[dict, np.ndarray, list[dict]]:

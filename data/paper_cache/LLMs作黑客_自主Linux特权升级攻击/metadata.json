@@ -11,5 +11,11 @@
   "source": "local_upload",
   "originalFile": "LLMs作黑客：自主Linux特权升级攻击.pdf",
   "sha256": "ea6cecb4fe09e9027124f93281373324c070c2e27be99e7ee2a7b79aae68cf5e",
-  "processedAt": "2026-11-18T20:08:27+08:00"
+  "processedAt": "2026-11-18T20:08:27+08:00",
+  "keywords": [
+    "LLM",
+    "Autonomous security-testing",
+    "Privilege-escalation",
+    "Penetrationtesting"
+  ]
 }

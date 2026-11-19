@@ -5,6 +5,11 @@
 > 当前为 **P0 第二步后**（2026-11-18）：索引 v3、538 chunks、chunker v8。
 > 本次评测在 CPU 上运行（GPU 被其他进程占用）；命中类指标与 GPU 运行可比，
 > 相似度分数可能有 < 0.002 的数值差异。
+>
+> **2026-11-19 v9 更新**：子块边界和 embedding 未变，v9 检索指标与下表一致
+> （section_hit@5 0.923、MRR@10 0.763、noise@5 0.123）；索引升级为
+> `index_version=4`、chunker v9、新增 132 个父块。新增 `parent_hit@5=0.923`、
+> `parent_hit@10=0.942`、`parent_recall@5=0.891`。下表 manifest 仍是 P0 快照。
 
 ## 0. P0 前后对比（52 条 answerable）
 

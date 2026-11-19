@@ -1,9 +1,10 @@
 """从 data/paper_cache/*/chunk.json 构建 RAG 索引。
 
 产物（默认 data/index/）：
-    embeddings.npy   float32, L2 normalized
-    chunks.jsonl     每个 chunk 的元数据 + 正文
-    manifest.json    模型、维度、chunk 数、chunk_type 分布、query instruction 等
+    embeddings.npy   float32, L2 normalized（只对应子块）
+    chunks.jsonl     每个子块的元数据 + 正文 + parent_chunk_id + keywords
+    parents.jsonl    父块上下文 + child_ids（不参与 embedding）
+    manifest.json    模型、维度、chunk/parent 数、chunk_type 分布、query instruction 等
 
 默认排除 `front_matter` / `back_matter` / `image` 三类块；`title` / `abstract` /
 `table` 仍保留。可以用 `--exclude-types ""` 临时索引全部非空块。
@@ -101,6 +102,7 @@ def load_records(
                     "paperId": str(chunk.get("paperId") or paper_id),
                     "title": paper.get("title") or "",
                     "authors": list(paper.get("authors") or []),
+                    "keywords": list(paper.get("keywords") or []),
                     "year": paper.get("year"),
                     "venue": paper.get("venue"),
                     "doi": paper.get("doi"),
@@ -110,6 +112,8 @@ def load_records(
                     "chunk_type": chunk_type,
                     "is_front_matter": bool(metadata.get("is_front_matter")),
                     "chunk_flags": list(metadata.get("chunk_flags") or []),
+                    "parent_chunk_id": chunk.get("parent_chunk_id")
+                    or metadata.get("parent_chunk_id"),
                     "page_start": chunk.get("page_start"),
                     "page_end": chunk.get("page_end"),
                     "content": content,
@@ -133,6 +137,48 @@ def load_records(
         "excluded_counts": dict(sorted(excluded_counts.items())),
     }
     return unique, len(paper_ids), sorted(chunker_versions), stats
+
+
+def load_parents(cache_dir: Path) -> list[dict]:
+    """读取 chunk.json 的 parents，拍平成索引目录用的父块记录。
+
+    父块不参与 embedding，只保存完整上下文和 child_ids；检索命中子块后由
+    Retriever 回填父块。
+    """
+
+    parents: list[dict] = []
+    for path in sorted(cache_dir.glob("*/chunk.json")):
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        paper = payload.get("paper") or {}
+        paper_id = str(payload.get("paperId") or path.parent.name)
+        for parent in payload.get("parents") or []:
+            if not isinstance(parent, dict):
+                continue
+            content = str(parent.get("content") or "").strip()
+            parent_id = str(parent.get("parentId") or parent.get("parent_chunk_id") or "").strip()
+            if not content or not parent_id:
+                continue
+            metadata = parent.get("metadata") or {}
+            parents.append(
+                {
+                    "parentId": parent_id,
+                    "paperId": str(parent.get("paperId") or paper_id),
+                    "title": paper.get("title") or "",
+                    "authors": list(paper.get("authors") or []),
+                    "keywords": list(paper.get("keywords") or []),
+                    "year": paper.get("year"),
+                    "venue": paper.get("venue"),
+                    "doi": paper.get("doi"),
+                    "section": parent.get("section") or "",
+                    "section_path": metadata.get("section_path") or "",
+                    "section_level": metadata.get("section_level") or 0,
+                    "child_ids": list(parent.get("child_ids") or []),
+                    "page_start": parent.get("page_start"),
+                    "page_end": parent.get("page_end"),
+                    "content": content,
+                }
+            )
+    return parents
 
 
 def _reuse_embeddings(
@@ -213,11 +259,12 @@ def main(argv: list[str] | None = None) -> int:
     if not records:
         print("没有可索引的 chunk", file=sys.stderr)
         return 2
+    parents = load_parents(cache_dir)
 
     excluded_total = sum(stats["excluded_counts"].values())
     print(
         f"共 {paper_count} 篇，{len(records)} 个 chunk（源 {stats['source_chunk_count']}，"
-        f"排除 {excluded_total}），chunker_version={versions}",
+        f"排除 {excluded_total}），父块 {len(parents)}，chunker_version={versions}",
         flush=True,
     )
     if excluded_types:
@@ -275,12 +322,16 @@ def main(argv: list[str] | None = None) -> int:
     output_dir.mkdir(parents=True, exist_ok=True)
     embeddings_path = output_dir / "embeddings.npy"
     chunks_path = output_dir / "chunks.jsonl"
+    parents_path = output_dir / "parents.jsonl"
     manifest_path = output_dir / "manifest.json"
 
     np.save(embeddings_path, vectors.astype(np.float32))
     with chunks_path.open("w", encoding="utf-8") as handle:
         for record in records:
             handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+    with parents_path.open("w", encoding="utf-8") as handle:
+        for parent in parents:
+            handle.write(json.dumps(parent, ensure_ascii=False) + "\n")
 
     chunk_type_counts: dict[str, int] = {}
     for record in records:
@@ -288,7 +339,7 @@ def main(argv: list[str] | None = None) -> int:
         chunk_type_counts[chunk_type] = chunk_type_counts.get(chunk_type, 0) + 1
 
     manifest = {
-        "index_version": 3,
+        "index_version": 4,
         "created_at": datetime.now().astimezone().isoformat(timespec="seconds"),
         "backend": args.backend,
         "model": getattr(embedder, "model_path", args.model),
@@ -299,6 +350,7 @@ def main(argv: list[str] | None = None) -> int:
         "batch_size": args.batch_size,
         "query_instruction": args.query_instruction,
         "chunk_count": len(records),
+        "parent_count": len(parents),
         "source_chunk_count": stats["source_chunk_count"],
         "paper_count": paper_count,
         "chunker_versions": versions,
@@ -311,15 +363,24 @@ def main(argv: list[str] | None = None) -> int:
         "source_dir": str(cache_dir),
         "embeddings_file": embeddings_path.name,
         "chunks_file": chunks_path.name,
+        "parents_file": parents_path.name,
     }
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    size_mb = (embeddings_path.stat().st_size + chunks_path.stat().st_size) / 1024 / 1024
+    size_mb = (
+        embeddings_path.stat().st_size
+        + chunks_path.stat().st_size
+        + parents_path.stat().st_size
+    ) / 1024 / 1024
     print(
-        f"索引已写入 {output_dir}（{len(records)} chunks，dim={vectors.shape[1]}，约 {size_mb:.1f} MB）",
+        f"索引已写入 {output_dir}（{len(records)} chunks，{len(parents)} parents，"
+        f"dim={vectors.shape[1]}，约 {size_mb:.1f} MB）",
         flush=True,
     )
-    print(f"  {embeddings_path.name}\n  {chunks_path.name}\n  {manifest_path.name}", flush=True)
+    print(
+        f"  {embeddings_path.name}\n  {chunks_path.name}\n  {parents_path.name}\n  {manifest_path.name}",
+        flush=True,
+    )
     return 0
 
 

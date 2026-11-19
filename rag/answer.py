@@ -44,6 +44,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--paper-id", default="")
     parser.add_argument("--year", type=int, default=0)
     parser.add_argument("--section", default="")
+    parser.add_argument("--keyword", default="", help="按论文关键词过滤")
+    parser.add_argument(
+        "--no-parents",
+        action="store_true",
+        help="不把命中子块展开为父块上下文（用于对比父子块效果）",
+    )
     parser.add_argument("--provider", default=LLM_BACKEND, choices=["echo", "openai", "local"])
     parser.add_argument("--base-url", default=LLM_BASE_URL)
     parser.add_argument("--api-key", default=LLM_API_KEY)
@@ -93,7 +99,9 @@ def main(argv: list[str] | None = None) -> int:
             paper_id=args.paper_id,
             year=args.year,
             section=args.section,
+            keyword=args.keyword,
             neighbors=args.neighbors,
+            use_parents=not args.no_parents,
             max_context_chars=args.max_context_chars,
             temperature=args.temperature,
             max_tokens=args.max_tokens,

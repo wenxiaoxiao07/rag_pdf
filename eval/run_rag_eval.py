@@ -159,7 +159,11 @@ def _run_retrieval(
         try:
             ranked = retriever.search(query["query"], top_k=fetched_k)
             latency_ms = (time.perf_counter() - started) * 1000
-            metric_query = {**query, "expected_paper_id": gold.get("paper_id")}
+            metric_query = {
+                **query,
+                "expected_paper_id": gold.get("paper_id"),
+                "gold_parent_ids": gold.get("gold_parent_ids") or [],
+            }
             if query.get("answerable"):
                 metrics = retrieval_metrics(metric_query, ranked, gold.get("gold_chunk_ids") or [], ks)
             else:
@@ -198,6 +202,7 @@ def _run_answers(
                     query["query"],
                     top_k=args.answer_top_k,
                     neighbors=args.neighbors,
+                    use_parents=not args.no_parents,
                     max_context_chars=args.max_context_chars,
                     temperature=args.temperature,
                     max_tokens=args.max_tokens,
@@ -266,7 +271,16 @@ def _render_summary(payload: dict[str, Any], ks: list[int]) -> str:
         headers = ["metric"] + [f"@{k}" for k in ks]
         lines.append("| 指标 | " + " | ".join(f"@{k}" for k in ks) + " |")
         lines.append("|---|" + "---|" * len(ks))
-        for metric in ("paper_hit", "section_hit", "chunk_recall", "full_section_recall", "noise", "noise_raw"):
+        for metric in (
+            "paper_hit",
+            "section_hit",
+            "parent_hit",
+            "chunk_recall",
+            "parent_recall",
+            "full_section_recall",
+            "noise",
+            "noise_raw",
+        ):
             row = [metric]
             for k in ks:
                 value = answerable.get(f"{metric}@{k}")
@@ -358,9 +372,10 @@ def _render_summary(payload: dict[str, Any], ks: list[int]) -> str:
         "## 4. 说明",
         "",
         "- `noise@k` 是启发式标签，不是强事实判定；当前索引默认排除 front_matter/back_matter/image。",
+        "- `parent_hit@k` 按命中子块所属父块判断；没有父块的子块按自身 chunkId 计入。",
         "- `citation_*` 只验证引用是否命中 gold / 预期论文，不等同于事实忠实度。",
         "- `ref_*_f1` 只是与 reference_answer 的字符/token 粗略重叠，不是正确率。",
-        "- 本次已完成 chunk_type 标注与前置元数据过滤；未做 reranker、混合检索或 prompt 优化。",
+        "- 本次已完成 chunk_type 标注、前置过滤、v9 父子块与关键词元数据；未做 reranker、混合检索或 prompt 优化。",
         "",
     ]
     return "\n".join(lines) + "\n"
@@ -385,6 +400,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-tokens", type=int, default=rag_config.LLM_MAX_TOKENS)
     parser.add_argument("--max-context-chars", type=int, default=rag_config.ANSWER_MAX_CONTEXT_CHARS)
     parser.add_argument("--neighbors", type=int, default=0)
+    parser.add_argument(
+        "--no-parents",
+        action="store_true",
+        help="生成评测时不使用父块上下文（用于对比父子块效果）",
+    )
     parser.add_argument("--enable-thinking", action="store_true", default=rag_config.LLM_ENABLE_THINKING)
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--ids", default="")

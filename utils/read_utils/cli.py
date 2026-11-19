@@ -40,7 +40,7 @@ def _print_steps(result: ProcessResult) -> None:
 
     if result.chunk_count:
         print(
-            f"  第2步 切块  chunk.json 块={result.chunk_count}"
+            f"  第2步 切块  chunk.json 块={result.chunk_count} 父块={result.parent_count}"
             f"  平均={result.chunk_avg_chars:.0f}字  最大={result.chunk_max_chars}字"
             f"  标题行={result.headings}  用时={result.chunk_seconds:.1f}s"
         )

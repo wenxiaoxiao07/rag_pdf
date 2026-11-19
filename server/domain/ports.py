@@ -56,7 +56,9 @@ class AnswerUnit(Protocol):
         paper_id: str,
         year: int,
         section: str,
-        neighbors: int,
-        emit: Callable[[str, dict[str, Any]], None],
-        cancel_check: Callable[[], bool],
+        keyword: str = "",
+        neighbors: int = 0,
+        use_parents: bool = True,
+        emit: Callable[[str, dict[str, Any]], None] | None = None,
+        cancel_check: Callable[[], bool] | None = None,
     ) -> AnswerResult: ...

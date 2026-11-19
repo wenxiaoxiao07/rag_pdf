@@ -215,10 +215,17 @@ def map_gold_sets(
                         mode = "normalized"
 
         gold_ids = [str(record.get("chunkId")) for record in gold]
+        gold_parent_ids = sorted(
+            {
+                str(record.get("parent_chunk_id") or record.get("chunkId"))
+                for record in gold
+            }
+        )
         result[query_id] = {
             "query_id": query_id,
             "paper_id": paper_id,
             "gold_chunk_ids": gold_ids,
+            "gold_parent_ids": gold_parent_ids,
             "match_mode": mode,
             "page_status": _page_status(query, gold, page_notes),
             "gold_pages": sorted(
@@ -405,6 +412,7 @@ def validate_eval_set(
         ),
         "index": {
             "chunk_count": len(records),
+            "parent_count": manifest.get("parent_count"),
             "paper_count": len(paper_ids),
             "index_version": manifest.get("index_version"),
             "chunker_versions": manifest.get("chunker_versions"),
@@ -461,6 +469,7 @@ def retrieval_metrics(
     ks: list[int],
 ) -> dict[str, Any]:
     gold_set = set(gold_ids)
+    gold_parent_set = set(query.get("gold_parent_ids") or gold_ids)
     expected_paper = query.get("expected_paper_id")
     result: dict[str, Any] = {
         "fetched": len(ranked),
@@ -486,13 +495,18 @@ def retrieval_metrics(
     for k in ks:
         top = ranked[:k]
         gold_hits = [r for r in top if str(r.get("chunkId")) in gold_set]
+        parent_hits = {
+            str(r.get("parent_chunk_id") or r.get("chunkId")) for r in top
+        } & gold_parent_set
         flags = [noise_flags(r) for r in top]
         non_gold_flags = [f for r, f in zip(top, flags) if str(r.get("chunkId")) not in gold_set]
         result[f"paper_hit@{k}"] = bool(
             expected_paper and any(str(r.get("paperId")) == expected_paper for r in top)
         )
         result[f"section_hit@{k}"] = bool(gold_hits)
+        result[f"parent_hit@{k}"] = bool(parent_hits)
         result[f"chunk_recall@{k}"] = len(gold_hits) / len(gold_set) if gold_set else None
+        result[f"parent_recall@{k}"] = len(parent_hits) / len(gold_parent_set) if gold_parent_set else None
         result[f"full_section_recall@{k}"] = bool(gold_set) and len(gold_hits) == len(gold_set)
         result[f"noise@{k}"] = sum(1 for f in non_gold_flags if f) / max(k, 1)
         result[f"noise_raw@{k}"] = sum(1 for f in flags if f) / max(k, 1)
@@ -600,7 +614,9 @@ def _aggregate_group(records: list[dict[str, Any]], ks: list[int]) -> dict[str, 
         for metric in (
             "paper_hit",
             "section_hit",
+            "parent_hit",
             "chunk_recall",
+            "parent_recall",
             "full_section_recall",
             "noise",
             "noise_raw",
@@ -611,7 +627,7 @@ def _aggregate_group(records: list[dict[str, Any]], ks: list[int]) -> dict[str, 
                 for record in records
                 if record.get("retrieval") and record["retrieval"].get(key) is not None
             ]
-            if metric in {"paper_hit", "section_hit", "full_section_recall"}:
+            if metric in {"paper_hit", "section_hit", "parent_hit", "full_section_recall"}:
                 result[key] = _mean([1.0 if value else 0.0 for value in values])
             else:
                 result[key] = _mean([float(value) for value in values])

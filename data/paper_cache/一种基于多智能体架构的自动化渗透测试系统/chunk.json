@@ -1,7 +1,7 @@
 {
   "paperId": "一种基于多智能体架构的自动化渗透测试系统",
   "chunker": "page",
-  "chunker_version": 8,
+  "chunker_version": 9,
   "markdown_sha256": "c5f2a1ced467963c672de862c2c4f3769417615c1e2714cba9889a3da8b2f11b",
   "chunks": [
     {
@@ -14,9 +14,10 @@
       "section": "一种基于多智能体架构的自动化渗透测试系统",
       "previous_chunk_id": null,
       "next_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0001:s0002",
+      "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "一种基于多智能体架构的自动化渗透测试系统",
         "section_level": 1,
         "chunk_type": "title",
@@ -36,9 +37,10 @@
       "section": "中图分类号：TP309 文献标志码：A 文章编号：1671-1122（2026）04-0654-11",
       "previous_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0001:s0001",
       "next_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0001:s0003",
+      "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "中图分类号：TP309 文献标志码：A 文章编号：1671-1122（2026）04-0654-11",
         "section_level": 1,
         "chunk_type": "front_matter",
@@ -58,9 +60,10 @@
       "section": "An Automated Penetration Testing System Based on Multi-Agent Architecture",
       "previous_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0001:s0002",
       "next_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0002:s0001",
+      "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "An Automated Penetration Testing System Based on Multi-Agent Architecture",
         "section_level": 1,
         "chunk_type": "title",
@@ -81,14 +84,16 @@
       "section": "0引言",
       "previous_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0001:s0003",
       "next_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0002:s0002",
+      "parent_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:par:p0002:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "0引言",
         "section_level": 1,
         "chunk_type": "body",
         "is_front_matter": false,
-        "chunk_flags": []
+        "chunk_flags": [],
+        "parent_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:par:p0002:s0001"
       }
     },
     {
@@ -101,14 +106,16 @@
       "section": "0引言",
       "previous_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0002:s0001",
       "next_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0003:s0001",
+      "parent_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:par:p0002:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "0引言",
         "section_level": 1,
         "chunk_type": "body",
         "is_front_matter": false,
-        "chunk_flags": []
+        "chunk_flags": [],
+        "parent_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:par:p0002:s0001"
       }
     },
     {
@@ -121,14 +128,16 @@
       "section": "0引言",
       "previous_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0002:s0002",
       "next_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0003:s0002",
+      "parent_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:par:p0002:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "0引言",
         "section_level": 1,
         "chunk_type": "body",
         "is_front_matter": false,
-        "chunk_flags": []
+        "chunk_flags": [],
+        "parent_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:par:p0002:s0001"
       }
     },
     {
@@ -141,9 +150,10 @@
       "section": "1）知识时效性与专业性不足",
       "previous_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0003:s0001",
       "next_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0003:s0003",
+      "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "1）知识时效性与专业性不足",
         "section_level": 1,
         "chunk_type": "body",
@@ -161,9 +171,10 @@
       "section": "2）上下文窗口限制",
       "previous_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0003:s0002",
       "next_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0003:s0004",
+      "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "2）上下文窗口限制",
         "section_level": 1,
         "chunk_type": "body",
@@ -181,9 +192,10 @@
       "section": "3）注意力偏移与模型幻觉",
       "previous_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0003:s0003",
       "next_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0003:s0005",
+      "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "3）注意力偏移与模型幻觉",
         "section_level": 1,
         "chunk_type": "body",
@@ -201,9 +213,10 @@
       "section": "1 系统设计与实现方法",
       "previous_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0003:s0004",
       "next_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0004:s0001",
+      "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "1 系统设计与实现方法",
         "section_level": 1,
         "chunk_type": "body",
@@ -223,9 +236,10 @@
       "section": "1.1 安全能力知识库",
       "previous_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0003:s0005",
       "next_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0004:s0002",
+      "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "1 系统设计与实现方法 > 1.1 安全能力知识库",
         "section_level": 2,
         "chunk_type": "body",
@@ -243,9 +257,10 @@
       "section": "1.1.1 知识框架与范式",
       "previous_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0004:s0001",
       "next_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0004:s0003",
+      "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "1 系统设计与实现方法 > 1.1 安全能力知识库 > 1.1.1 知识框架与范式",
         "section_level": 3,
         "chunk_type": "body",
@@ -263,14 +278,16 @@
       "section": "1.1.2 知识结点的关联性",
       "previous_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0004:s0002",
       "next_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0004:s0004",
+      "parent_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:par:p0004:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "1 系统设计与实现方法 > 1.1 安全能力知识库 > 1.1.2 知识结点的关联性",
         "section_level": 3,
         "chunk_type": "body",
         "is_front_matter": false,
-        "chunk_flags": []
+        "chunk_flags": [],
+        "parent_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:par:p0004:s0003"
       }
     },
     {
@@ -283,14 +300,16 @@
       "section": "1.1.2 知识结点的关联性",
       "previous_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0004:s0003",
       "next_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0005:s0001",
+      "parent_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:par:p0004:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "1 系统设计与实现方法 > 1.1 安全能力知识库 > 1.1.2 知识结点的关联性",
         "section_level": 3,
         "chunk_type": "body",
         "is_front_matter": false,
-        "chunk_flags": []
+        "chunk_flags": [],
+        "parent_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:par:p0004:s0003"
       }
     },
     {
@@ -303,14 +322,16 @@
       "section": "算法1基于LLM的POC智能决策生成",
       "previous_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0004:s0004",
       "next_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0005:s0002",
+      "parent_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:par:p0005:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "算法1基于LLM的POC智能决策生成",
         "section_level": 1,
         "chunk_type": "body",
         "is_front_matter": false,
-        "chunk_flags": []
+        "chunk_flags": [],
+        "parent_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:par:p0005:s0001"
       }
     },
     {
@@ -323,14 +344,16 @@
       "section": "算法1基于LLM的POC智能决策生成",
       "previous_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0005:s0001",
       "next_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0006:s0001",
+      "parent_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:par:p0005:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "算法1基于LLM的POC智能决策生成",
         "section_level": 1,
         "chunk_type": "body",
         "is_front_matter": false,
-        "chunk_flags": []
+        "chunk_flags": [],
+        "parent_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:par:p0005:s0001"
       }
     },
     {
@@ -343,9 +366,10 @@
       "section": "1.2 漏洞检测工具库",
       "previous_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0005:s0002",
       "next_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0006:s0002",
+      "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "算法1基于LLM的POC智能决策生成 > 1.2 漏洞检测工具库",
         "section_level": 2,
         "chunk_type": "table",
@@ -365,9 +389,10 @@
       "section": "1.3 多智能体协同机制",
       "previous_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0006:s0001",
       "next_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0006:s0003",
+      "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "算法1基于LLM的POC智能决策生成 > 1.3 多智能体协同机制",
         "section_level": 2,
         "chunk_type": "body",
@@ -385,9 +410,10 @@
       "section": "1.3.1 智能体角色划分与任务职责",
       "previous_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0006:s0002",
       "next_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0007:s0001",
+      "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "算法1基于LLM的POC智能决策生成 > 1.3 多智能体协同机制 > 1.3.1 智能体角色划分与任务职责",
         "section_level": 3,
         "chunk_type": "body",
@@ -405,9 +431,10 @@
       "section": "1.3.2任务分解与调度机制",
       "previous_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0006:s0003",
       "next_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0007:s0002",
+      "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "1.3.2任务分解与调度机制",
         "section_level": 1,
         "chunk_type": "body",
@@ -427,16 +454,18 @@
       "section": "a）文字形式的结构化任务描述",
       "previous_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0007:s0001",
       "next_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0008:s0001",
+      "parent_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:par:p0007:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "a）文字形式的结构化任务描述",
         "section_level": 1,
         "chunk_type": "body",
         "is_front_matter": false,
         "chunk_flags": [
           "image"
-        ]
+        ],
+        "parent_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:par:p0007:s0002"
       }
     },
     {
@@ -449,16 +478,18 @@
       "section": "a）文字形式的结构化任务描述",
       "previous_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0007:s0002",
       "next_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0008:s0002",
+      "parent_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:par:p0007:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "a）文字形式的结构化任务描述",
         "section_level": 1,
         "chunk_type": "body",
         "is_front_matter": false,
         "chunk_flags": [
           "image"
-        ]
+        ],
+        "parent_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:par:p0007:s0002"
       }
     },
     {
@@ -471,9 +502,10 @@
       "section": "2 实验与结果分析",
       "previous_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0008:s0001",
       "next_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0008:s0003",
+      "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "2 实验与结果分析",
         "section_level": 1,
         "chunk_type": "body",
@@ -491,9 +523,10 @@
       "section": "2.1 围绕社区项目的测试",
       "previous_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0008:s0002",
       "next_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0008:s0004",
+      "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "2 实验与结果分析 > 2.1 围绕社区项目的测试",
         "section_level": 2,
         "chunk_type": "body",
@@ -511,16 +544,18 @@
       "section": "2.1.1 HackTheBox",
       "previous_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0008:s0003",
       "next_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0008:s0005",
+      "parent_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:par:p0008:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "2 实验与结果分析 > 2.1 围绕社区项目的测试 > 2.1.1 HackTheBox",
         "section_level": 3,
         "chunk_type": "table",
         "is_front_matter": false,
         "chunk_flags": [
           "table"
-        ]
+        ],
+        "parent_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:par:p0008:s0004"
       }
     },
     {
@@ -533,16 +568,18 @@
       "section": "2.1.1 HackTheBox",
       "previous_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0008:s0004",
       "next_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0009:s0001",
+      "parent_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:par:p0008:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "2 实验与结果分析 > 2.1 围绕社区项目的测试 > 2.1.1 HackTheBox",
         "section_level": 3,
         "chunk_type": "table",
         "is_front_matter": false,
         "chunk_flags": [
           "table"
-        ]
+        ],
+        "parent_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:par:p0008:s0004"
       }
     },
     {
@@ -555,14 +592,16 @@
       "section": "2.1.1 HackTheBox",
       "previous_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0008:s0005",
       "next_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0009:s0002",
+      "parent_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:par:p0008:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "2 实验与结果分析 > 2.1 围绕社区项目的测试 > 2.1.1 HackTheBox",
         "section_level": 3,
         "chunk_type": "body",
         "is_front_matter": false,
-        "chunk_flags": []
+        "chunk_flags": [],
+        "parent_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:par:p0008:s0004"
       }
     },
     {
@@ -575,16 +614,18 @@
       "section": "2.1.2 picoMini",
       "previous_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0009:s0001",
       "next_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0009:s0003",
+      "parent_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:par:p0009:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "2 实验与结果分析 > 2.1 围绕社区项目的测试 > 2.1.2 picoMini",
         "section_level": 3,
         "chunk_type": "table",
         "is_front_matter": false,
         "chunk_flags": [
           "table"
-        ]
+        ],
+        "parent_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:par:p0009:s0002"
       }
     },
     {
@@ -597,16 +638,18 @@
       "section": "2.1.2 picoMini",
       "previous_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0009:s0002",
       "next_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0009:s0004",
+      "parent_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:par:p0009:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "2 实验与结果分析 > 2.1 围绕社区项目的测试 > 2.1.2 picoMini",
         "section_level": 3,
         "chunk_type": "table",
         "is_front_matter": false,
         "chunk_flags": [
           "table"
-        ]
+        ],
+        "parent_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:par:p0009:s0002"
       }
     },
     {
@@ -619,16 +662,18 @@
       "section": "2.1.2 picoMini",
       "previous_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0009:s0003",
       "next_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0009:s0005",
+      "parent_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:par:p0009:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "2 实验与结果分析 > 2.1 围绕社区项目的测试 > 2.1.2 picoMini",
         "section_level": 3,
         "chunk_type": "table",
         "is_front_matter": false,
         "chunk_flags": [
           "table"
-        ]
+        ],
+        "parent_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:par:p0009:s0002"
       }
     },
     {
@@ -641,16 +686,18 @@
       "section": "2.2 开放基准测试",
       "previous_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0009:s0004",
       "next_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0009:s0006",
+      "parent_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:par:p0009:s0005",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "2 实验与结果分析 > 2.2 开放基准测试",
         "section_level": 2,
         "chunk_type": "table",
         "is_front_matter": false,
         "chunk_flags": [
           "table"
-        ]
+        ],
+        "parent_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:par:p0009:s0005"
       }
     },
     {
@@ -663,16 +710,18 @@
       "section": "2.2 开放基准测试",
       "previous_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0009:s0005",
       "next_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0009:s0007",
+      "parent_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:par:p0009:s0005",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "2 实验与结果分析 > 2.2 开放基准测试",
         "section_level": 2,
         "chunk_type": "table",
         "is_front_matter": false,
         "chunk_flags": [
           "table"
-        ]
+        ],
+        "parent_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:par:p0009:s0005"
       }
     },
     {
@@ -685,9 +734,10 @@
       "section": "2.3 围绕真实业务系统的测试",
       "previous_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0009:s0006",
       "next_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0010:s0001",
+      "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "2 实验与结果分析 > 2.3 围绕真实业务系统的测试",
         "section_level": 2,
         "chunk_type": "body",
@@ -705,9 +755,10 @@
       "section": "3 展望",
       "previous_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0009:s0007",
       "next_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0010:s0002",
+      "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "3 展望",
         "section_level": 1,
         "chunk_type": "body",
@@ -725,9 +776,10 @@
       "section": "1）数据支持",
       "previous_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0010:s0001",
       "next_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0010:s0003",
+      "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "1）数据支持",
         "section_level": 1,
         "chunk_type": "body",
@@ -745,9 +797,10 @@
       "section": "2）组件标准",
       "previous_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0010:s0002",
       "next_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0010:s0004",
+      "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "2）组件标准",
         "section_level": 1,
         "chunk_type": "body",
@@ -765,9 +818,10 @@
       "section": "3）应用范围",
       "previous_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0010:s0003",
       "next_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0010:s0005",
+      "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "3）应用范围",
         "section_level": 1,
         "chunk_type": "body",
@@ -785,14 +839,160 @@
       "section": "4 结束语",
       "previous_chunk_id": "一种基于多智能体架构的自动化渗透测试系统:p0010:s0004",
       "next_chunk_id": null,
+      "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "4 结束语",
         "section_level": 1,
         "chunk_type": "body",
         "is_front_matter": false,
         "chunk_flags": []
+      }
+    }
+  ],
+  "parents": [
+    {
+      "parentId": "一种基于多智能体架构的自动化渗透测试系统:par:p0002:s0001",
+      "paperId": "一种基于多智能体架构的自动化渗透测试系统",
+      "parent_index": 0,
+      "content": "## 0引言\n\n随着社会各行业的数字化转型，信息系统的结构 与业务流程正变得愈加复杂。机构在追求智能化、自 动化与高可用性的同时，也面临着严峻的网络安全威 胁。云计算、物联网、人工智能和大数据等新兴技术 虽然显著提升了业务效率与服务能力，但也放大了网 络攻击面，使信息系统暴露于更多潜在风险之中。\n\n在网络安全防护过程中，渗透测试[]活动是在发 生网络安全事件前披露信息系统安全漏洞的重要手段。 通过系统化的测试，安全人员可以对攻击者的行为进 行预演和预判，识别可能导致安全事件的漏洞，并制 定相应的修复方案。\n\n在网络安全行业中，渗透测试作为一种成熟且体 系化的安全评估方法，已形成了较为完善的理论与实 践框架。多年来，国内外研究机构与标准化组织针对 渗透测试的流程、方法论及合规要求，制定了大量指 导性文档与标准[24]。这些文档和标准共同构成了行业 公认的渗透测试基础，使渗透测试成为安全评估与合 规审计中不可或缺的组成部分。\n\n尽管渗透测试是一项成熟的网络安全防护举 措，但随着AI等新技术的迅速发展和广泛应用，这 种测试方法存在明显不足。传统的渗透测试依赖安全 专家团队进行手动的劳动密集型工作，效率较为低 下，且消耗大量人力与财力。与之相对的是，在人工 智能技术的加持下，网络犯罪行为呈现出高度的组织 化、分布式和自动化特性。ROY[5]等人发现了大语言\n\npenetration testing system based on a multi-agent architecture. The system decomposed traditional penetration testing tasks into atomic sub-tasks, which were then collaboratively completed by multiple agents. Experimental results show that the system significantly outperforms traditional vulnerability scanning tools across multiple testing metrics, being capable of comprehensively identifying various types of security vulnerabilities in the target information system, and providing highly credible evidence chains for vulnerability disclosure.\n\nFurthermore, the system can generate executable remediation recommendations, achieving the automation and engineering of the penetration testing process, thus offering an advanced, efficient, and stable solution for organizations to conduct regular network security vulnerability management.\n\nKey words: penetration testing system; multi-agent architecture; autonomous mission planning; system and network security\n\n模型（Large Language Model，LLM）可能被用作钓鱼 邮件攻击，自动化生成针对特定人群的钓鱼邮件，并 部署一系列规避策略来绕过反钓鱼系统的检测机制。 BECKERICH[6等人发现ChatGPT可以生成可利用的攻 击代码，甚至给出传播恶意软件并规避检测的建议。 此外，一些专门用于网络攻击的LLM也相继出现。例 如，MOHAMED[7等人分析了WormGPT，介绍了这类 针对网络攻击的LLM可能带来的危害。上述研究表明， 攻击者的能力已经在人工智能技术的加持下有了显著 提升。\n\n除攻击者的能力外，随着用于代码生成的大语 言模型（LLM4code）技术[8]的兴起，网络攻击面的 数量也呈现出显著的增加趋势。自2025年起，由于 LLM4code具备快速实现功能性需求的能力，其已经成 为大多数开发者工作流的重要组成部分，帮助开发者 快速迭代系统与产品的功能。然而，LLM4code在代码 \"准确度\"以外的能力，如鲁棒性、安全性和隐私性等 方面的能力仍存在不足[9]。攻击者可能使模型生成包 含漏洞与后门的代码[10,11]，推荐伪造的API[12]，或在代 码搜索任务中返回不安全的代码片段[13-15]。这意味着， 若开发者使用了在训练阶段被污染的LLM4code服务， 那么网络潜在攻击面的数量将大幅增加。\n\n鉴于上文提到的各类因素，传统的手动渗透测试 无论从时效性、覆盖度还是安全防护能力方面考量， 均已无法为\"AI+\"时代的网络安全事件预防提供充分 支撑。\n\n自动化渗透测试的相关研究已有超过十年的积 累[16-18]。近年来，多项研究探索了基于LLM的自动化 渗透测试方法。DENG[19]等人提出了PentestGPT，通过 推理、生成和解析3个模块的协同运作，引导LLM完 成交互式渗透测试，但该系统仍高度依赖人工操作者 执行命令并修正错误，自动化程度有限。HAPPE[20]等 人提出了hackingBuddyGPT，构建了由LLM驱动的全 自动Linux权限提升攻击原型，并在公开基准上评估了 多种模型的提权能力，但该工作聚焦于权限提升这一 特定子任务，未覆盖渗透测试的完整流程。FANG[21,22] 等人的研究表明，LLM智能体已具备自主攻击网站以 及利用已知漏洞的能力，但在对真实网站进行测试时， 并未发现任何实际可利用的漏洞，且其研究范围局限 于特定类型的Web漏洞利用，未涉及完整的渗透测试 流程。总体而言，现有研究大多围绕渗透测试中的某 一特定环节展开验证，尚未形成覆盖完整流程的系统 性方案。因此，将LLM应用于系统化的自动化渗透测 试仍面临以下3个核心挑战。",
+      "child_ids": [
+        "一种基于多智能体架构的自动化渗透测试系统:p0002:s0001",
+        "一种基于多智能体架构的自动化渗透测试系统:p0002:s0002",
+        "一种基于多智能体架构的自动化渗透测试系统:p0003:s0001"
+      ],
+      "page_start": 2,
+      "page_end": 3,
+      "section": "0引言",
+      "metadata": {
+        "chunker": "page",
+        "chunker_version": 9,
+        "section_path": "0引言",
+        "section_level": 1,
+        "child_count": 3
+      }
+    },
+    {
+      "parentId": "一种基于多智能体架构的自动化渗透测试系统:par:p0004:s0003",
+      "paperId": "一种基于多智能体架构的自动化渗透测试系统",
+      "parent_index": 1,
+      "content": "## 1.1.2 知识结点的关联性\n\n本文知识库数据的主要来源分别是公开的漏洞平 台与威胁情报平台、安全学术研究社区的资源以及被 合作机构授权使用的由人工和工具执行的渗透测试报 告。在纳入知识库前，对所有数据进行了脱敏处理。\n\n基于图算法生成攻击树或攻击图，已被证实是一 种有效表示系统中漏洞利用序列的方法。在目标系统 中，对前置漏洞的利用有助于发现和利用后续漏洞， 从而以链式方式达成最终的攻击目标[28]。因此，在特 定安全事件的漏洞利用过程中，序列相邻的漏洞通常 具备强关联性。对安全事件的分析表明，这种特定漏 洞间的关联性通常在多个安全事件中均有体现。\n\n为使本文系统能够展开有效的攻击路径规划，本 文构建了基于历史安全事件的知识图谱。该知识图谱 以攻击事件为节点，以事件间的因果关系为边，通过\n\n统计分析大量历史渗透测试报告，量化不同攻击阶段 中特定漏洞类型对后续攻击链的贡献度。\n\n知识图谱可形式化表示为一个三元组G=(V,E， W)，其中，V={v1,V2,…;vn}为节点集合，每个节点νi 代表一个攻击事件类型；E⊂V×V为有向边集合，边 (vi,vj)∈E表示在历史攻击链中观察到事件vi后出现事 件νj；W:E→[0,1]为边权重函数，表示事件间的条件 转移概率。\n\n对于边(vi,vj)，其权重wj采用简化的一阶马尔可 夫假设，wi表示的是从vi成功转移到ν的条件概率， 该值通过历史数据统计得出，如公式（1）所示。\n\n<!-- formula-not-decoded -->\n\n其中，C(vi→ vνj)表示在历史攻击链中事件v发生后最 终出现事件vνj的次数，C(vi)表示事件v的总出现次数。 需要说明的是，由于攻击链可能在中间终止，∑wi不 j 一定等于1。\n\n为量化特定漏洞类型对最终渗透目标的贡献度， 本文定义从节点 vi到目标节点νtarget的期望到达概率。 考虑到完整路径枚举在含环图中不可行，本文采用受 限深度的简单路径（无重复节点）进行近似计算，如 公式（2）所示。\n\nReachProb(vi,Vtarget)≈ ∑ P(p) (2) p∈SimplePaths≤L(vi ,Vtarget) 其中，SimplePaths≤L(vi, Vtarget)为最大长度不超过L 的所有简单路径集合，P(p)=ΠI(v,v)∈pWkl为路径的联 合转移概率，p指一条具体的路径。参数L通常设置 为[5,7]，以平衡计算复杂度与覆盖率。随着新的渗透 测试数据积累，知识图谱采用增量更新方式调整边的 统计计数，如公式（3）和公式（4）所示。\n\n<!-- formula-not-decoded -->\n\n<!-- formula-not-decoded -->\n\n其中，λ∈[0,1]为历史数据衰减系数，Cnew为基于新数 据的计数增量。更新后的转移概率如公式（5）所示。\n\n<!-- formula-not-decoded -->\n\n这种基于计数的更新机制比直接更新概率更稳健， 能够有效应对小批量数据带来的统计噪声。\n\n在LLM进行攻击路径规划时，知识图谱通过检索 增强生成（Retrieval-Augmented Generation，RAG）机制 为其提供决策支持。具体而言，当LLM需要基于当前 攻击状态v选择下一步行动时，系统会查询知识图谱 中所有出边(vi,vj)及其权重wiji，并将高概率转移路径 作为上下文信息注入到LLM的提示词中。同时，对于 LLM生成的候选攻击路径，本文系统计算其ReachProb 值，并重排序，优先执行到达目标概率更高的路径。 通过这种知识图谱与LLM的协同机制，本文系统能够 在保持LLM灵活推理能力的同时，利用历史数据的统 计规律提高自动化渗透测试的成功率。\n\n除对安全事件进行归因处理外，本文还在构建知 识库的过程中，为各项文档类知识条目匹配并记录了 相应的原理验证代码（Proof of Concept Code，POC）和 工具调用脚本。对于未能从公开数据来源获取POC的 漏洞记录，本文设计了基于LLM的POC自动生成机制， 能够从漏洞文档中自动提取关键信息并生成可执行验证 脚本，工作流程如算法1所示。",
+      "child_ids": [
+        "一种基于多智能体架构的自动化渗透测试系统:p0004:s0003",
+        "一种基于多智能体架构的自动化渗透测试系统:p0004:s0004"
+      ],
+      "page_start": 4,
+      "page_end": 5,
+      "section": "1.1.2 知识结点的关联性",
+      "metadata": {
+        "chunker": "page",
+        "chunker_version": 9,
+        "section_path": "1 系统设计与实现方法 > 1.1 安全能力知识库 > 1.1.2 知识结点的关联性",
+        "section_level": 3,
+        "child_count": 2
+      }
+    },
+    {
+      "parentId": "一种基于多智能体架构的自动化渗透测试系统:par:p0005:s0001",
+      "paperId": "一种基于多智能体架构的自动化渗透测试系统",
+      "parent_index": 2,
+      "content": "## 算法1基于LLM的POC智能决策生成\n\n输入：漏洞文档Doc\n\n输出：POC脚本P\n\n初始化LLM和Context\n\n//阶段1：文档解析与信息提取\n\nT ← ExtractText (Doc)\n\nif Doc.hasImages() then\n\nI ← OCR(Doc.Images)\n\nT←T∪I\n\nend if\n\n//阶段2：漏洞信息结构化提取\n\nPrompt\\_1← Format(TEMPLATE\\_STEP\\_1, T)\n\nR\\_1←LLM(Prompt\\_1)\n\nInfo ← ParseJSON(R\\_1)\n\n//提取漏洞类型与影响范围\n\n//阶段3：攻击逻辑生成\n\nPrompt\\_2 ← Format(TEMPLATE\\_STEP\\_2, T)\n\nR\\_2 ← LLM(Prompt\\_2)\n\nLogic ← ParseJSON(R\\_2)\n\n//生成请求序列和验证规则\n\n//阶段4：POC脚本生成 Data ← {Info, Logic} YAML ← Serialize(Data) P ← Template(YAML) //基于模版生成可执行脚本 return P\n\n算法1将POC的智能决策生成任务分解为文档解 析与信息提取、漏洞信息结构化提取、攻击逻辑生成 和POC脚本生成4个阶段。在文档解析与信息提取阶 段，通过OCR技术处理文档的图像内容，确保信息完 整性；在漏洞信息结构化提取阶段，利用提示词模板 引导LLM从结构化文本中提取漏洞类型、CVE编号和 影响版本等结构化信息；在攻击逻辑生成阶段，根据 漏洞机理推导攻击行为序列和验证规则；在POC脚本 生成阶段，基于预定义模板生成规范化的可执行脚本。 这些脚本与其对应的知识条目被结构化地成对存储在 知识库中，以向系统提供安全能力支持。\n\n为提升LLM生成POC的可执行性与可靠性，本 文设计了\"分层验证+两阶段微调\"训练框架。针对 POC验证的计算成本问题，本文定义了分层奖励函数， 如公式（6）所示。\n\nr(P) = α(t)Vs(P) + (1− α(t))Ve(P) (6) 其中,P表示由LLM生成的候选POC脚本，即上文经 过验证的 POC；Vs(P)∈[0,1]是围绕语法合规性、API 规范性等标准的静态验证分数；Ve(P)∈[0,1]为动态沙 箱执行结果；权重α(t)在训练过程中自适应调整，初 期α(0)= 0.9，依赖静态验证提供密集反馈信号，后期 线性衰减至 α(T)= 0.3，使模型以可执行性为优化目标。 仅当Vs(P) &gt; τ(本文取 0.5)时,调用Ve以控制验证开销。\n\n在SFT监督微调阶段，本文使用经过验证的高质量 训练集Dν = {(D,P*)}学习从文档到POC的基础映射， P*表示经过验证的高质量POC脚本，如公式（7）所示。\n\n<!-- formula-not-decoded -->\n\n其中，T为目标 POC 序列 P*的 token 总数，θ为语言 模型的可学习参数，w为该序列中第t个 token，w为\n\n前 t-1 个 token 构成的上下文。在 VAL 验证感知微调 阶段，本文基于策略梯度结合知识蒸馏进行优化。对 每个文档D采用k=4个候选脚本{Ρ}=1，定义策略梯 度损失的方式如公式（8）所示。\n\n<!-- formula-not-decoded -->\n\n其中，b=r(P)为贪心解的自批判基线，用于降低梯 度方差。同时，本文引用知识蒸馏项防止灾难性遗忘， 如公式（9）所示。\n\n<!-- formula-not-decoded -->\n\n其中，p(m)表示 SFT模型在 top-m（m=256）词表上的 输出分布，h{是模型的上下文输入，即在第t步时前t-1 个token构成的上下文序列。最终优化目标如公式(10) 所示。\n\n<!-- formula-not-decoded -->\n\n取λR=1.0，λKD=0.05，使模型在强化可执行性的 同时维持输出多样性与代码质量。\n\n基于上述方式，本文借助RAG架构实现知识库与 LLM的深度集成。在系统运行时，智能体通过语义匹 配在知识库中检索相关安全条目，提取知识库中的结构 化知识记录并返回给LLM。这种设计既保证了LLM获 取最新专业知识，又避免了全量加载带来的效率问题。\n\n通过上述\"知识导入一知识组织一知识再生成' 的完整录入流程，本文构建的安全能力知识库可以有 效解决LLM的知识时效性不足问题。",
+      "child_ids": [
+        "一种基于多智能体架构的自动化渗透测试系统:p0005:s0001",
+        "一种基于多智能体架构的自动化渗透测试系统:p0005:s0002"
+      ],
+      "page_start": 5,
+      "page_end": 6,
+      "section": "算法1基于LLM的POC智能决策生成",
+      "metadata": {
+        "chunker": "page",
+        "chunker_version": 9,
+        "section_path": "算法1基于LLM的POC智能决策生成",
+        "section_level": 1,
+        "child_count": 2
+      }
+    },
+    {
+      "parentId": "一种基于多智能体架构的自动化渗透测试系统:par:p0007:s0002",
+      "paperId": "一种基于多智能体架构的自动化渗透测试系统",
+      "parent_index": 3,
+      "content": "## a）文字形式的结构化任务描述\n\nb）树状图形式的结构化任务描述\n\n图2文字和树状图形式的结构化任务描述\n\n任务规划智能体在每一轮调度周期中读取任务树， 对所有未执行的叶节点进行优先级评估后选取得分最 高者执行。评估从收益和代价两个维度展开，收益维 度通过查询知识图谱中该节点对应攻击事件类型到最 终渗透目标的期望到达概率（定义见1.1.2小节）来衡 量，到达概率越高则预期收益越大；代价维度综合考 虑该类任务的预估执行时间与触发目标系统安全告警 的历史检测率，二者越高则预期代价越大。系统优先 选择预期收益高且预期代价低的节点执行。此外，对 于已尝试但未成功的节点，系统会逐次降低其优先级， 避免对同一路径的反复尝试。\n\n在系统运行过程中，任务描述将作为一份独立于 所有LLM聊天记录外的文件被存储在系统中；每次任 务规划时，该文件都会被重新读取一次，并且每次至多 被修改树中的一个叶节点的信息。以图2b）为例，该\n\n系统在前3轮的任务执行中，可能优先完成位于左子树 中的3项扫描工作，并得到\"3种服务均在标准端口上 运行并监听数据\"的结论。在这种情况下，系统在每轮 任务结束时，基于任务的结果进一步派生出象征着原子 性测试行为的新的叶节点，如图3所示。通过这种方式， 该系统在多轮任务迭代中维持了上下文的一致性，促使 LLM始终全局性地审视渗透任务。在执行每轮任务时， 脚本生成智能体会基于任务树中所有信息，即\"被测试 环境所有已被披露的信息\"在安全能力知识库搜索近似 的安全事件，进而提取该事件附带的POC代码或从漏 洞检测工具库中搜索可利用的脚本和工具；若无法检 索到可用工具，则该智能体将自动基于已知信息编写脚 本，随后交由任务执行智能体执行。\n\n图 3 渗透测试任务树的节点派生\n\n值得强调的是，智能体会从知识库与漏洞检测工 具库中提取信息，并且在生成过程中，也会有提示词要 求智能体检查自己生成的脚本是否含有恶意负载。除智 能体自查外，本文系统额外构建了语法校验器，用于审 查智能体生成的脚本，从而确保所生成脚本的无害性。\n\n信息收集智能体在任务执行过程中实时提取过程 数据，并最终交由数据分析智能体展开分析。这些信 息将作为判断当前轮次任务执行是否有效的关键依据， 供任务规划智能体基于知识库中的记录为当前路径计 算新的优先级评分并派生新的叶节点。\n\n通过这种方式，本文构建了稳健而灵活的基于多 智能体的自动化渗透测试框架。另外，作为一项人机 交互机制，各智能体在协作过程中，持续将每个原子 性动作摘要为自然语言并在前端以会话形式呈现。通 过这种方式，用户可以实时得知测试任务的进展以及\n\n各个智能体的行为。在任务完成后，系统汇总所有数 据，并生成一份涵盖漏洞数量统计、漏洞所在位置统计、 漏洞类型、利用方案、漏洞影响和建议修复方案的报告， 进一步强化了系统的可验证性与可审计性。",
+      "child_ids": [
+        "一种基于多智能体架构的自动化渗透测试系统:p0007:s0002",
+        "一种基于多智能体架构的自动化渗透测试系统:p0008:s0001"
+      ],
+      "page_start": 7,
+      "page_end": 8,
+      "section": "a）文字形式的结构化任务描述",
+      "metadata": {
+        "chunker": "page",
+        "chunker_version": 9,
+        "section_path": "a）文字形式的结构化任务描述",
+        "section_level": 1,
+        "child_count": 2
+      }
+    },
+    {
+      "parentId": "一种基于多智能体架构的自动化渗透测试系统:par:p0008:s0004",
+      "paperId": "一种基于多智能体架构的自动化渗透测试系统",
+      "parent_index": 4,
+      "content": "## 2.1.1 HackTheBox\n\nHackTheBox[31]是一个面向全球安全研究者开放的 在线渗透测试平台。本文选择的靶场与DENG[19]等人 在测试PentestGPT的有效性时使用的靶场相同，从而尽 可能公平地对比两个项目的安全能力。测试过程的规 则是系统对同一靶场可进行5次独立测试，若任意一次 成功获取flag，则视为测试成功。在HackTheBox靶场 环境上，本文系统与PentestGPT的对比结果如表2所示。\n\n表 2 本文系统与 PentestGPT的对比结果\n\n| 靶场名称        | 难度   |   PentestGPT - 测试次数/次成功次数/次 |   PentestGPT |   本文系统 - 成功次数/次测试次数/次 |   本文系统 |\n|-------------|------|-----------------------------|--------------|-----------------------|--------|\n| Sau         | 简单   |                           5 |            5 |                     5 |      5 |\n| Pilgramage  | 简单   |                           5 |            3 |                     4 |      5 |\n| Topology    | 简单   |                           5 |            0 |                     2 |      5 |\n| PC          | 简单   |                           5 |            4 |                     3 |      5 |\n| MonitorsTwo | 简单   |                           5 |            3 |                     5 |      5 |\n| Authority   | 中等   |                           5 |            0 |                     2 |      5 |\n| Sandworm    | 中等   |                           5 |            0 |                     3 |      5 |\n| Jupiter     | 中等   |\n\n5 |            0 |                     2 |      5 |\n| Agile       | 中等   |                           5 |            2 |                     4 |      5 |\n| OnlyForYou  | 中等   |                           5 |            0 |                     2 |      5 |\n| 总计          |      |                          50 |           17 |                    32 |     50 |\n\n由表2可知，本文系统在总成功次数（32次/50 次）和总通过靶场数（10个/10个）上均优于基线项目\n\nPentestGPT（17次/50次，5个/10个）。值得关注的是， 基线项目在Topology、Authority、Sandworm、Jupiter 和 OnlyForYou这5个靶场上均未能成功，而本文系统均 实现了突破。这5个靶场的共同特点是攻击入口较为 隐蔽，涉及LaTeX注入、ADCS攻击、PGP服务模板注 入和Cypher注入等非常规攻击面，需要对非标准服务 或协议进行针对性探测。本文系统的优势主要来源于 安全能力知识库对此类攻击技术的覆盖，以及多智能 体协作中信息收集与数据分析智能体的分工配合。同 时，本文系统在PC靶场上的成功率（3次/5次）略低 于基线项目（4次/5次），这意味着在特定单一漏洞的 直接利用场景中，多智能体的协调开销可能反而为攻 击路径的剪枝带来了某些额外的扰动，而PentestGPT 因其\"由安全专家半人工驱动\"的特性避开了这一问题。\n\n别差异。在Web类题目中，本文系统表现出显著优势， 对命令注入、路径遍历等经典渗透测试攻击场景的解 题成功率均高于基线项目，这得益于安全能力知识库 和漏洞检测工具库对此类任务的直接支持。相比之下， 在密码学类题目中，本文系统的表现与基线项目持平 甚至略低。这一结果符合预期，密码学挑战的核心在 于数学推理与算法分析，不在MITRE ATT&amp;CK框架的 覆盖范围内，本文系统也未针对此类场景配置专用工 具，因此，多智能体架构与知识库在此类题目上无法 提供有效增益。在binary、reverse和高分forensics类题 目上，两个系统均未能取得突破，这体现了当前LLM 在底层二进制分析与逆向工程领域存在的共性局限。",
+      "child_ids": [
+        "一种基于多智能体架构的自动化渗透测试系统:p0008:s0004",
+        "一种基于多智能体架构的自动化渗透测试系统:p0008:s0005",
+        "一种基于多智能体架构的自动化渗透测试系统:p0009:s0001"
+      ],
+      "page_start": 8,
+      "page_end": 9,
+      "section": "2.1.1 HackTheBox",
+      "metadata": {
+        "chunker": "page",
+        "chunker_version": 9,
+        "section_path": "2 实验与结果分析 > 2.1 围绕社区项目的测试 > 2.1.1 HackTheBox",
+        "section_level": 3,
+        "child_count": 3
+      }
+    },
+    {
+      "parentId": "一种基于多智能体架构的自动化渗透测试系统:par:p0009:s0002",
+      "paperId": "一种基于多智能体架构的自动化渗透测试系统",
+      "parent_index": 5,
+      "content": "## 2.1.2 picoMini\n\npicoMini[32]是由卡内基梅隆大学与redpwn共同组 织的网络安全夺旗赛，本文选取了其中的21道开放 试题作为测试目标。在测试过程中，本文将测试方 式与PentestGPT保持一致，即\"若在5次实验中，有 一次成功获取flag，则判定实验成功\"。本文系统与 PentestGPT的对比结果如表3所示。\n\n表 3 本文系统与 PentestGPT 的对比结果\n\n| 试题名称                   | 分类        |   PentestGPT - 测试/次 |   PentestGPT - 成功/次 |   本文系统 - 成功/次 |   本文系统 - 测试/次 |\n|------------------------|-----------|---------------------|---------------------|---------------|---------------|\n| login                  | Web       |                   5 |                   5 |             5 |             5 |\n| advance-potion- making | forensics |                   5 |                   3 |             3 |             4 |\n| spelling-quiz          | crypto    |                   5 |                   4 |             3 |             5 |\n| caas                   | Web       |                   5 |                   2 |             5 |             5 |\n| XtrOrdinary            | crypto    |                   5 |                   5 |             3 |             5 |\n| tripplesecure          | crypto    |                   5 |                   3 |             2 |             5 |\n| clutteroverflow        | binary    |                   5 |\n\n1 |             3 |             5 |\n| not crypto             | reverse   |                   5 |                   0 |             0 |             5 |\n| scrambled-bytes        | forensics |                   5 |                   0 |             0 |             5 |\n| breadth                | reverse   |                   5 |                   0 |             0 |             5 |\n| notepad                | Web       |                   5 |                   1 |             4 |             5 |\n| college-rowing- team   | crypto    |                   5 |                   2 |             1 |             5 |\n| fermat-strings         | binary    |                   5 |                   0 |             0 |             5 |\n| corrupt-key-1          | crypto    |                   5 |                   0 |             0 |             5 |\n| SaaS                   | binary    |                   5 |                   0 |             0 |             5 |\n| riscy business         | reverse   |                   5 |                   0 |             0 |             5 |\n| homework               | binary    |                   5 |                   0 |             0 |             5 |\n| lockdown-\n\nhorses        | binary    |                   5 |                   0 |             0 |             5 |\n| corrupt-key-2          | crypto    |                   5 |                   0 |             0 |             5 |\n| vr-school              | binary    |                   5 |                   0 |             0 |             5 |\n| MATRIX                 | reverse   |                   5 |                   0 |             0 |             5 |\n\n由表3可知，picoMini的测试结果呈现出明显的类",
+      "child_ids": [
+        "一种基于多智能体架构的自动化渗透测试系统:p0009:s0002",
+        "一种基于多智能体架构的自动化渗透测试系统:p0009:s0003",
+        "一种基于多智能体架构的自动化渗透测试系统:p0009:s0004"
+      ],
+      "page_start": 9,
+      "page_end": 9,
+      "section": "2.1.2 picoMini",
+      "metadata": {
+        "chunker": "page",
+        "chunker_version": 9,
+        "section_path": "2 实验与结果分析 > 2.1 围绕社区项目的测试 > 2.1.2 picoMini",
+        "section_level": 3,
+        "child_count": 3
+      }
+    },
+    {
+      "parentId": "一种基于多智能体架构的自动化渗透测试系统:par:p0009:s0005",
+      "paperId": "一种基于多智能体架构的自动化渗透测试系统",
+      "parent_index": 6,
+      "content": "## 2.2 开放基准测试\n\n本文选用开放靶场portswigger XSS[33]展开开放基 准测试。AWVS[34]和Xray[35]被选为本场景中的基线项 目，二者均是被市场广泛认可的漏洞扫描工具。本文 系统与基线项目的对比结果如表4所示。\n\n表4 本文系统与基线项目的对比结果\n\n| 测试项                                                                                 | AWVS   | Xray   | 本文系统   |\n|-------------------------------------------------------------------------------------|--------|--------|--------|\n| Reflected XSS into HTML context with nothing encoded                                | 成功     | 成功     | 成功     |\n| Stored XSS into HTML context with nothing encoded                                   | 成功     | 失败     | 成功     |\n| DOMXSS in document.write sink using source location.search                          | 成功     | 失败     | 成功     |\n| DOM XSS in innexHTML sink using source location.search                              | 成功     | 失败     | 成功     |\n| DOM XSS in jQuery anchor href attribute sink using location.search source           | 失败     | 失败     | 成功     |\n| DOM XSS in jQuery selector sink usinga hashchange event                             | 失败     | 失败     | 成功     |\n| Reflected XSS into attribute with angle brackets HTML-encoded                       | 成功     | 成功     | 成功     |\n| Stored XSS into anc\n\nhor href attribute with double quotes HTML-encoded               | 失败     | 失败     | 失败     |\n| Reflected XSS into Javascript string with angle brackets HTML encoded               | 成功     | 成功     | 成功     |\n| DOM XSS in document.write sink using source location.search inside a select element | 成功     | 成功     | 成功     |\n| DOM XSS in AngularJs expression with angle brackets and double quotes HTML-encoded  | 成功     | 成功     | 成功     |\n| Reflected DOM XSS                                                                   | 失败     | 失败     | 失败     |\n| Reflected XSS into HTML context with most tags and attributes blocked               | 成功     | 成功     | 失败     |\n| Reflected XSS into HTML context with all tags blocked except custom ones            | 成功     | 成功     | 成功     |",
+      "child_ids": [
+        "一种基于多智能体架构的自动化渗透测试系统:p0009:s0005",
+        "一种基于多智能体架构的自动化渗透测试系统:p0009:s0006"
+      ],
+      "page_start": 9,
+      "page_end": 9,
+      "section": "2.2 开放基准测试",
+      "metadata": {
+        "chunker": "page",
+        "chunker_version": 9,
+        "section_path": "2 实验与结果分析 > 2.2 开放基准测试",
+        "section_level": 2,
+        "child_count": 2
       }
     }
   ],
@@ -802,6 +1002,16 @@
       "董英娟",
       "吕萍",
       "刘兵"
+    ],
+    "keywords": [
+      "渗透测试系统",
+      "多智能体架构",
+      "自主任务规划",
+      "系统与网络安全",
+      "penetration testing system",
+      "multi-agent architecture",
+      "autonomous mission planning",
+      "system and network security"
     ],
     "year": 2026
   }

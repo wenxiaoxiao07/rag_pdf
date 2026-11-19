@@ -48,7 +48,8 @@ gold histogram={1:23, 2:13, 3:9, 4:4, 5:2, 6:1}
 multi_chunk=29 max_gold_size=6
 page mismatches=q006,q013,q034
 negative sentinels={N/A:5, N/A（该文未涉及）:3}
-index=538 chunks / 10 papers / dim 1024 / chunker v8 / index_version=3（源 547，排除 9）
+index=538 chunks / 132 parents / 10 papers / dim 1024 / chunker v9 / index_version=4
+（源 547，排除 9）
 ```
 
 ## 4. 指标
@@ -59,7 +60,9 @@ index=538 chunks / 10 papers / dim 1024 / chunker v8 / index_version=3（源 547
 |---|---|
 | `paper_hit@k` | top-k 中任一 chunk 的 paperId == expected paper |
 | `section_hit@k` | top-k 中任一 chunk 的 chunkId ∈ gold（any-of） |
+| `parent_hit@k` | top-k 中任一 chunk 所属父块 ∈ gold 父块（无父块时用自身 chunkId） |
 | `chunk_recall@k` | top-k 命中的 gold / gold 总数 |
+| `parent_recall@k` | top-k 命中的 gold 父块 / gold 父块总数 |
 | `full_section_recall@k` | 所有 gold 是否都在 top-k（更严格，辅助） |
 | `MRR@10` | 第一个 gold 排名的倒数；无命中为 0 |
 | `noise@k` | top-k 中非 gold 且带启发式噪声标签的比例 |
@@ -129,8 +132,10 @@ eval/rag_results/<run>/
 该文档由评测脚本生成，包含检索/生成聚合、分类型表现、未命中 query 和负例统计。
 
 > 2026-11-18 P0：v7 增加 chunk 类型；v8 清理图片占位/重复标题/前置行，并在索引层排除
-> `front_matter/back_matter/image`（源 547 → 索引 538，`index_version=3`）。
-> 当前 baseline 已用新索引重新跑过；P0 前的 baseline 数字只用于对比。
+> `front_matter/back_matter/image`（源 547 → 索引 538）。
+> 2026-11-19 v9：保持子块边界不变，增加 132 个父块、`parent_chunk_id` 和 keywords；
+> 索引升级到 `index_version=4`。检索指标与 v8 一致（子块未变），新增
+> `parent_hit@k` / `parent_recall@k` 用于观察父子块覆盖。
 
 更新 baseline：
 
@@ -143,7 +148,8 @@ python eval/run_rag_eval.py --all --provider local \
 
 ## 7. 限制
 
-- 未做 chunk_type/前置元数据/表格过滤、reranker、BM25、prompt 优化；noise 标签是启发式。
+- 已做 chunk_type 标注、前置元数据/文末/纯图片过滤、父子块和关键词 metadata；
+  尚未做 reranker、BM25、表格摘要、prompt 优化；noise 标签是启发式。
 - 生成指标不是严格事实核查；reference F1 只是粗略重叠。
 - 负例中 3 条指向真实论文，单独做拒答诊断，不进入 recall 分母。
 - 1.7B 生成质量有限，baseline 只用于建立对比起点。

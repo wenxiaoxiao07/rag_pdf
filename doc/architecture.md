@@ -22,7 +22,7 @@ PDF → paper.md（带页码标记）→ chunk.json → 向量索引
 关键约定：
 
 - `rag/retriever.py` 是**唯一检索实现**；`rag/query.py` 只是 CLI。
-- `rag/index_store.py` 是**唯一索引文件加载入口**（manifest/chunks/embeddings）。
+- `rag/index_store.py` 是**唯一索引文件加载入口**（manifest/chunks/parents/embeddings）。
 - `rag/answer_service.py` 是**唯一答案编排逻辑**；CLI 和后端 worker 共用。
 - `server/services/` 只依赖 `server/domain/ports.py`，换 SQLite/Redis/Postgres 只改 adapters。
 
@@ -43,8 +43,8 @@ utils/read_utils/
 rag/
 ├── config.py             embedding/LLM 配置、索引目录、query instruction
 ├── embedder.py           Qwen3Embedder + HashEmbedder
-├── index_store.py        manifest/chunks/embeddings 统一加载
-├── build_index.py        chunk.json → data/index
+├── index_store.py        manifest/chunks/parents/embeddings 统一加载
+├── build_index.py        chunk.json → data/index（子块向量 + 父块上下文）
 ├── retriever.py          唯一检索实现（过滤 + top-k）
 ├── query.py              检索 CLI（薄封装）
 ├── answer_service.py     检索 → 上下文 → LLM → 引用校验
@@ -94,9 +94,10 @@ process_pdf(pdf)
      重写 paper.md 的 YAML 头；更新 metadata.json
   5. 第 2 步 chunk：
      - 清洗页眉页脚/摘要/参考文献/文末声明/版权段落
-     - 按页码 + Markdown 标题层级切块
+     - 按页码 + Markdown 标题层级切子块
      - 合并小块，按句子边界断开超长块
-     - 写 chunk.json（含 paper 书目块、chunker_version、markdown_sha256）
+     - 同章节相邻子块生成父块（`parents`），子块写 `parent_chunk_id`
+     - 写 chunk.json（含 paper 书目块、keywords、chunker_version、markdown_sha256）
   6. 写 result.json（parse/chunk 统计与告警）
 ```
 
@@ -115,8 +116,8 @@ Docling 的价值：双栏阅读顺序、标题层级、表格转 Markdown、扫
 
 - `paper.md`：存在且非空即复用。**已知限制：没有按源 PDF 内容 hash 失效**，同一 `paperId`
   换了 PDF 仍会复用旧 `paper.md`。未来应加 `source_sha256`。
-- `chunk.json`：只有 `chunker_version` 和 `markdown_sha256` 都匹配、且块长合法时才复用；
-  清洗/切块规则变化时递增 `CHUNKER_VERSION`。
+- `chunk.json`：只有 `chunker_version` 和 `markdown_sha256` 都匹配、`chunks`/`parents`
+  都存在、且块长合法时才复用；清洗/切块规则变化时递增 `CHUNKER_VERSION`。
 - `metadata.json`：每次运行都会从 sidecar/paper.md 重新生成；`paper.md` 头部同步重写。
 - `result.json`：本次处理的统计；缓存命中时 `parse.seconds` 接近 0。
 

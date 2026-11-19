@@ -1,9 +1,27 @@
 # 切块规则与质量审计
 
-> 当前 chunker 为 **v8**：v7 增加 `chunk_type` / `is_front_matter` / `chunk_flags`
-> 标注；v8 在同一批边界上清理图片占位、块首重复标题和混入的前置元数据行。
-> 索引默认排除 `front_matter` / `back_matter` / `image`，源 547 chunks → 索引 538。
-> 字段设计见 [项目优化清单.md](项目优化清单.md) 第 6 节。
+> 当前 chunker 为 **v9**：v7 增加 `chunk_type` / `is_front_matter` / `chunk_flags`
+> 标注；v8 清理图片占位、块首重复标题和混入的前置元数据行；v9 保持 v8 子块边界不变，
+> 增加同章节 **parent 父块**、`parent_chunk_id` 和论文 `keywords` 元数据。
+> 索引默认排除 `front_matter` / `back_matter` / `image`，源 547 chunks → 索引 538，
+> 父块 132 个。字段设计见 [项目优化清单.md](项目优化清单.md) 第 6 节。
+
+## chunker v9：父子块与关键词
+
+v9 的核心是“子块检索、父块回填”：
+
+- 子块：沿用 v8 的 1200 字符上限和原有 chunkId，继续参与 embedding；
+- 父块：同一 `section_path` 内相邻子块合并，上限 3200 字符，不参与 embedding；
+- 单子块章节不生成父块，避免无意义的包装；
+- 父块写入 `chunk.json.parents`，每个子块增加 `parent_chunk_id`；
+- 索引额外生成 `parents.jsonl`，检索命中子块后由 `Retriever.parent()` 回填。
+
+关键词：
+
+- 从 `paper.md` 前两页的 `关键词` / `Keywords` / `Key words` 行提取；
+- 中英文两行会合并去重，写入 `metadata.json.keywords` 和 `chunk.json.paper.keywords`；
+- 索引把 `keywords` 提升到每个 chunk 记录顶层，支持 `rag.query --keyword` 过滤；
+- 关键词目前只做元数据/过滤，尚未进入向量或 BM25 打分。
 
 ## chunker v8 规则
 
@@ -76,7 +94,7 @@ v8 内容清理（只对 `title/abstract/body/table/figure_caption` 生效）：
   "paperId": "…",
   "paper": {"title": "…", "authors": ["…"], "year": 2026, "venue": "…", "doi": "…"},
   "chunker": "page",
-  "chunker_version": 8,
+  "chunker_version": 9,
   "markdown_sha256": "…",
   "chunks": [
     {
@@ -89,21 +107,41 @@ v8 内容清理（只对 `title/abstract/body/table/figure_caption` 生效）：
       "section": "2.2.1 …",
       "previous_chunk_id": "…",
       "next_chunk_id": "…",
+      "parent_chunk_id": "…:par:p0005:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 8,
+        "chunker_version": 9,
         "section_path": "2 背景 > 2.2 … > 2.2.1 …",
         "section_level": 3,
         "chunk_type": "body",
         "is_front_matter": false,
-        "chunk_flags": []
+        "chunk_flags": [],
+        "parent_chunk_id": "…:par:p0005:s0003"
+      }
+    }
+  ],
+  "parents": [
+    {
+      "parentId": "…:par:p0005:s0003",
+      "paperId": "…",
+      "parent_index": 0,
+      "child_ids": ["…:p0005:s0003", "…:p0005:s0004"],
+      "page_start": 5,
+      "page_end": 6,
+      "section": "2.2.1 …",
+      "content": "…完整父块上下文…",
+      "metadata": {
+        "section_path": "2 背景 > 2.2 … > 2.2.1 …",
+        "section_level": 3,
+        "child_count": 2
       }
     }
   ]
 }
 ```
 
-缓存复用条件：`chunker_version` 一致、`markdown_sha256` 一致、所有块长度合法。
+缓存复用条件：`chunker_version` 一致、`markdown_sha256` 一致、`chunks` 和 `parents`
+都存在、所有块长度合法。
 
 ## 当前数据集审计
 
@@ -122,7 +160,7 @@ v8 内容清理（只对 `title/abstract/body/table/figure_caption` 生效）：
 
 合计：178 页，547 个 chunk。
 
-v8 类型分布：
+v9 类型分布（子块边界与 v8 相同）：
 
 源 `chunk.json`（547 chunks）：
 
@@ -137,7 +175,7 @@ v8 类型分布：
 | image | 1 |
 | back_matter | 1 |
 
-索引 `data/index`（538 chunks，排除 9）：
+索引 `data/index`（538 子块，排除 9）：
 
 | 类型 | 数量 |
 |---|---:|
@@ -147,13 +185,18 @@ v8 类型分布：
 | abstract | 3 |
 | figure_caption | 6 |
 
+v9 父块：132 个（平均 2.6 个子块，最大 4 个；平均 2122 字符，最大 3191）；
+子块仍为 547/538，父块只影响答案上下文，不改变检索向量。
+关键词：10 篇中 9 篇提取到 keywords（PentestGPT 原文没有关键词行），
+写入 `metadata.json`、`chunk.json.paper.keywords` 和索引记录顶层。
+
 说明：
 
 - 17 个块带 `front_matter` 信号但主类型是 `title`/`body`；v8 会删除这些块里的前置元数据行，
   纯 `front_matter` 块则整块不进入索引；
 - `<!-- image -->` 出现在 75 个块中；v8 删除非图片块里的 token，纯图片块内容清空并排除；
 - 表格 79 个保留在索引里；对比类问题需要表格证据，不能默认当噪声；
-- v8 诊断（538 索引 chunks）：`multiple heading lines=2`（v7 是 18）、
+- v9 诊断（538 索引子块）：`multiple heading lines=2`（v7 是 18）、
   `front-matter-like=0`（v7 是 15）、`no-text=0`、`tiny <200 chars=53`。
 
 - 10/10 使用 Docling；3 篇扫描件 OCR 成功。
@@ -161,7 +204,7 @@ v8 类型分布：
 - chunkId 全部唯一；每篇都有 `paper` 书目块。
 - 未发现明显乱码（仅“大语言模型驱动”有 1 个替换字符）。
 
-## 已知非阻塞噪声（v8 后）
+## 已知非阻塞噪声（v9 后）
 
 1. **大语言模型驱动的网络渗透测试智能体综述**
    - 纯图片块内容已清空，`image` 类型不进入索引；
@@ -177,6 +220,9 @@ v8 类型分布：
    - 期刊页眉块已标为 `front_matter` 并排除，不再进入检索。
 5. **PyMuPDF 未安装**
    - `eval/run_eval.py` 的 `raw_pymupdf` 对照列为空；不影响正式数据集。
+6. **父块回填会放大既有 OCR/页序噪声**
+   - 例如中英文摘要顺序错位时，父块会把英文摘要残段一起送入上下文；
+   - 这不是父子块引入的新噪声，但会影响答案可读性，后续可在解析/清洗层处理。
 
 后续仍可继续优化：
 

@@ -15,7 +15,8 @@ from .models import PaperDocument
 JsonObject = dict[str, Any]
 
 # chunk.json 的结构版本。改了切分/清洗规则就加一，旧缓存会自动重建。
-CHUNKER_VERSION = 8
+# v9：在 v8 子块之上增加 parent 分组和 parent_chunk_id，子块边界保持不变。
+CHUNKER_VERSION = 9
 
 # 块类型：默认检索只应使用 body；其余类型由索引/检索层按策略过滤或降权。
 CHUNK_TYPES = (
@@ -63,6 +64,7 @@ class TextChunk:
     section: str = ""
     previous_chunk_id: str | None = None
     next_chunk_id: str | None = None
+    parent_chunk_id: str | None = None
     metadata: JsonObject = field(default_factory=dict)
 
     def to_dict(self) -> JsonObject:
@@ -78,6 +80,39 @@ class TextChunk:
             "section": self.section,
             "previous_chunk_id": self.previous_chunk_id,
             "next_chunk_id": self.next_chunk_id,
+            "parent_chunk_id": self.parent_chunk_id,
+            "metadata": dict(self.metadata),
+        }
+
+
+@dataclass(slots=True)
+class ParentChunk:
+    """一个父块：同一章节内多个子块的完整上下文。
+
+    父块不进入向量索引，只在检索命中子块后作为上下文返回。这样既保留子块
+    的检索精度，又避免答案只看到半段内容。
+    """
+
+    parent_id: str
+    paperId: str
+    parent_index: int
+    content: str
+    child_ids: list[str]
+    page_start: int | None = None
+    page_end: int | None = None
+    section: str = ""
+    metadata: JsonObject = field(default_factory=dict)
+
+    def to_dict(self) -> JsonObject:
+        return {
+            "parentId": self.parent_id,
+            "paperId": self.paperId,
+            "parent_index": self.parent_index,
+            "content": self.content,
+            "child_ids": list(self.child_ids),
+            "page_start": self.page_start,
+            "page_end": self.page_end,
+            "section": self.section,
             "metadata": dict(self.metadata),
         }
 
@@ -88,6 +123,7 @@ class ChunkBuildResult:
 
     chunks_path: Path
     chunks: list[TextChunk]
+    parents: list[ParentChunk] = field(default_factory=list)
 
 
 class BaseChunker(ABC):
@@ -114,6 +150,8 @@ class PageChunker(BaseChunker):
     name = "page"
     max_chunk_characters = 1200
     min_chunk_characters = 200
+    # 父块只用于回填上下文，不参与 embedding；上限刻意比子块大。
+    parent_max_characters = 3200
 
     def chunk(self, paper: PaperDocument, markdown: str) -> list[TextChunk]:
         """按 `<!-- page: N -->` 标记切分正文，并维护跨页的标题栈。"""
@@ -390,25 +428,32 @@ def build_chunks_file(
 
     cached_payload = _load_chunks_payload(output_path)
     if _cache_is_valid(cached_payload, markdown_sha256):
-        return ChunkBuildResult(chunks_path=output_path, chunks=_chunks_from_payload(cached_payload))
+        return ChunkBuildResult(
+            chunks_path=output_path,
+            chunks=_chunks_from_payload(cached_payload),
+            parents=_parents_from_payload(cached_payload),
+        )
 
     resolved_chunker = chunker or PageChunker()
     # 中文注释：PDF 转换出的 Markdown 往往混有每页重复的页眉、页脚、摘要和参考文献。
     # 这些内容会干扰模型判断，所以切分前先只留下论文正文。
     body_markdown = preprocess_markdown_body(markdown)
     chunks = resolved_chunker.chunk(paper, body_markdown)
+    paper_id = str(paper.paperId or paper.id)
+    parents = _build_parents(chunks, paper_id)
     payload: JsonObject = {
-        "paperId": paper.paperId or paper.id,
+        "paperId": paper_id,
         "chunker": resolved_chunker.name,
         "chunker_version": CHUNKER_VERSION,
         "markdown_sha256": markdown_sha256,
         "chunks": [chunk.to_dict() for chunk in chunks],
+        "parents": [parent.to_dict() for parent in parents],
     }
     paper_summary = _paper_summary(paper)
     if paper_summary:
         payload["paper"] = paper_summary
     output_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    return ChunkBuildResult(chunks_path=output_path, chunks=chunks)
+    return ChunkBuildResult(chunks_path=output_path, chunks=chunks, parents=parents)
 
 
 def _load_chunks_payload(chunks_path: Path) -> JsonObject | None:
@@ -433,6 +478,8 @@ def _cache_is_valid(payload: JsonObject | None, markdown_sha256: str) -> bool:
     raw_chunks = payload.get("chunks")
     if not isinstance(raw_chunks, list) or not raw_chunks:
         return False
+    if not isinstance(payload.get("parents"), list):
+        return False
 
     def _valid(item: object) -> bool:
         if not isinstance(item, dict):
@@ -453,6 +500,7 @@ def _paper_summary(paper: PaperDocument) -> JsonObject:
     summary: JsonObject = {
         "title": paper.title,
         "authors": list(paper.authors),
+        "keywords": list(paper.keywords),
         "year": paper.year,
         "venue": paper.venue,
         "doi": paper.doi,
@@ -501,6 +549,45 @@ def load_chunks_file(chunks_path: Path) -> list[TextChunk]:
     return _chunks_from_payload(payload) if payload is not None else []
 
 
+def load_parents_file(chunks_path: Path) -> list[dict[str, Any]]:
+    """读取已有 chunk.json 里的 parents 数组；旧缓存没有时返回空列表。"""
+
+    payload = _load_chunks_payload(chunks_path)
+    if not payload or not isinstance(payload.get("parents"), list):
+        return []
+    return [dict(item) for item in payload["parents"] if isinstance(item, dict)]
+
+
+def _parents_from_payload(payload: JsonObject) -> list[ParentChunk]:
+    """把 chunk.json 的 parents 数组还原成 ParentChunk 列表。"""
+
+    raw_parents = payload.get("parents")
+    if not isinstance(raw_parents, list):
+        return []
+    parents: list[ParentChunk] = []
+    for item in raw_parents:
+        if not isinstance(item, dict):
+            continue
+        parent_id = str(item.get("parentId") or item.get("parent_chunk_id") or "").strip()
+        content = str(item.get("content") or "").strip()
+        if not parent_id or not content:
+            continue
+        parents.append(
+            ParentChunk(
+                parent_id=parent_id,
+                paperId=str(item.get("paperId") or ""),
+                parent_index=int(item.get("parent_index") or len(parents)),
+                content=content,
+                child_ids=[str(child) for child in item.get("child_ids") or []],
+                page_start=_optional_int(item.get("page_start")),
+                page_end=_optional_int(item.get("page_end")),
+                section=str(item.get("section") or ""),
+                metadata=dict(item.get("metadata") or {}),
+            )
+        )
+    return parents
+
+
 def _chunks_from_payload(payload: JsonObject) -> list[TextChunk]:
     """把 chunk.json 的 payload 还原成 TextChunk 列表。"""
 
@@ -526,6 +613,7 @@ def _chunks_from_payload(payload: JsonObject) -> list[TextChunk]:
                 section=str(item.get("section") or ""),
                 previous_chunk_id=_optional_text(item.get("previous_chunk_id")),
                 next_chunk_id=_optional_text(item.get("next_chunk_id")),
+                parent_chunk_id=_optional_text(item.get("parent_chunk_id")),
                 metadata=dict(item.get("metadata") or {}),
             )
         )
@@ -1090,6 +1178,97 @@ def _remove_front_matter(markdown: str) -> str:
         return markdown
     match = re.match(r"(?s)^---\s*.*?\s*---\s*", text)
     return text[match.end() :] if match else markdown
+
+
+_PARENT_EXCLUDED_TYPES = {"front_matter", "back_matter", "image"}
+
+
+def _parent_id_for(paper_id: str, child: TextChunk, used: set[str]) -> str:
+    """用父组第一个子块的 ID 派生稳定、可读的 parentId。"""
+
+    suffix = child.chunk_id.split(":", 1)[1] if ":" in child.chunk_id else f"c{child.chunk_index:04d}"
+    base = f"{paper_id}:par:{suffix}"
+    candidate = base
+    counter = 2
+    while candidate in used:
+        candidate = f"{base}-{counter}"
+        counter += 1
+    used.add(candidate)
+    return candidate
+
+
+def _build_parents(
+    chunks: list[TextChunk],
+    paper_id: str,
+    *,
+    max_characters: int = PageChunker.parent_max_characters,
+) -> list[ParentChunk]:
+    """把同一章节内相邻的子块合并成父块。
+
+    v9 不改 v8 的子块边界，只增加父子关系，因此旧索引的 chunkId/content 可以
+    原样复用 embedding；父块不参与向量检索。
+    """
+
+    groups: list[list[TextChunk]] = []
+    current: list[TextChunk] = []
+    current_key: tuple[str, str] | None = None
+    current_chars = 0
+
+    def flush() -> None:
+        nonlocal current, current_key, current_chars
+        if current:
+            groups.append(current)
+        current = []
+        current_key = None
+        current_chars = 0
+
+    for chunk in chunks:
+        chunk_type = str(chunk.metadata.get("chunk_type") or "body")
+        if chunk_type in _PARENT_EXCLUDED_TYPES or not chunk.content.strip():
+            flush()
+            continue
+        key = (chunk.paperId, str(chunk.metadata.get("section_path") or chunk.section or ""))
+        if current and key != current_key:
+            flush()
+        if current and current_chars + len(chunk.content) + 2 > max_characters:
+            flush()
+        current.append(chunk)
+        current_key = key
+        current_chars += len(chunk.content) + 2
+    flush()
+
+    parents: list[ParentChunk] = []
+    used_ids: set[str] = set()
+    for group in groups:
+        # 单块章节没有“父块回填”的收益，保持原来的子块检索即可。
+        if len(group) < 2:
+            continue
+        first = group[0]
+        last = group[-1]
+        parent_id = _parent_id_for(paper_id, first, used_ids)
+        section_path = str(first.metadata.get("section_path") or "")
+        parent = ParentChunk(
+            parent_id=parent_id,
+            paperId=paper_id,
+            parent_index=len(parents),
+            content="\n\n".join(chunk.content.strip() for chunk in group),
+            child_ids=[chunk.chunk_id for chunk in group],
+            page_start=first.page_start,
+            page_end=last.page_end,
+            section=first.section,
+            metadata={
+                "chunker": PageChunker.name,
+                "chunker_version": CHUNKER_VERSION,
+                "section_path": section_path,
+                "section_level": first.metadata.get("section_level") or 0,
+                "child_count": len(group),
+            },
+        )
+        parents.append(parent)
+        for chunk in group:
+            chunk.parent_chunk_id = parent_id
+            chunk.metadata["parent_chunk_id"] = parent_id
+    return parents
 
 
 def _attach_neighbors(chunks: list[TextChunk]) -> None:

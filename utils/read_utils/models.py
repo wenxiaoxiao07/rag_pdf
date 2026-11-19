@@ -23,6 +23,7 @@ class PaperDocument:
     id: str
     title: str
     authors: list[str] = field(default_factory=list)
+    keywords: list[str] = field(default_factory=list)
     abstract: str | None = None
     year: int | None = None
     venue: str | None = None
@@ -59,6 +60,7 @@ class PaperDocument:
             "paperId": self.paperId or "",
             "title": self.title,
             "authors": list(self.authors),
+            "keywords": list(self.keywords),
             "year": self.year or "",
             "abstract": self.abstract or "",
             "source": self.source or "",

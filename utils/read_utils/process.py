@@ -47,6 +47,7 @@ class ProcessResult:
     # 第 2 步
     chunks_path: Path | None = None
     chunk_count: int = 0
+    parent_count: int = 0
     chunk_avg_chars: float = 0.0
     chunk_max_chars: int = 0
     headings: int = 0
@@ -69,6 +70,7 @@ class ProcessResult:
             "chunk": {
                 "file": str(self.chunks_path) if self.chunks_path else None,
                 "count": self.chunk_count,
+                "parents": self.parent_count,
                 "avg_chars": round(self.chunk_avg_chars, 1),
                 "max_chars": self.chunk_max_chars,
                 "headings": self.headings,
@@ -205,6 +207,7 @@ async def process_pdf(
     result.chunk_seconds = time.perf_counter() - started
     result.chunks_path = built.chunks_path
     result.chunk_count = len(built.chunks)
+    result.parent_count = len(built.parents)
     if built.chunks:
         lengths = [len(chunk.content) for chunk in built.chunks]
         result.chunk_avg_chars = sum(lengths) / len(lengths)
@@ -227,6 +230,9 @@ def _apply_metadata_to_paper(paper: PaperDocument, payload: JsonObject) -> None:
     authors = payload.get("authors")
     if isinstance(authors, list) and authors:
         paper.authors = [str(author) for author in authors]
+    keywords = payload.get("keywords")
+    if isinstance(keywords, list) and keywords:
+        paper.keywords = [str(keyword) for keyword in keywords]
     year = payload.get("year")
     if isinstance(year, int):
         paper.year = year

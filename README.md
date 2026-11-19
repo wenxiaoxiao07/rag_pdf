@@ -4,17 +4,18 @@
 
 - 解析：**Docling 优先，pypdf 自动兜底**（导入失败、解析异常、抽不到正文时回退）。
 - 清洗：页眉页脚、摘要、参考文献、文末声明、版权/伦理段落。
-- 切块：按 PDF 页码 + Markdown 标题层级，小块合并，句子边界断开。
-- 元数据：标题、作者、年份、期刊/会议、DOI；支持手工 sidecar 覆盖。
-- 检索：Qwen3-Embedding-0.6B + numpy 余弦；支持 paper/year/section 过滤。
+- 切块：按 PDF 页码 + Markdown 标题层级，小块合并，句子边界断开；
+  同章节生成父子块（子块检索、父块回填）。
+- 元数据：标题、作者、关键词、年份、期刊/会议、DOI；支持手工 sidecar 覆盖。
+- 检索：Qwen3-Embedding-0.6B + numpy 余弦；支持 paper/year/section/keyword 过滤。
 - 生成：echo / OpenAI 兼容接口 / 本地 transformers 三种 provider。
 - 后端：FastAPI + SSE + 快照，SQLite/内存队列可替换。
 - 运行时缓存/模型下载固定在项目目录内，不写 `~/.cache` 或共享 `/tmp`。
 
 ## 当前状态
 
-10 篇论文、178 页、源 547 个 chunk；索引 538 chunks（已排除前置元数据/文末/纯图片），
-dim=1024；检索、单轮答案、后端 API/SSE、60 条 RAG 评测集与 baseline 均已跑通。
+10 篇论文、178 页、源 547 个 chunk；索引 538 子块（已排除前置元数据/文末/纯图片）
++ 132 个父块，dim=1024；检索、单轮答案、后端 API/SSE、60 条 RAG 评测集与 baseline 均已跑通。
 
 进度、未完成项和下一步**以 [`doc/项目状态.md`](doc/项目状态.md) 为唯一事实源**；
 评测指标见 [`doc/rag_eval_baseline.md`](doc/rag_eval_baseline.md)。

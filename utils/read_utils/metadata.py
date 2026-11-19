@@ -32,6 +32,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import unicodedata
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
@@ -43,6 +44,11 @@ from .models import JsonObject, PaperDocument
 PAGE_MARKER = re.compile(r"<!--\s*page:\s*(\d+)\s*-->")
 _FRONT_MATTER = re.compile(r"(?s)^---\s*.*?\s*---\s*")
 _DOI = re.compile(r"\b10\.\d{4,9}/[^\s\"'<>]+")
+_KEYWORD_LABEL = re.compile(
+    r"^\s*(?:#{1,6}\s*)?(?:关\s*键\s*词|关\s*键\s*字|key\s*words?|keywords?)"
+    r"\s*[:：\-—]?\s*(.*)$",
+    re.I,
+)
 
 # 一行里出现这些词，基本可以断定不是作者行（单位、日期、联系方式等）。
 _NON_AUTHOR_HINTS = (
@@ -90,6 +96,7 @@ class Bibliographic:
 
     title: str = ""
     authors: list[str] = field(default_factory=list)
+    keywords: list[str] = field(default_factory=list)
     year: int | None = None
     venue: str = ""
     doi: str = ""
@@ -234,6 +241,59 @@ def _find_doi(text: str) -> str:
     return ""
 
 
+def _split_keywords(value: str) -> list[str]:
+    """把一行关键词拆成列表，兼容中英文分隔符和空格写法。"""
+
+    text = unicodedata.normalize("NFKC", value or "").strip()
+    if not text:
+        return []
+    # 有些期刊写成 `Key words: a, b, c`，有些中文写成 `关键词：a b c`。
+    if re.search(r"[一-鿿]", text) and not re.search(r"[;；,，、|·]", text):
+        parts = re.split(r"\s+", text)
+    else:
+        parts = re.split(r"[;；,，、|·]+", text)
+
+    keywords: list[str] = []
+    seen: set[str] = set()
+    for part in parts:
+        keyword = re.sub(r"\s+", " ", part).strip(" \t\r\n.。;；,，、:：-—()（）[]【】")
+        # PDF 有时在中文词中间插入空格（“自进 化学习”），这里只去掉汉字之间的空白。
+        keyword = re.sub(r"(?<=[一-鿿])\s+(?=[一-鿿])", "", keyword)
+        if not keyword or len(keyword) > 80:
+            continue
+        if keyword.casefold() in {"keyword", "keywords", "关键词", "关键字"}:
+            continue
+        if keyword.casefold() in seen:
+            continue
+        seen.add(keyword.casefold())
+        keywords.append(keyword)
+    return keywords[:20]
+
+
+def _find_keywords(lines: list[str]) -> list[str]:
+    """从首页/次页的 `关键词` / `Keywords` 行提取关键词。
+
+    中英文论文经常同时给出两行（`Keywords` + `关键词`），这里合并去重，
+    让检索侧既能匹配英文术语，也能匹配中文术语。
+    """
+
+    keywords: list[str] = []
+    seen: set[str] = set()
+    for index, line in enumerate(lines):
+        match = _KEYWORD_LABEL.match(line)
+        if not match:
+            continue
+        raw = match.group(1).strip()
+        if not raw and index + 1 < len(lines):
+            raw = lines[index + 1].strip()
+        for keyword in _split_keywords(raw):
+            if keyword.casefold() in seen:
+                continue
+            seen.add(keyword.casefold())
+            keywords.append(keyword)
+    return keywords[:20]
+
+
 def extract_from_markdown(markdown: str) -> Bibliographic:
     """从 paper.md 的前两页提取标题、作者、年份和 DOI。"""
 
@@ -241,13 +301,15 @@ def extract_from_markdown(markdown: str) -> Bibliographic:
         return Bibliographic()
     pages = _page_texts(markdown, limit=2)
     first_page = pages[0] if pages else ""
-    lines = [line.strip() for line in first_page.splitlines() if line.strip()]
-    title, title_index = _find_title(lines)
-    authors = _find_authors(lines, title_index) if title_index >= 0 else []
+    first_lines = [line.strip() for line in first_page.splitlines() if line.strip()]
+    title, title_index = _find_title(first_lines)
+    authors = _find_authors(first_lines, title_index) if title_index >= 0 else []
     text = "\n".join(pages)
+    all_lines = [line.strip() for line in text.splitlines() if line.strip()]
     return Bibliographic(
         title=title,
         authors=authors,
+        keywords=_find_keywords(all_lines),
         year=_find_year(text),
         doi=_find_doi(text),
     )
@@ -330,6 +392,14 @@ def _normalise_sidecar(payload: JsonObject) -> JsonObject:
         if authors:
             result["authors"] = authors
 
+    raw_keywords = payload.get("keywords", payload.get("keyword", payload.get("关键词")))
+    if isinstance(raw_keywords, str):
+        raw_keywords = _split_keywords(raw_keywords)
+    if isinstance(raw_keywords, list):
+        keywords = _split_keywords(";".join(str(item) for item in raw_keywords))
+        if keywords:
+            result["keywords"] = keywords
+
     year = payload.get("year", payload.get("年份"))
     if year not in (None, ""):
         try:
@@ -407,6 +477,11 @@ def build_metadata(
         heuristic.authors,
         embedded.authors,
     )
+    keywords = _first_list(
+        overrides.get("keywords"),
+        sidecar.get("keywords"),
+        heuristic.keywords,
+    )
     year = _first_int(
         overrides.get("year"),
         sidecar.get("year"),
@@ -427,6 +502,8 @@ def build_metadata(
     }
     if authors:
         payload["authors"] = authors
+    if keywords:
+        payload["keywords"] = keywords
     if year is not None:
         payload["year"] = year
     if venue:
@@ -476,6 +553,7 @@ def rewrite_markdown_header(
         "paper_id": payload.get("paperId"),
         "title": payload.get("title"),
         "authors": payload.get("authors") or [],
+        "keywords": payload.get("keywords") or [],
         "year": payload.get("year"),
         "venue": payload.get("venue"),
         "doi": payload.get("doi"),

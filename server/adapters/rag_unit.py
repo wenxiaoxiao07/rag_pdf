@@ -67,9 +67,11 @@ class RagAnswerUnit:
         paper_id: str,
         year: int,
         section: str,
-        neighbors: int,
-        emit: Callable[[str, dict[str, Any]], None],
-        cancel_check: Callable[[], bool],
+        keyword: str = "",
+        neighbors: int = 0,
+        use_parents: bool = True,
+        emit: Callable[[str, dict[str, Any]], None] | None = None,
+        cancel_check: Callable[[], bool] | None = None,
     ) -> AnswerResult:
         self._ensure()
         assert self._retriever is not None
@@ -82,7 +84,9 @@ class RagAnswerUnit:
             paper_id=paper_id,
             year=year,
             section=section,
+            keyword=keyword,
             neighbors=neighbors,
+            use_parents=use_parents,
             max_context_chars=rag_config.ANSWER_MAX_CONTEXT_CHARS,
             temperature=rag_config.LLM_TEMPERATURE,
             max_tokens=self.max_tokens,

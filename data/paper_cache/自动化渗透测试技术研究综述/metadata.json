@@ -15,5 +15,14 @@
   "source": "local_upload",
   "originalFile": "自动化渗透测试技术研究综述.pdf",
   "sha256": "7b2f6085d80211bd266b767126833a935d189fd8286a9cd28af2b15ad2592d7e",
-  "processedAt": "2026-11-18T20:08:32+08:00"
+  "processedAt": "2026-11-18T20:08:32+08:00",
+  "keywords": [
+    "自动化渗透测试",
+    "攻击图",
+    "强化学习",
+    "BDI-Agent",
+    "automated penetration testing",
+    "attack graph",
+    "reinforcement learning"
+  ]
 }

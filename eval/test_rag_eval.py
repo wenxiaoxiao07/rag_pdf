@@ -224,7 +224,10 @@ class RealFileTest(unittest.TestCase):
         self.assertEqual(self.manifest["source_chunk_count"], 547)
         self.assertEqual(self.manifest["paper_count"], 10)
         self.assertEqual(self.manifest["dim"], 1024)
-        self.assertEqual(self.manifest["chunker_versions"], [8])
+        self.assertEqual(self.manifest["chunker_versions"], [9])
+        self.assertEqual(self.manifest["index_version"], 4)
+        self.assertEqual(self.manifest["parent_count"], 132)
+        self.assertTrue((INDEX / "parents.jsonl").is_file())
         self.assertEqual(self.manifest["excluded_types"], ["back_matter", "front_matter", "image"])
         self.assertEqual(
             self.manifest["excluded_counts"],

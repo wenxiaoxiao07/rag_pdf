@@ -5,7 +5,7 @@
 - 句末标点、标题开头、重复标题行
 - 跨页块、空 section_path、纯图片块
 - 前置元数据类块、表格类块、重复块
-- v7 `chunk_type` / `chunk_flags` 分布（索引记录没有类型字段时显示 untagged）
+- v9 `chunk_type` / `chunk_flags` 分布和 parent 数量（索引记录没有类型字段时显示 untagged）
 - 每篇 chunk 数、最小块示例、前置元数据示例
 
 用法：
@@ -203,11 +203,13 @@ def main(argv: list[str] | None = None) -> int:
             for key in (
                 "index_version",
                 "chunk_count",
+                "parent_count",
                 "source_chunk_count",
                 "chunker_versions",
                 "excluded_types",
                 "excluded_counts",
                 "source_chunk_type_counts",
+                "parents_file",
             )
         }
 
@@ -236,7 +238,8 @@ def main(argv: list[str] | None = None) -> int:
     if index:
         print(
             f"index: version={index.get('index_version')} chunks={index.get('chunk_count')} "
-            f"source={index.get('source_chunk_count')} excluded={index.get('excluded_counts')}"
+            f"parents={index.get('parent_count')} source={index.get('source_chunk_count')} "
+            f"excluded={index.get('excluded_counts')}"
         )
         print(f"source chunk types: {index.get('source_chunk_type_counts')}")
     print(f"chunk types: {report['chunk_types']}")

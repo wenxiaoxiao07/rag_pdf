@@ -46,7 +46,7 @@ curl -s -X POST http://127.0.0.1:8000/api/v1/sessions \
 # 提交查询
 curl -s -X POST http://127.0.0.1:8000/api/v1/sessions/<sid>/commands \
   -H 'Content-Type: application/json' -H 'X-User-Id: u1' \
-  -d '{"command_id":"c1","type":"submit_query","payload":{"query":"多智能体系统有哪些安全防护技术？","top_k":6}}'
+  -d '{"command_id":"c1","type":"submit_query","payload":{"query":"多智能体系统有哪些安全防护技术？","top_k":6,"keyword":"多智能体系统","use_parents":true}}'
 
 # 取消
 curl -s -X POST http://127.0.0.1:8000/api/v1/sessions/<sid>/commands \
@@ -55,6 +55,8 @@ curl -s -X POST http://127.0.0.1:8000/api/v1/sessions/<sid>/commands \
 ```
 
 - 提交返回 `202 + {command_id, run_id, status}`；
+- `payload` 可选 `keyword`（按论文关键词过滤）和 `use_parents`（默认 `true`，
+  命中子块时回填父块上下文）；
 - `command_id` 幂等，重复提交返回同一 run（status 取当前 run 状态）；
 - 同一会话同时只允许一个 active run，冲突返回 409。
 

@@ -85,7 +85,9 @@ class Worker:
                 paper_id=str(run.input.get("paper_id") or ""),
                 year=int(run.input.get("year", 0) or 0),
                 section=str(run.input.get("section") or ""),
+                keyword=str(run.input.get("keyword") or ""),
                 neighbors=int(run.input.get("neighbors", 0) or 0),
+                use_parents=bool(run.input.get("use_parents", True)),
                 emit=emit,
                 cancel_check=cancel_check,
             )
@@ -109,15 +111,17 @@ class Worker:
             return
 
         payload = {"run_id": run.id, **result.to_dict()}
+        # 先把消息/事件/会话状态写完，再把 run 标记为 completed；否则轮询到
+        # completed 的客户端可能还看不到 answer.completed 事件。
+        self.store.append_message(run.session_id, "assistant", result.answer, run.id)
+        self.store.clear_session_active(run.session_id, run.id)
+        self.store.append_event(run.session_id, "answer.completed", payload, run.id)
         self.store.update_run_status(
             run.id,
             RunStatus.COMPLETED.value,
             result=result.to_dict(),
             finished=True,
         )
-        self.store.append_message(run.session_id, "assistant", result.answer, run.id)
-        self.store.clear_session_active(run.session_id, run.id)
-        self.store.append_event(run.session_id, "answer.completed", payload, run.id)
 
     def _finish_cancelled(self, run: Run, reason: str) -> None:
         self.store.update_run_status(run.id, RunStatus.CANCELLED.value, finished=True)

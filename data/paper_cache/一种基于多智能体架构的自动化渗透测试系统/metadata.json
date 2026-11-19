@@ -10,5 +10,15 @@
   "source": "local_upload",
   "originalFile": "一种基于多智能体架构的自动化渗透测试系统.pdf",
   "sha256": "b555d6f1b7bd8bfbdbd3b8959679e63b11fa244bfee1f5ce6a2a4c9eb7cfee91",
-  "processedAt": "2026-11-18T20:08:29+08:00"
+  "processedAt": "2026-11-18T20:08:29+08:00",
+  "keywords": [
+    "渗透测试系统",
+    "多智能体架构",
+    "自主任务规划",
+    "系统与网络安全",
+    "penetration testing system",
+    "multi-agent architecture",
+    "autonomous mission planning",
+    "system and network security"
+  ]
 }

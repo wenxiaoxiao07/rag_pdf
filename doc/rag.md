@@ -4,13 +4,13 @@
 
 ```text
 data/paper_cache/*/chunk.json
-  → 文本 embedding
-  → data/index/{embeddings.npy, chunks.jsonl, manifest.json}
+  → 子块文本 embedding
+  → data/index/{embeddings.npy, chunks.jsonl, parents.jsonl, manifest.json}
   → python -m rag.query "问题" --top-k 5
 ```
 
-当前索引 538 个 chunk（源 547，排除 front_matter/back_matter/image），用 numpy 做余弦
-暴力检索即可（毫秒级）；后续可换 FAISS/Chroma/Qdrant。
+当前索引 538 个子块（源 547，排除 front_matter/back_matter/image）、132 个父块；
+用 numpy 做余弦暴力检索即可（毫秒级），后续可换 FAISS/Chroma/Qdrant。
 
 ## 代码
 
@@ -18,9 +18,9 @@ data/paper_cache/*/chunk.json
 rag/
 ├── config.py         模型路径、索引目录、query instruction、batch/device
 ├── embedder.py       Qwen3Embedder（transformers 直接加载）+ HashEmbedder（smoke）
-├── index_store.py    manifest/chunks/embeddings 统一加载与一致性检查
-├── build_index.py    读 chunk.json，embedding，写索引
-├── retriever.py      唯一检索实现：过滤 + top-k
+├── index_store.py    manifest/chunks/parents/embeddings 统一加载与一致性检查
+├── build_index.py    读 chunk.json，embedding 子块，写索引 + parents.jsonl
+├── retriever.py      唯一检索实现：过滤 + top-k + 父块回填
 ├── query.py          检索 CLI（薄封装）
 ├── answer_service.py 检索 → 上下文 → LLM → 引用校验
 ├── llm.py            echo / openai / local provider
@@ -80,12 +80,13 @@ python -m rag.build_index
 ```text
 data/index/
 ├── embeddings.npy   float32, L2 normalized, (538, 1024)
-├── chunks.jsonl     每行一个 chunk（元数据 + content）
-└── manifest.json    backend/model/dim/chunk_count/source_chunk_count/
+├── chunks.jsonl     每行一个子块（元数据 + content + parent_chunk_id + keywords）
+├── parents.jsonl    每行一个父块（content + child_ids，不参与 embedding）
+└── manifest.json    backend/model/dim/chunk_count/parent_count/source_chunk_count/
                      chunk_type_counts/excluded_types/query_instruction/…
 ```
 
-当前实测：10 篇、源 547 chunks、索引 538 chunks、dim=1024、索引约 3 MB。
+当前实测：10 篇、源 547 chunks、索引 538 子块、132 父块、dim=1024、索引约 3.5 MB。
 
 `data/index/` 是生成物，已加入 `.gitignore`；换模型或 chunker 版本变化后重建。
 
@@ -120,6 +121,9 @@ python -m rag.query "自动化渗透测试" --year 2024
 
 # 按章节子串（section / section_path）
 python -m rag.query "攻击图 强化学习" --section "自动化渗透"
+
+# 按论文关键词子串（metadata.keywords）
+python -m rag.query "安全防护" --keyword "多智能体系统"
 ```
 
 JSON 输出：
@@ -128,8 +132,9 @@ JSON 输出：
 python -m rag.query "大模型 渗透测试" --top-k 3 --json
 ```
 
-查询结果包含：`score`、`chunkId`、`paperId`、`title`、`authors`、`year`、`section`、
-`section_path`、`page_start/page_end`、`content`。可用 `previous/next_chunk_id` 做上下文扩展。
+查询结果包含：`score`、`chunkId`、`parent_chunk_id`、`paperId`、`title`、`authors`、
+`keywords`、`year`、`section`、`section_path`、`page_start/page_end`、`content`。
+`retriever.parent(chunkId)` 可取父块；`neighbors()` 优先返回同一父块内的兄弟块。
 
 ## 答案生成
 
@@ -193,19 +198,22 @@ python -m rag.answer "多智能体系统有哪些安全防护技术？" --top-k 
 ### 上下文与引用
 
 - 默认取 top-k=6；`--neighbors 1` 会把每个命中块的前后相邻块一起带入；
-- 上下文块包含 `chunkId`、论文标题/年份、章节路径、页码、正文；
-- system prompt 要求：只依据检索片段回答、每个结论标注 `[chunkId]`、片段不足时明确说无法回答；
+- 命中子块有父块时，默认把父块完整上下文送入 LLM；`--no-parents` 可关闭；
+- 上下文块包含 `chunkId` 或 `parentId`、论文标题/年份、章节路径、页码、正文；
+  父块会额外列出“可引用子块”；
+- system prompt 要求：只依据检索片段回答、每个结论标注 `[chunkId]`、
+  父块 `parentId` 只用于定位、引用必须使用子块 chunkId、片段不足时明确说无法回答；
 - `answer.py` 会检查回答里的引用是否都在上下文中，`invalid_citations` 会告警；
 - `--json` 输出 `answer / citations / invalid_citations / sources`；
-- 支持 `--paper-id`、`--year`、`--section` 过滤；
+- 支持 `--paper-id`、`--year`、`--section`、`--keyword` 过滤；
 - `--temperature` 默认 0，`--max-tokens` 默认 2048，`--max-context-chars` 默认 12000；
 - `--enable-thinking` 默认关闭；Qwen3 打开后请同步增大 `--max-tokens`。
 
 ### 注意
 
 - 生成模型路径/接口目前是占位符，需要你填写；脚本不会自动下载大模型。
-- 当前检索仍可能返回前置元数据噪声（见 [项目优化清单.md](项目优化清单.md) P0），
-  答案可能引用到引用格式/期刊页眉；这属于检索层问题，不是生成层。
+- 前置元数据已在索引层排除；剩余噪声主要是 OCR/页序错位和表格 Markdown，
+  见 [chunking_and_quality.md](chunking_and_quality.md) 的“已知非阻塞噪声”。
 - `echo` 不是真实答案，只用于验证流程。
 
 ## 当前验证
@@ -215,8 +223,8 @@ python -m rag.answer "多智能体系统有哪些安全防护技术？" --top-k 
 - 真实查询：
   - `大模型如何用于自动化渗透测试？` → 自动化渗透测试综述（0.7107）、PentestGPT（0.7076）等；
   - `恶意域名检测 异构图 大语言模型` → 王闪闪那篇前 3 条（0.8584 / 0.8258 / 0.8173）。
-- 正式 `data/index/` 已生成（源 547 → 索引 538 chunks，dim=1024）；chunk 或模型变化后运行
-  `python -m rag.build_index` 重建。
+- 正式 `data/index/` 已生成（源 547 → 索引 538 子块、132 父块，dim=1024，
+  `index_version=4`）；chunk 或模型变化后运行 `python -m rag.build_index` 重建。
 
 ## 重建规则
 
@@ -239,13 +247,17 @@ python -m rag.diagnostics --json
 
 ## 规模扩展
 
-- 当前索引 538 chunks：numpy 余弦足够；
+- 当前索引 538 子块 / 132 父块：numpy 余弦足够；
 - 1 万+：换 FAISS（本地、快）或 Chroma/Qdrant（元数据过滤/增量）；
 - 查询时每次加载 0.6B 模型约几秒；高频查询可做常驻服务或缓存 query embedding；
 - 嵌入模型/索引版本应写入 manifest，重建时据此判断。
 
 ## 已知检索质量问题
 
-当前检索结果中，首页元数据/引用格式 chunk 会高分混入（例如
-“多智能体系统有哪些安全防护技术？” 的第 2 名是中图分类号/引用格式）。
-根因、复现和优化 backlog 见 [项目优化清单.md](项目优化清单.md)，暂不实施。
+P0 后前置元数据/文末/纯图片块已不进入索引；当前剩余问题主要是：
+
+- 4 条语义/对比类 query 仍未命中（q012/q027/q029/q033），需要 BM25/reranker；
+- 表格 Markdown 和部分 OCR/页序噪声仍会影响向量相似度；
+- 父子块只改善答案上下文，不改变子块向量检索指标。
+
+优化 backlog 见 [项目优化清单.md](项目优化清单.md)。

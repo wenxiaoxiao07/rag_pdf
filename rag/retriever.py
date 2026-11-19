@@ -8,7 +8,16 @@ import numpy as np
 
 from .config import BATCH_SIZE, DEVICE, INDEX_DIR, MAX_LENGTH
 from .embedder import build_embedder
-from .index_store import load_index
+from .index_store import load_index, load_parents
+
+
+def _keyword_text(record: dict) -> str:
+    """把 keywords 统一成可做子串匹配的小写文本。"""
+
+    keywords = record.get("keywords") or []
+    if isinstance(keywords, str):
+        keywords = [keywords]
+    return " ".join(str(item) for item in keywords).casefold()
 
 
 class Retriever:
@@ -46,14 +55,43 @@ class Retriever:
         self._by_id = {record["chunkId"]: record for record in self.records}
         self._pos = {record["chunkId"]: index for index, record in enumerate(self.records)}
 
+        self.parents = load_parents(self.index_dir, self.manifest)
+        self._parent_by_child: dict[str, dict] = {}
+        for parent in self.parents:
+            for child_id in parent.get("child_ids") or []:
+                self._parent_by_child[str(child_id)] = parent
+
     def get(self, chunk_id: str) -> dict | None:
         return self._by_id.get(chunk_id)
 
+    def parent(self, chunk_id: str) -> dict | None:
+        """返回子块所属父块；没有父块时返回 None。"""
+
+        return self._parent_by_child.get(str(chunk_id))
+
     def neighbors(self, chunk_id: str, radius: int = 1) -> list[dict]:
-        """按索引顺序取同一篇论文的前后相邻块。"""
+        """优先返回同一父块内的兄弟块，否则退回索引相邻块。"""
+
+        if radius <= 0:
+            return []
+        parent = self.parent(chunk_id)
+        if parent:
+            child_ids = [str(item) for item in parent.get("child_ids") or []]
+            try:
+                position = child_ids.index(str(chunk_id))
+            except ValueError:
+                position = -1
+            if position >= 0:
+                start = max(0, position - radius)
+                end = min(len(child_ids), position + radius + 1)
+                return [
+                    self._by_id[child_id]
+                    for child_id in child_ids[start:end]
+                    if child_id != chunk_id and child_id in self._by_id
+                ]
 
         position = self._pos.get(chunk_id)
-        if position is None or radius <= 0:
+        if position is None:
             return []
         paper = self.records[position].get("paperId")
         start = max(0, position - radius)
@@ -70,8 +108,9 @@ class Retriever:
         paper_id: str = "",
         year: int = 0,
         section: str = "",
+        keyword: str = "",
     ) -> np.ndarray:
-        """按 paper/year/section 生成候选掩码；检索和候选计数共用。"""
+        """按 paper/year/section/keyword 生成候选掩码；检索和候选计数共用。"""
 
         mask = np.ones(len(self.records), dtype=bool)
         if paper_id:
@@ -91,6 +130,9 @@ class Retriever:
                     for record in self.records
                 ]
             )
+        if keyword:
+            needle = keyword.casefold()
+            mask &= np.array([needle in _keyword_text(record) for record in self.records])
         return mask
 
     def candidate_count(
@@ -99,10 +141,20 @@ class Retriever:
         paper_id: str = "",
         year: int = 0,
         section: str = "",
+        keyword: str = "",
     ) -> int:
         """返回符合过滤条件的 chunk 数，供 CLI 展示。"""
 
-        return int(np.count_nonzero(self._candidate_mask(paper_id=paper_id, year=year, section=section)))
+        return int(
+            np.count_nonzero(
+                self._candidate_mask(
+                    paper_id=paper_id,
+                    year=year,
+                    section=section,
+                    keyword=keyword,
+                )
+            )
+        )
 
     def search(
         self,
@@ -112,10 +164,16 @@ class Retriever:
         paper_id: str = "",
         year: int = 0,
         section: str = "",
+        keyword: str = "",
     ) -> list[dict]:
         query_vector = self.embedder.encode_query(query)
         candidate_indices = np.where(
-            self._candidate_mask(paper_id=paper_id, year=year, section=section)
+            self._candidate_mask(
+                paper_id=paper_id,
+                year=year,
+                section=section,
+                keyword=keyword,
+            )
         )[0]
         if candidate_indices.size == 0:
             return []

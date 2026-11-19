@@ -11,5 +11,19 @@
   "source": "local_upload",
   "originalFile": "人工智能大模型安全机理研究.pdf",
   "sha256": "96d6b20467d24df8dce453760e9d63da87173151ab79b1328c707607b2543bde",
-  "processedAt": "2026-11-18T20:08:29+08:00"
+  "processedAt": "2026-11-18T20:08:29+08:00",
+  "keywords": [
+    "Large Language Model",
+    "security mechanism",
+    "attack",
+    "defense",
+    "vulnerability",
+    "complex adaptive system",
+    "人工智能大模型",
+    "安全机理",
+    "攻击",
+    "防御",
+    "漏洞",
+    "复杂适应系统"
+  ]
 }

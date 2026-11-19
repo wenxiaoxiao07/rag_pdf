@@ -28,6 +28,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--paper-id", default="", help="按 paperId 过滤（精确匹配）")
     parser.add_argument("--year", type=int, default=0, help="按年份过滤")
     parser.add_argument("--section", default="", help="按 section/section_path 子串过滤")
+    parser.add_argument("--keyword", default="", help="按论文关键词过滤（子串匹配）")
     parser.add_argument("--json", action="store_true", help="输出 JSON")
     parser.add_argument("--snippet-chars", type=int, default=300)
     parser.add_argument("--backend", default=None, choices=["qwen3", "hash"])
@@ -56,7 +57,12 @@ def main(argv: list[str] | None = None) -> int:
         print(f"初始化 embedding 失败：{type(exc).__name__}: {exc}", file=sys.stderr)
         return 2
 
-    filters = {"paper_id": args.paper_id, "year": args.year, "section": args.section}
+    filters = {
+        "paper_id": args.paper_id,
+        "year": args.year,
+        "section": args.section,
+        "keyword": args.keyword,
+    }
     candidate_count = retriever.candidate_count(**filters)
     if candidate_count == 0:
         print("没有符合过滤条件的 chunk", file=sys.stderr)
@@ -77,7 +83,8 @@ def main(argv: list[str] | None = None) -> int:
     print(f"query: {args.query}")
     print(
         f"index: backend={retriever.backend} model={retriever.model_path} "
-        f"chunks={len(retriever.records)} dim={dim} candidates={candidate_count}"
+        f"chunks={len(retriever.records)} parents={len(retriever.parents)} "
+        f"dim={dim} candidates={candidate_count}"
     )
     for rank, record in enumerate(results, start=1):
         authors = "、".join(record.get("authors") or [])
