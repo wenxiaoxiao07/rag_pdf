@@ -182,7 +182,7 @@ parent_chunk_id / page_start / page_end`。父块另存 `parents.jsonl`；检索
 
 ## 7. Git
 
-仓库已有多次提交（最新 `18aae6c`），当前没有 remote。`.gitignore` 默认：
+仓库已有多次提交（最新 `26c19ea`），当前没有 remote。`.gitignore` 默认：
 
 - 忽略：`.venv/`、`.hf/`、`.uvcache/`、`.pipcache/`、`.cache/`、`.tmp/`、`.python/`、
   `__pycache__/`、`*.pyc`、`eval/work/`、`eval/results/`、`*.log`、
