@@ -7,7 +7,8 @@
 - 切块：按 PDF 页码 + Markdown 标题层级，小块合并，句子边界断开；
   同章节生成父子块（子块检索、父块回填）。
 - 元数据：标题、作者、关键词、年份、期刊/会议、DOI；支持手工 sidecar 覆盖。
-- 检索：Qwen3-Embedding-0.6B + numpy 余弦；支持 paper/year/section/keyword 过滤。
+- 检索：Qwen3-Embedding-0.6B + numpy 余弦；可选 BM25 + RRF 混合检索、bge-reranker 重排；
+  支持 paper/year/section/keyword 过滤。
 - 生成：echo / OpenAI 兼容接口 / 本地 transformers 三种 provider。
 - 后端：FastAPI + SSE + 快照，SQLite/内存队列可替换。
 - 运行时缓存/模型下载固定在项目目录内，不写 `~/.cache` 或共享 `/tmp`。

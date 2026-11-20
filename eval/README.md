@@ -11,6 +11,7 @@
 | `test_rag_eval.py` | 评测核心单测（18 项，不加载 embedding/LLM） |
 | `test_chunk_types.py` | chunk 类型标注 + 内容清理单测（14 项，不加载 PDF/模型） |
 | `test_parent_child.py` | 父子块、关键词、父块引用单测（9 项，不加载 PDF/模型） |
+| `test_retrieval.py` | BM25 tokenizer/排序、RRF、rerank 重排单测（9 项） |
 | `rag_results/` | 生成物：`<run>/{queries,retrieval,answers,summary}` |
 
 评测集：`rag/eval_queries.jsonl`；别名：`rag/eval_aliases.json`。

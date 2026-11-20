@@ -107,6 +107,14 @@ def _provenance(args: argparse.Namespace, manifest: dict[str, Any], queries_path
             "max_context_chars": args.max_context_chars,
             "neighbors": args.neighbors,
             "limit": args.limit,
+            "retrieval_mode": args.retrieval_mode,
+            "candidate_k": args.candidate_k,
+            "rrf_k": args.rrf_k,
+            "bm25_weight": args.bm25_weight,
+            "rerank": args.rerank,
+            "rerank_model": args.rerank_model,
+            "rerank_top_n": args.rerank_top_n,
+            "query_instruction": args.query_instruction,
         },
     }
 
@@ -401,6 +409,43 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-context-chars", type=int, default=rag_config.ANSWER_MAX_CONTEXT_CHARS)
     parser.add_argument("--neighbors", type=int, default=0)
     parser.add_argument(
+        "--retrieval-mode",
+        default=rag_config.RETRIEVAL_MODE,
+        choices=["vector", "bm25", "hybrid"],
+        help="检索模式：vector / bm25 / hybrid",
+    )
+    parser.add_argument(
+        "--candidate-k",
+        type=int,
+        default=rag_config.RETRIEVAL_CANDIDATE_K,
+        help="hybrid 每路候选数",
+    )
+    parser.add_argument(
+        "--rrf-k",
+        type=int,
+        default=rag_config.RRF_K,
+        help="RRF 融合常数",
+    )
+    parser.add_argument(
+        "--bm25-weight",
+        type=float,
+        default=rag_config.BM25_WEIGHT,
+        help="hybrid 中 BM25 的 RRF 权重",
+    )
+    parser.add_argument("--rerank", action="store_true", default=rag_config.RERANK, help="启用重排")
+    parser.add_argument("--rerank-model", default=rag_config.RERANK_MODEL)
+    parser.add_argument("--rerank-top-n", type=int, default=rag_config.RERANK_TOP_N)
+    parser.add_argument(
+        "--rerank-device",
+        default=rag_config.RERANK_DEVICE,
+        choices=["auto", "cuda", "cpu"],
+    )
+    parser.add_argument(
+        "--query-instruction",
+        default=rag_config.QUERY_INSTRUCTION,
+        help="覆盖检索 embedding 的 query instruction",
+    )
+    parser.add_argument(
         "--no-parents",
         action="store_true",
         help="生成评测时不使用父块上下文（用于对比父子块效果）",
@@ -499,7 +544,18 @@ def main(argv: list[str] | None = None) -> int:
     answer_records: list[dict[str, Any]] = []
     try:
         if args.retrieval or args.answers:
-            retriever = Retriever(str(index_dir))
+            retriever = Retriever(
+                str(index_dir),
+                query_instruction=args.query_instruction,
+                retrieval_mode=args.retrieval_mode,
+                candidate_k=args.candidate_k,
+                rrf_k=args.rrf_k,
+                bm25_weight=args.bm25_weight,
+                rerank=args.rerank,
+                rerank_model=args.rerank_model,
+                rerank_top_n=args.rerank_top_n,
+                rerank_device=args.rerank_device,
+            )
         if args.retrieval:
             print("retrieval …", flush=True)
             retrieval_records = _run_retrieval(selected, gold_map, retriever, ks, fetched_k)

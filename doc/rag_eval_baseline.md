@@ -10,6 +10,18 @@
 > （section_hit@5 0.923、MRR@10 0.763、noise@5 0.123）；索引升级为
 > `index_version=4`、chunker v9、新增 132 个父块。新增 `parent_hit@5=0.923`、
 > `parent_hit@10=0.942`、`parent_recall@5=0.891`。下表 manifest 仍是 P0 快照。
+>
+> **2026-11-20 P1 在线检索实验**（v9 索引，52 条 answerable）：
+>
+> | 配置 | section_hit@5 | MRR@10 | noise@5 | section_hit@10 |
+> |---|---:|---:|---:|---:|
+> | vector（默认） | 0.923 | 0.763 | 0.123 | 0.942 |
+> | hybrid, ck=20, bm25=0.05 | 0.942 | 0.768 | 0.115 | 0.962 |
+> | hybrid + rerank top-10 | 0.942 | 0.771 | 0.096 | 0.962 |
+> | hybrid + rerank + 学术 instruction | 0.923 | 0.755 | 0.100 | 0.942 |
+>
+> hybrid 修复 q029@5，rerank 修复 q027@5；q012/q033 仍未命中。
+> 默认仍为 vector，以上配置通过 CLI 参数显式开启。
 
 ## 0. P0 前后对比（52 条 answerable）
 

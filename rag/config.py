@@ -38,6 +38,29 @@ BATCH_SIZE = int(os.environ.get("RAG_BATCH_SIZE", "16"))
 DEVICE = os.environ.get("RAG_DEVICE", "auto")
 HASH_DIM = int(os.environ.get("RAG_HASH_DIM", "512"))
 
+# ---- 检索 ----
+# vector：只看 embedding；bm25：只看关键词；hybrid：两路召回 + RRF。
+RETRIEVAL_MODE = os.environ.get("RAG_RETRIEVAL_MODE", "vector")
+# v9 60 条评测上，candidate_k=20 / bm25_weight=0.05 在不损失 MRR 的前提下
+# 修复 q029@5 和 q027@10；默认仍保持 vector，避免未验证行为变化。
+RETRIEVAL_CANDIDATE_K = int(os.environ.get("RAG_RETRIEVAL_CANDIDATE_K", "20"))
+RRF_K = int(os.environ.get("RAG_RRF_K", "60"))
+BM25_WEIGHT = float(os.environ.get("RAG_BM25_WEIGHT", "0.05"))
+BM25_K1 = float(os.environ.get("RAG_BM25_K1", "1.5"))
+BM25_B = float(os.environ.get("RAG_BM25_B", "0.75"))
+
+# 重排：只对召回后的 top-N 做 cross-encoder，默认关闭。
+RERANK = os.environ.get("RAG_RERANK", "0") == "1"
+RERANK_MODEL = os.environ.get(
+    "RAG_RERANK_MODEL",
+    "/home/user/data/2025/wen/Pre_Models/bge-reranker-base",
+)
+# v9 60 条评测上，rerank top-10 的 MRR 最好（0.771），top-20 反而下降。
+RERANK_TOP_N = int(os.environ.get("RAG_RERANK_TOP_N", "10"))
+RERANK_BATCH_SIZE = int(os.environ.get("RAG_RERANK_BATCH_SIZE", "8"))
+RERANK_MAX_LENGTH = int(os.environ.get("RAG_RERANK_MAX_LENGTH", "512"))
+RERANK_DEVICE = os.environ.get("RAG_RERANK_DEVICE", DEVICE)
+
 # ---- 答案生成 ----
 # echo：不接模型，先验证检索/上下文/引用流程；openai：OpenAI 兼容接口；
 # local：本地 transformers 生成模型。

@@ -20,7 +20,9 @@ rag/
 ├── embedder.py       Qwen3Embedder（transformers 直接加载）+ HashEmbedder（smoke）
 ├── index_store.py    manifest/chunks/parents/embeddings 统一加载与一致性检查
 ├── build_index.py    读 chunk.json，embedding 子块，写索引 + parents.jsonl
-├── retriever.py      唯一检索实现：过滤 + top-k + 父块回填
+├── bm25.py           轻量 BM25：中文 char bigram + 英文 token
+├── reranker.py       bge-reranker-base cross-encoder 封装
+├── retriever.py      唯一检索实现：vector/bm25/hybrid + rerank + 父块回填
 ├── query.py          检索 CLI（薄封装）
 ├── answer_service.py 检索 → 上下文 → LLM → 引用校验
 ├── llm.py            echo / openai / local provider
@@ -126,6 +128,32 @@ python -m rag.query "攻击图 强化学习" --section "自动化渗透"
 python -m rag.query "安全防护" --keyword "多智能体系统"
 ```
 
+### 检索模式
+
+```bash
+# 默认：纯向量
+python -m rag.query "多智能体系统安全防护" --retrieval-mode vector
+
+# 只用 BM25
+python -m rag.query "多智能体系统安全防护" --retrieval-mode bm25
+
+# 混合：向量 + BM25 → RRF
+python -m rag.query "多智能体系统安全防护" \
+  --retrieval-mode hybrid --candidate-k 20 --bm25-weight 0.05
+
+# 混合 + cross-encoder 重排
+python -m rag.query "多智能体系统安全防护" \
+  --retrieval-mode hybrid --candidate-k 20 --bm25-weight 0.05 \
+  --rerank --rerank-model /home/user/data/2025/wen/Pre_Models/bge-reranker-base \
+  --rerank-top-n 10
+```
+
+- `vector`：Qwen3-Embedding 余弦相似度；
+- `bm25`：中文 char bigram + 英文/数字 token，关键词 metadata 拼入文档；
+- `hybrid`：两路各取 `candidate-k`，用 RRF 融合，`bm25-weight` 控制 BM25 权重；
+- `--rerank`：对召回 top-N 用 bge-reranker-base 重排，再截断到 top-k；
+- 默认仍是 `vector`，避免未验证的行为变化。
+
 JSON 输出：
 
 ```bash
@@ -225,6 +253,22 @@ python -m rag.answer "多智能体系统有哪些安全防护技术？" --top-k 
   - `恶意域名检测 异构图 大语言模型` → 王闪闪那篇前 3 条（0.8584 / 0.8258 / 0.8173）。
 - 正式 `data/index/` 已生成（源 547 → 索引 538 子块、132 父块，dim=1024，
   `index_version=4`）；chunk 或模型变化后运行 `python -m rag.build_index` 重建。
+
+### v9 在线检索实验（60 条，2026-11-20）
+
+| 配置 | section_hit@5 | MRR@10 | noise@5 | section_hit@10 |
+|---|---:|---:|---:|---:|
+| vector（默认） | 0.923 | 0.763 | 0.123 | 0.942 |
+| hybrid, ck=20, bm25=0.05 | 0.942 | 0.768 | 0.115 | 0.962 |
+| hybrid + rerank top-10 | 0.942 | 0.771 | 0.096 | 0.962 |
+| hybrid + rerank + 学术 instruction | 0.923 | 0.755 | 0.100 | 0.942 |
+
+结论：
+
+- hybrid 修复 q029@5，rerank 进一步修复 q027@5；
+- q012/q033 仍未命中，属于 query 歧义/语义问题；
+- 学术 instruction 在该数据集上没有收益，默认仍用通用 web search 前缀；
+- 默认检索仍为 `vector`，以上配置需要显式开启。
 
 ## 重建规则
 

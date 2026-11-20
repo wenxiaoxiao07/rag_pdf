@@ -30,6 +30,14 @@ from .config import (
     LLM_MODEL,
     LLM_MODEL_PATH,
     LLM_TEMPERATURE,
+    BM25_WEIGHT,
+    RERANK,
+    RERANK_DEVICE,
+    RERANK_MODEL,
+    RERANK_TOP_N,
+    RETRIEVAL_CANDIDATE_K,
+    RETRIEVAL_MODE,
+    RRF_K,
 )
 from .llm import build_llm_client
 from .retriever import Retriever
@@ -45,6 +53,18 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--year", type=int, default=0)
     parser.add_argument("--section", default="")
     parser.add_argument("--keyword", default="", help="按论文关键词过滤")
+    parser.add_argument(
+        "--retrieval-mode",
+        default=RETRIEVAL_MODE,
+        choices=["vector", "bm25", "hybrid"],
+    )
+    parser.add_argument("--candidate-k", type=int, default=RETRIEVAL_CANDIDATE_K)
+    parser.add_argument("--rrf-k", type=int, default=RRF_K)
+    parser.add_argument("--bm25-weight", type=float, default=BM25_WEIGHT)
+    parser.add_argument("--rerank", action="store_true", default=RERANK)
+    parser.add_argument("--rerank-model", default=RERANK_MODEL)
+    parser.add_argument("--rerank-top-n", type=int, default=RERANK_TOP_N)
+    parser.add_argument("--rerank-device", default=RERANK_DEVICE, choices=["auto", "cuda", "cpu"])
     parser.add_argument(
         "--no-parents",
         action="store_true",
@@ -70,7 +90,17 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     try:
-        retriever = Retriever(args.index_dir)
+        retriever = Retriever(
+            args.index_dir,
+            retrieval_mode=args.retrieval_mode,
+            candidate_k=args.candidate_k,
+            rrf_k=args.rrf_k,
+            bm25_weight=args.bm25_weight,
+            rerank=args.rerank,
+            rerank_model=args.rerank_model,
+            rerank_top_n=args.rerank_top_n,
+            rerank_device=args.rerank_device,
+        )
     except Exception as exc:  # noqa: BLE001
         print(f"加载索引失败：{type(exc).__name__}: {exc}", file=sys.stderr)
         return 2

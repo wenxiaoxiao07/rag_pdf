@@ -6,9 +6,28 @@ from pathlib import Path
 
 import numpy as np
 
-from .config import BATCH_SIZE, DEVICE, INDEX_DIR, MAX_LENGTH
+from .bm25 import BM25Index
+from .config import (
+    BATCH_SIZE,
+    BM25_B,
+    BM25_K1,
+    BM25_WEIGHT,
+    DEVICE,
+    INDEX_DIR,
+    MAX_LENGTH,
+    RERANK,
+    RERANK_BATCH_SIZE,
+    RERANK_DEVICE,
+    RERANK_MAX_LENGTH,
+    RERANK_MODEL,
+    RERANK_TOP_N,
+    RETRIEVAL_CANDIDATE_K,
+    RETRIEVAL_MODE,
+    RRF_K,
+)
 from .embedder import build_embedder
 from .index_store import load_index, load_parents
+from .reranker import CrossEncoderReranker
 
 
 def _keyword_text(record: dict) -> str:
@@ -18,6 +37,26 @@ def _keyword_text(record: dict) -> str:
     if isinstance(keywords, str):
         keywords = [keywords]
     return " ".join(str(item) for item in keywords).casefold()
+
+
+def rrf_fuse(
+    rankings: list[list[int]],
+    *,
+    k: int = RRF_K,
+    weights: list[float] | None = None,
+) -> list[tuple[int, float]]:
+    """Reciprocal Rank Fusion：把多路召回的下标列表融合成 `(index, score)`。
+
+    `weights` 用于给不同召回源加权；默认等权。
+    """
+
+    if weights is None:
+        weights = [1.0] * len(rankings)
+    scores: dict[int, float] = {}
+    for ranking, weight in zip(rankings, weights):
+        for rank, index in enumerate(ranking, start=1):
+            scores[index] = scores.get(index, 0.0) + weight / (k + rank)
+    return sorted(scores.items(), key=lambda item: (-item[1], item[0]))
 
 
 class Retriever:
@@ -31,9 +70,38 @@ class Retriever:
         batch_size: int = BATCH_SIZE,
         max_length: int = MAX_LENGTH,
         query_instruction: str | None = None,
+        retrieval_mode: str = RETRIEVAL_MODE,
+        candidate_k: int = RETRIEVAL_CANDIDATE_K,
+        rrf_k: int = RRF_K,
+        bm25_weight: float = BM25_WEIGHT,
+        bm25_k1: float = BM25_K1,
+        bm25_b: float = BM25_B,
+        rerank: bool = RERANK,
+        rerank_model: str = RERANK_MODEL,
+        rerank_top_n: int = RERANK_TOP_N,
+        rerank_device: str = RERANK_DEVICE,
+        rerank_batch_size: int = RERANK_BATCH_SIZE,
+        rerank_max_length: int = RERANK_MAX_LENGTH,
     ) -> None:
+        if retrieval_mode not in {"vector", "bm25", "hybrid"}:
+            raise ValueError(f"未知 retrieval_mode：{retrieval_mode}")
         self.index_dir = Path(index_dir).expanduser().resolve()
         self.manifest, self.embeddings, self.records = load_index(self.index_dir)
+
+        self.retrieval_mode = retrieval_mode
+        self.candidate_k = max(1, int(candidate_k))
+        self.rrf_k = max(1, int(rrf_k))
+        self.bm25_weight = max(0.0, float(bm25_weight))
+        self.bm25_k1 = bm25_k1
+        self.bm25_b = bm25_b
+        self._bm25: BM25Index | None = None
+        self.rerank = bool(rerank)
+        self.rerank_model = str(rerank_model or "")
+        self.rerank_top_n = max(1, int(rerank_top_n))
+        self.rerank_device = rerank_device
+        self.rerank_batch_size = max(1, int(rerank_batch_size))
+        self.rerank_max_length = max(64, int(rerank_max_length))
+        self._reranker: CrossEncoderReranker | None = None
 
         self.backend = backend or self.manifest.get("backend", "qwen3")
         self.model_path = model or self.manifest.get("model_path") or ""
@@ -156,6 +224,63 @@ class Retriever:
             )
         )
 
+    def _get_bm25(self) -> BM25Index:
+        if self._bm25 is None:
+            self._bm25 = BM25Index.from_records(
+                self.records,
+                k1=self.bm25_k1,
+                b=self.bm25_b,
+            )
+        return self._bm25
+
+    @staticmethod
+    def _rank_pairs(
+        indices: list[int],
+        scores: list[float],
+        limit: int,
+    ) -> list[tuple[int, float]]:
+        pairs = list(zip(indices, scores))
+        pairs.sort(key=lambda pair: (-pair[1], pair[0]))
+        return pairs[: max(0, limit)]
+
+    def _get_reranker(self) -> CrossEncoderReranker:
+        if self._reranker is None:
+            if not self.rerank_model:
+                raise ValueError("启用了 rerank，但没有配置 rerank_model")
+            self._reranker = CrossEncoderReranker(
+                self.rerank_model,
+                device=self.rerank_device,
+                batch_size=self.rerank_batch_size,
+                max_length=self.rerank_max_length,
+            )
+        return self._reranker
+
+    def _finalize(self, query: str, results: list[dict], top_k: int) -> list[dict]:
+        """可选 rerank：对已召回的 top-N 结果重排，再截断到 top_k。"""
+
+        if not self.rerank:
+            return results[: max(0, top_k)]
+        candidate_count = max(self.rerank_top_n, top_k)
+        candidates = results[:candidate_count]
+        if not candidates:
+            return []
+        scores = self._get_reranker().score(
+            query,
+            [str(item.get("content") or "") for item in candidates],
+        )
+        reranked = []
+        for item, score in zip(candidates, scores):
+            reranked.append(
+                {
+                    **item,
+                    "retrieval_score": item.get("score"),
+                    "score": float(score),
+                    "rerank_score": float(score),
+                }
+            )
+        reranked.sort(key=lambda item: (-float(item["score"]), str(item.get("chunkId") or "")))
+        return reranked[: max(0, top_k)]
+
     def search(
         self,
         query: str,
@@ -166,7 +291,6 @@ class Retriever:
         section: str = "",
         keyword: str = "",
     ) -> list[dict]:
-        query_vector = self.embedder.encode_query(query)
         candidate_indices = np.where(
             self._candidate_mask(
                 paper_id=paper_id,
@@ -177,10 +301,76 @@ class Retriever:
         )[0]
         if candidate_indices.size == 0:
             return []
-        scores = self.embeddings[candidate_indices] @ query_vector
-        ranked = sorted(
-            zip(candidate_indices.tolist(), scores.tolist()),
+        index_list = candidate_indices.tolist()
+        fetch_k = max(top_k, self.rerank_top_n) if self.rerank else max(0, top_k)
+
+        if self.retrieval_mode == "vector":
+            query_vector = self.embedder.encode_query(query)
+            scores = self.embeddings[candidate_indices] @ query_vector
+            ranked = sorted(
+                zip(index_list, scores.tolist()),
+                key=lambda pair: pair[1],
+                reverse=True,
+            )[:fetch_k]
+            results = [
+                {"score": float(score), **self.records[index]}
+                for index, score in ranked
+            ]
+            return self._finalize(query, results, top_k)
+
+        if self.retrieval_mode == "bm25":
+            scores = self._get_bm25().scores(query)
+            ranked = self._rank_pairs(
+                index_list,
+                [scores[index] for index in index_list],
+                fetch_k,
+            )
+            results = [
+                {
+                    "score": float(score),
+                    "bm25_score": float(score),
+                    **self.records[index],
+                }
+                for index, score in ranked
+            ]
+            return self._finalize(query, results, top_k)
+
+        # hybrid：两路候选各取 candidate_k，再 RRF 融合。
+        query_candidate_k = max(self.candidate_k, fetch_k, top_k)
+        query_vector = self.embedder.encode_query(query)
+        vector_scores = self.embeddings[candidate_indices] @ query_vector
+        vector_scores_by_index = {
+            index: float(score)
+            for index, score in zip(index_list, vector_scores.tolist())
+        }
+        vector_ranked = sorted(
+            zip(index_list, vector_scores.tolist()),
             key=lambda pair: pair[1],
             reverse=True,
-        )[: max(0, top_k)]
-        return [{"score": float(score), **self.records[index]} for index, score in ranked]
+        )[:query_candidate_k]
+        vector_indices = [index for index, _ in vector_ranked]
+
+        bm25_scores = self._get_bm25().scores(query)
+        bm25_scores_by_index = {index: bm25_scores[index] for index in index_list}
+        bm25_ranked = self._rank_pairs(
+            index_list,
+            [bm25_scores[index] for index in index_list],
+            query_candidate_k,
+        )
+        bm25_indices = [index for index, _ in bm25_ranked]
+
+        fused = rrf_fuse(
+            [vector_indices, bm25_indices],
+            k=self.rrf_k,
+            weights=[1.0, self.bm25_weight],
+        )[:fetch_k]
+        results = [
+            {
+                "score": float(score),
+                "vector_score": vector_scores_by_index.get(index, 0.0),
+                "bm25_score": bm25_scores_by_index.get(index, 0.0),
+                **self.records[index],
+            }
+            for index, score in fused
+        ]
+        return self._finalize(query, results, top_k)

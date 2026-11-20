@@ -41,11 +41,13 @@ utils/read_utils/
 └── models.py             PaperDocument / LLMResponse
 
 rag/
-├── config.py             embedding/LLM 配置、索引目录、query instruction
+├── config.py             embedding/LLM/检索模式/rerank 配置
 ├── embedder.py           Qwen3Embedder + HashEmbedder
 ├── index_store.py        manifest/chunks/parents/embeddings 统一加载
 ├── build_index.py        chunk.json → data/index（子块向量 + 父块上下文）
-├── retriever.py          唯一检索实现（过滤 + top-k）
+├── bm25.py               轻量 BM25（中文 char bigram）
+├── reranker.py           bge-reranker-base cross-encoder
+├── retriever.py          唯一检索实现（vector/bm25/hybrid + rerank + 过滤）
 ├── query.py              检索 CLI（薄封装）
 ├── answer_service.py     检索 → 上下文 → LLM → 引用校验
 ├── llm.py                echo / openai / local provider

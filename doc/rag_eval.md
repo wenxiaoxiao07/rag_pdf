@@ -98,8 +98,14 @@ index=538 chunks / 132 parents / 10 papers / dim 1024 / chunker v9 / index_versi
 # 1. 校验（不加载模型）
 .venv/bin/python eval/run_rag_eval.py --validate-only
 
-# 2. 检索 baseline
+# 2. 检索 baseline（纯向量）
 .venv/bin/python eval/run_rag_eval.py --retrieval --top-k 5,10 --run-name baseline
+
+# 2b. 混合检索 + 重排
+.venv/bin/python eval/run_rag_eval.py --retrieval \
+  --retrieval-mode hybrid --candidate-k 20 --bm25-weight 0.05 \
+  --rerank --rerank-top-n 10 --rerank-device cuda \
+  --top-k 5,10 --run-name hybrid_rerank
 
 # 3. 生成冒烟（echo，不加载 LLM）
 .venv/bin/python eval/run_rag_eval.py --answers --provider echo --limit 2 --run-name smoke

@@ -121,6 +121,15 @@ RAG_LLM_BACKEND=openai \
 RAG_LLM_BASE_URL=http://127.0.0.1:8000/v1 \
 RAG_LLM_MODEL=Qwen3-8B \
 uvicorn server.main:app --host 127.0.0.1 --port 8001
+
+# 启用混合检索 + 重排（可选；默认 vector）
+RAG_RETRIEVAL_MODE=hybrid \
+RAG_RETRIEVAL_CANDIDATE_K=20 \
+RAG_BM25_WEIGHT=0.05 \
+RAG_RERANK=1 \
+RAG_RERANK_MODEL=/home/user/data/2025/wen/Pre_Models/bge-reranker-base \
+RAG_RERANK_TOP_N=10 \
+uvicorn server.main:app --host 127.0.0.1 --port 8000
 ```
 
 也可以用 `python -m server`。注意：`uvicorn` 和 RAG 的 LLM 服务不要占用同一个端口（示例里 RAG 服务用 8001）。

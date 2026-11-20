@@ -209,6 +209,7 @@ data/paper_cache/
 python -m unittest discover -s server/tests -v
 python eval/test_chunk_types.py
 python eval/test_parent_child.py
+python eval/test_retrieval.py
 python eval/test_rag_eval.py
 python eval/test_parser_fallback.py
 python eval/run_rag_eval.py --validate-only
