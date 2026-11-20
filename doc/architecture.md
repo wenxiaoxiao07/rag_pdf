@@ -97,8 +97,8 @@ process_pdf(pdf)
   5. 第 2 步 chunk：
      - 清洗页眉页脚/摘要/参考文献/文末声明/版权段落
      - 按页码 + Markdown 标题层级切子块
-     - 合并小块，按句子边界断开超长块
-     - 同章节相邻子块生成父块（`parents`），子块写 `parent_chunk_id`
+     - v10：Qwen tokenizer 计数，semchunk 按 300–600 token 切分；表格按行分组
+     - 合并小块；同章节相邻子块生成父块（`parents`），子块写 `parent_chunk_id`
      - 写 chunk.json（含 paper 书目块、keywords、chunker_version、markdown_sha256）
   6. 写 result.json（parse/chunk 统计与告警）
 ```

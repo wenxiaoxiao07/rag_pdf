@@ -5,7 +5,7 @@
 - 句末标点、标题开头、重复标题行
 - 跨页块、空 section_path、纯图片块
 - 前置元数据类块、表格类块、重复块
-- v9 `chunk_type` / `chunk_flags` 分布和 parent 数量（索引记录没有类型字段时显示 untagged）
+- v10 `chunk_type` / `chunk_flags` 分布和 parent 数量（索引记录没有类型字段时显示 untagged）
 - 每篇 chunk 数、最小块示例、前置元数据示例
 
 用法：

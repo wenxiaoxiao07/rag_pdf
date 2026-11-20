@@ -1,7 +1,7 @@
 {
   "paperId": "基于本体的网络安全知识图谱构建方法",
   "chunker": "page",
-  "chunker_version": 9,
+  "chunker_version": 10,
   "markdown_sha256": "6d195ddb0f701a99c590e5c4f945b9e22ff122d77a6d554b6804028679fbd721",
   "chunks": [
     {
@@ -17,7 +17,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "基于本体的网络安全知识图谱构建方法",
         "section_level": 1,
         "chunk_type": "title",
@@ -40,7 +40,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "中图分类号：TP309 文献标志码：A 文章编号：1671-1122（2025）03-0451-16",
         "section_level": 1,
         "chunk_type": "front_matter",
@@ -63,7 +63,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "Construction Method of Cybersecurity Knowledge Graph Based on Ontology",
         "section_level": 1,
         "chunk_type": "title",
@@ -78,7 +78,7 @@
       "chunkId": "基于本体的网络安全知识图谱构建方法:p0002:s0001",
       "paperId": "基于本体的网络安全知识图谱构建方法",
       "chunk_index": 3,
-      "content": "## 0引言\n\n目前，网络安全越来越受重视，运用知识图谱技 术构建网络安全知识图谱，可以将互联网上多源异构 的海量网络安全数据整合成语义可理解的知识以供关 联分析和深度挖掘，为网络安全态势感知、威胁识别 以及预测提供支撑[1]。然而，目前网络安全知识图谱 研究仍面临诸多挑战。具体表现在以下两个方面。\n\n- 1）缺乏统一标准。目前，网络安全本体模型主要 由不同的研究机构和公司提出，缺乏统一的标准，导 致不同图谱之间的兼容性较差，难以在多平台和多领 域间实现有效的数据共享和协同分析[2,3]。例如，一些 本体模型侧重于恶意软件的行为分析，另一些侧重于 攻击技术的描述，这种差异使得图谱之间难以顺畅整 合和互通。\n\nproposed an ontology-based method for constructing a cybersecurity knowledge graph, which included two models: named entity recognition and relation extraction. The named entity recognition model integrated the BERT pre-trained model, bidirectional long shortterm memory network, multi-head attention mechanism, and conditional random fields; the relation extraction model combined the BERT pre-trained model, self-attention mechanism and convolutional neural network. These two models improved the accuracy of named entity recognition and enhanced the accuracy and automation of relation extraction tasks. The proposed method for constructing the cybersecurity knowledge graph can integrate and analyze cybersecurity data, enabling intelligent retrieval of cybersecurity knowledge and automatic updates and expansion of the knowledge graph.",
+      "content": "## 0引言\n\n目前，网络安全越来越受重视，运用知识图谱技 术构建网络安全知识图谱，可以将互联网上多源异构 的海量网络安全数据整合成语义可理解的知识以供关 联分析和深度挖掘，为网络安全态势感知、威胁识别 以及预测提供支撑[1]。然而，目前网络安全知识图谱 研究仍面临诸多挑战。具体表现在以下两个方面。\n\n- 1）缺乏统一标准。目前，网络安全本体模型主要 由不同的研究机构和公司提出，缺乏统一的标准，导 致不同图谱之间的兼容性较差，难以在多平台和多领 域间实现有效的数据共享和协同分析[2,3]。例如，一些 本体模型侧重于恶意软件的行为分析，另一些侧重于 攻击技术的描述，这种差异使得图谱之间难以顺畅整 合和互通。\n\nproposed an ontology-based method for constructing a cybersecurity knowledge graph, which included two models: named entity recognition and relation extraction. The named entity recognition model integrated the BERT pre-trained model, bidirectional long shortterm memory network, multi-head attention mechanism, and conditional random fields; the relation extraction model combined the BERT pre-trained model, self-attention mechanism and convolutional neural network. These two models improved the accuracy of named entity recognition and enhanced the accuracy and automation of relation extraction tasks. The proposed method for constructing the cybersecurity knowledge graph can integrate and analyze cybersecurity data, enabling intelligent retrieval of cybersecurity knowledge and automatic updates and expansion of the knowledge graph.\n\nKey words: cybersecurity; knowledge graph; ontology; knowledge extraction\n\nCNN，这两种模型能够减少人力消耗，从非结构化文本 中提取更加复杂的语义信息，提升知识抽取的准确率。 本文的主要贡献如下。",
       "page_start": 2,
       "page_end": 2,
       "section": "0引言",
@@ -87,7 +87,7 @@
       "parent_chunk_id": "基于本体的网络安全知识图谱构建方法:par:p0002:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "0引言",
         "section_level": 1,
         "chunk_type": "body",
@@ -100,7 +100,7 @@
       "chunkId": "基于本体的网络安全知识图谱构建方法:p0002:s0002",
       "paperId": "基于本体的网络安全知识图谱构建方法",
       "chunk_index": 4,
-      "content": "Key words: cybersecurity; knowledge graph; ontology; knowledge extraction\n\nCNN，这两种模型能够减少人力消耗，从非结构化文本 中提取更加复杂的语义信息，提升知识抽取的准确率。 本文的主要贡献如下。\n\n- 1）基于对已有数据源的分析，研究复用已有的网 络安全本体，在综合考虑资产、特征、攻击方和防御 方4个不同维度的基础上构建了一个适用于现有数据 源且具备更强通用性的网络安全领域本体，为网络安 全知识图谱构建提供支撑。\n- 2）提出一种结合BERT预训练模型、双向长短期记 忆网络（Bidirectional Long Short-Term Memory，BiLSTM)、 多头注意力机制（Multi-Head Attention，MHA）和条件随 机场（Conditional Random Field，CRF）的命名实体识别 模型BERT-BiLSTM-MHA-CRF，该模型将实体识别任务 转化为序列标注问题，充分利用各模块的优势，有效提 升命名实体识别的准确率。\n- 2）依赖人工提取特征。现有的知识图谱构建方法 大多依赖人工提取特征，不仅增加了人工成本，也限 制了图谱的更新速度和扩展性[4,5]。例如，在构建网络 攻击知识图谱时，许多方法依赖专家手动标注攻击样 本，并根据固定规则提取特征，这使得图谱难以及时 适应新的攻击模式，导致数据和知识的时效性较差。\n- 3）提出一种结合BERT预训练模型、自注意力机 制（Self-Attention，SA）和卷积神经网络（Convolutional Neural Network，CNN）的关系抽取模型BERT-SA-CNN， 该模型能够利用各模块的优势，提升关系抽取任务的 准确率以及自动化程度。",
+      "content": "- 1）基于对已有数据源的分析，研究复用已有的网 络安全本体，在综合考虑资产、特征、攻击方和防御 方4个不同维度的基础上构建了一个适用于现有数据 源且具备更强通用性的网络安全领域本体，为网络安 全知识图谱构建提供支撑。\n- 2）提出一种结合BERT预训练模型、双向长短期记 忆网络（Bidirectional Long Short-Term Memory，BiLSTM)、 多头注意力机制（Multi-Head Attention，MHA）和条件随 机场（Conditional Random Field，CRF）的命名实体识别 模型BERT-BiLSTM-MHA-CRF，该模型将实体识别任务 转化为序列标注问题，充分利用各模块的优势，有效提 升命名实体识别的准确率。\n- 2）依赖人工提取特征。现有的知识图谱构建方法 大多依赖人工提取特征，不仅增加了人工成本，也限 制了图谱的更新速度和扩展性[4,5]。例如，在构建网络 攻击知识图谱时，许多方法依赖专家手动标注攻击样 本，并根据固定规则提取特征，这使得图谱难以及时 适应新的攻击模式，导致数据和知识的时效性较差。\n- 3）提出一种结合BERT预训练模型、自注意力机 制（Self-Attention，SA）和卷积神经网络（Convolutional Neural Network，CNN）的关系抽取模型BERT-SA-CNN， 该模型能够利用各模块的优势，提升关系抽取任务的 准确率以及自动化程度。",
       "page_start": 2,
       "page_end": 2,
       "section": "0引言",
@@ -109,7 +109,7 @@
       "parent_chunk_id": "基于本体的网络安全知识图谱构建方法:par:p0002:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "0引言",
         "section_level": 1,
         "chunk_type": "body",
@@ -131,7 +131,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "1 相关工作",
         "section_level": 1,
         "chunk_type": "body",
@@ -152,7 +152,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "1 相关工作 > 1.1 本体构建",
         "section_level": 2,
         "chunk_type": "body",
@@ -173,7 +173,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "1 相关工作 > 1.2 信息抽取",
         "section_level": 2,
         "chunk_type": "body",
@@ -194,7 +194,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "2图谱构建方法设计",
         "section_level": 1,
         "chunk_type": "body",
@@ -217,7 +217,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "2图谱构建方法设计 > 2.1 构建方法总述",
         "section_level": 2,
         "chunk_type": "body",
@@ -238,7 +238,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "2图谱构建方法设计 > 2.2 模式层构建",
         "section_level": 2,
         "chunk_type": "body",
@@ -259,7 +259,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "2图谱构建方法设计 > 2.3 数据层构建",
         "section_level": 2,
         "chunk_type": "body",
@@ -282,7 +282,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "2图谱构建方法设计 > 2.3 数据层构建 > 2.3.1 命名实体识别",
         "section_level": 3,
         "chunk_type": "body",
@@ -305,7 +305,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "1）BERT层",
         "section_level": 1,
         "chunk_type": "body",
@@ -328,7 +328,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "2）BiLSTM层",
         "section_level": 1,
         "chunk_type": "body",
@@ -349,7 +349,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "4）CRF层",
         "section_level": 1,
         "chunk_type": "body",
@@ -370,7 +370,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "4）CRF层 > 2.3.2 关系抽取",
         "section_level": 3,
         "chunk_type": "body",
@@ -393,7 +393,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "1）SA层",
         "section_level": 1,
         "chunk_type": "body",
@@ -414,7 +414,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "2）CNN层",
         "section_level": 1,
         "chunk_type": "body",
@@ -435,7 +435,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "2）CNN层 > 2.3.3 知识融合",
         "section_level": 3,
         "chunk_type": "body",
@@ -456,7 +456,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "2）CNN层 > 2.3.4 知识存储",
         "section_level": 3,
         "chunk_type": "body",
@@ -477,7 +477,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "3 实验结果及分析",
         "section_level": 1,
         "chunk_type": "body",
@@ -498,7 +498,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "1）数据集构建",
         "section_level": 1,
         "chunk_type": "body",
@@ -519,7 +519,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "2）实验环境配置",
         "section_level": 1,
         "chunk_type": "body",
@@ -531,7 +531,7 @@
       "chunkId": "基于本体的网络安全知识图谱构建方法:p0009:s0003",
       "paperId": "基于本体的网络安全知识图谱构建方法",
       "chunk_index": 24,
-      "content": "## 3）评价指标\n\n本文采用的主要评估指标是精确率、召回率和F1 值，定义如下。\n\n- （1）精确率（Precision）表示在模型预测为正样 本的样本中，真实正样本所占的比例。它更关注于预 测为正样本中的正确预测比例。\n- （2）召回率（Recall）表示在所有实际正样本中，\n\n| 符号              | 含义           | 符号             | 含义           |\n|-----------------|--------------|----------------|--------------|\n| B-administrator | 管理员实体的开始 部分  | I-network      | 网络实体的其余部分    |\n| I-administrator | 管理员实体的其余 部分  | B-attacker     | 攻击者实体的开始部分   |\n| B-host          | 主机实体的开始 部分   | I-attacker     | 攻击者实体的其余部分   |\n| I-host          | 主机实体的其余 部分   | B-attack_mode  | 攻击方式实体的开始 部分 |\n| B-system        | 操作系统实体的 开始部分 | I-attack_mode  | 攻击方式实体的其余 部分 |\n| I-system        | 操作系统实体的 其余部分 | B-loophole     | 漏洞实体的开始部分    |\n| B-hardware      | 硬件实体的开始 部分   | I-loophole     | 漏洞实体的其余部分    |\n| I-hardware      | 硬件实体的其余 部分   | B-malware      | 恶意软件实体的开始 部分 |\n| B-software      | 软件实体的开始 部分   | I-malware      | 恶意软件实体的其余 部分 |\n| I-software      | 软件实体的其余 部分   | B-virus        | 病毒实体的开始部分    |\n| B-ip            | IP实体的开始部分    | I-virus        | 病毒实体的其余部分    |\n| I-ip            | IP实体的其余部分    | B-defender     | 防御者实体的开始部分   |\n| B-port          | 端口实体的开始 部分   | I-defender     | 防御者实体的其余部分   |\n| I-port          | 端口实体的其余 部分   | B-defense mode | 防",
+      "content": "## 3）评价指标\n\n本文采用的主要评估指标是精确率、召回率和F1 值，定义如下。\n\n- （1）精确率（Precision）表示在模型预测为正样 本的样本中，真实正样本所占的比例。它更关注于预 测为正样本中的正确预测比例。\n- （2）召回率（Recall）表示在所有实际正样本中，",
       "page_start": 9,
       "page_end": 9,
       "section": "3）评价指标",
@@ -540,14 +540,12 @@
       "parent_chunk_id": "基于本体的网络安全知识图谱构建方法:par:p0009:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "3）评价指标",
         "section_level": 1,
-        "chunk_type": "table",
+        "chunk_type": "body",
         "is_front_matter": false,
-        "chunk_flags": [
-          "table"
-        ],
+        "chunk_flags": [],
         "parent_chunk_id": "基于本体的网络安全知识图谱构建方法:par:p0009:s0003"
       }
     },
@@ -555,7 +553,7 @@
       "chunkId": "基于本体的网络安全知识图谱构建方法:p0009:s0004",
       "paperId": "基于本体的网络安全知识图谱构建方法",
       "chunk_index": 25,
-      "content": "御方式实体的开始 部分 |\n| B-service       | 服务实体的开始 部分   | I-defense_mode | 防御方式实体的其余 部分 |\n| I-service       | 服务实体的其余 部分   | 0              | 非实体          |\n| B-network       | 网络实体的开始 部分   |                |              |\n\n表2数据集划分统计信息\n\n| 数据集   |   训练集/个 |   测试集/个 |   验证集/个 |\n|-------|---------|---------|---------|\n| 语句数   |    3101 |     886 |     443 |\n| 实体总数  |    2513 |     718 |     359 |\n| 管理员   |     120 |      12 |       8 |\n| 主机    |     159 |      46 |      20 |\n| 操作系统  |     100 |      53 |       6 |\n| 硬件    |     114 |      21 |      25 |\n| 软件    |     129 |      30 |      32 |\n| IP    |     120 |      12 |       8 |\n| 端口    |     160 |      12 |       8 |\n| 服务    |     100 |      12 |       9 |\n| 网络    |      49 |      11 |       9 |\n| 攻击者   |     219 |      66 |      37 |\n| 攻击方式  |     276 |      58 |      58 |\n| 漏洞    |     185 |      92 |      10 |\n| 恶意软件  |     294 |     113 |      28 |\n| 病毒    |     104 |      97 |      42 |\n| 防御者   |     222 |      50 |      28 |\n| 防御方式  |     162 |      33 |      31 |\n\n表 3 实验环境配置信息",
+      "content": "| 符号              | 含义           | 符号             | 含义           |\n|-----------------|--------------|----------------|--------------|\n| B-administrator | 管理员实体的开始 部分  | I-network      | 网络实体的其余部分    |\n| I-administrator | 管理员实体的其余 部分  | B-attacker     | 攻击者实体的开始部分   |\n| B-host          | 主机实体的开始 部分   | I-attacker     | 攻击者实体的其余部分   |\n| I-host          | 主机实体的其余 部分   | B-attack_mode  | 攻击方式实体的开始 部分 |\n| B-system        | 操作系统实体的 开始部分 | I-attack_mode  | 攻击方式实体的其余 部分 |\n| I-system        | 操作系统实体的 其余部分 | B-loophole     | 漏洞实体的开始部分    |\n| B-hardware      | 硬件实体的开始 部分   | I-loophole     | 漏洞实体的其余部分    |\n| I-hardware      | 硬件实体的其余 部分   | B-malware      | 恶意软件实体的开始 部分 |\n| B-software      | 软件实体的开始 部分   | I-malware      | 恶意软件实体的其余 部分 |\n| I-software      | 软件实体的其余 部分   | B-virus        | 病毒实体的开始部分    |\n| B-ip            | IP实体的开始部分    | I-virus        | 病毒实体的其余部分    |\n| I-ip            | IP实体的其余部分    | B-defender     | 防御者实体的开始部分   |\n| B-port          | 端口实体的开始 部分   | I-defender     | 防御者实体的其余部分   |\n| I-port          | 端口实体的其余 部分   | B-defense mode | 防御方式实体的开始 部分 |\n| B-service       | 服务实体的开始 部分   | I-defense_mode | 防御方式实体的其余 部分 |\n| I-service       | 服务实体的其余 部分   | 0              | 非实体          |\n| B-network       | 网络实体的开始 部分   |                |              |",
       "page_start": 9,
       "page_end": 9,
       "section": "3）评价指标",
@@ -564,7 +562,7 @@
       "parent_chunk_id": "基于本体的网络安全知识图谱构建方法:par:p0009:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "3）评价指标",
         "section_level": 1,
         "chunk_type": "table",
@@ -579,16 +577,16 @@
       "chunkId": "基于本体的网络安全知识图谱构建方法:p0009:s0005",
       "paperId": "基于本体的网络安全知识图谱构建方法",
       "chunk_index": 26,
-      "content": "| 名称   | 配置信息                                           |\n|------|------------------------------------------------|\n| CPU  | AMD Ryzen Threadripper 3970X 32-Core Processor |\n| 内存   | 251 GB                                         |\n| 操作系统 | Ubuntu 20.04.5 LTS                             |\n| 开发框架 | Python 3.7.16                                  |\n| 编程语言 | PyTorch 1.13.1                                 |",
+      "content": "表2数据集划分统计信息\n\n| 数据集   |   训练集/个 |   测试集/个 |   验证集/个 |\n|-------|---------|---------|---------|\n| 语句数   |    3101 |     886 |     443 |\n| 实体总数  |    2513 |     718 |     359 |\n| 管理员   |     120 |      12 |       8 |\n| 主机    |     159 |      46 |      20 |\n| 操作系统  |     100 |      53 |       6 |\n| 硬件    |     114 |      21 |      25 |\n| 软件    |     129 |      30 |      32 |\n| IP    |     120 |      12 |       8 |\n| 端口    |     160 |      12 |       8 |\n| 服务    |     100 |      12 |       9 |\n| 网络    |      49 |      11 |       9 |\n| 攻击者   |     219 |      66 |      37 |\n| 攻击方式  |     276 |      58 |      58 |\n| 漏洞    |     185 |      92 |      10 |\n| 恶意软件  |     294 |     113 |      28 |\n| 病毒    |     104 |      97 |      42 |\n| 防御者   |     222 |      50 |      28 |\n| 防御方式  |     162 |      33 |      31 |\n\n表 3 实验环境配置信息\n\n| 名称   | 配置信息                                           |\n|------|------------------------------------------------|\n| CPU  | AMD Ryzen Threadripper 3970X 32-Core Processor |\n| 内存   | 251 GB                                         |\n| 操作系统 | Ubuntu 20.04.5 LTS                             |\n| 开发框架 | Python 3.7.16                                  |\n| 编程语言 | PyTorch 1.13.1                                 |",
       "page_start": 9,
       "page_end": 9,
       "section": "3）评价指标",
       "previous_chunk_id": "基于本体的网络安全知识图谱构建方法:p0009:s0004",
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0010:s0001",
-      "parent_chunk_id": "基于本体的网络安全知识图谱构建方法:par:p0009:s0003",
+      "parent_chunk_id": "基于本体的网络安全知识图谱构建方法:par:p0009:s0005",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "3）评价指标",
         "section_level": 1,
         "chunk_type": "table",
@@ -596,7 +594,7 @@
         "chunk_flags": [
           "table"
         ],
-        "parent_chunk_id": "基于本体的网络安全知识图谱构建方法:par:p0009:s0003"
+        "parent_chunk_id": "基于本体的网络安全知识图谱构建方法:par:p0009:s0005"
       }
     },
     {
@@ -609,16 +607,16 @@
       "section": "3）评价指标",
       "previous_chunk_id": "基于本体的网络安全知识图谱构建方法:p0009:s0005",
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0010:s0002",
-      "parent_chunk_id": "基于本体的网络安全知识图谱构建方法:par:p0009:s0003",
+      "parent_chunk_id": "基于本体的网络安全知识图谱构建方法:par:p0009:s0005",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "3）评价指标",
         "section_level": 1,
         "chunk_type": "body",
         "is_front_matter": false,
         "chunk_flags": [],
-        "parent_chunk_id": "基于本体的网络安全知识图谱构建方法:par:p0009:s0003"
+        "parent_chunk_id": "基于本体的网络安全知识图谱构建方法:par:p0009:s0005"
       }
     },
     {
@@ -634,7 +632,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "4）参数设置",
         "section_level": 1,
         "chunk_type": "table",
@@ -648,7 +646,7 @@
       "chunkId": "基于本体的网络安全知识图谱构建方法:p0010:s0003",
       "paperId": "基于本体的网络安全知识图谱构建方法",
       "chunk_index": 29,
-      "content": "## 5）实验结果\n\n为验证本文提出的BERT-BiLSTM-MHA-CRF模型 在网络安全实体识别任务中的效果，在同一数据集中 对比了多个不同的模型。本实验将BERT-CRF[24]模型 设置为基线模型，该模型主要由BERT和CRF两个主 要部分组成，BERT作为预训练模型负责生成每个词 的词向量，CRF用于对词的标签序列进行全局游湖， 捕捉标签间依赖关系，并确保输出标签序列符合一定\n\n的规则。该模型作为基线模型，能够提供一个基础的 性能参考，用来评估后续改进模型的效果。在该基线 模型的基础上引入BERT-BiLSTM-CRF[25]模型和BERTMHA-CRF模型。BERT-BiLSTM-CRF模型在BERT-CRF 模型的基础上引入了BiLSTM，旨在通过BiLSTM的双 向特性同时考虑前后文信息，提升模型对长文本的处 理能力。BERT-MHA-CRF模型则是在BERT-CRF模型 的基础上加入了MHA，MHA能够关注不同部分的信息， 增强模型对复杂关系的建模能力。将本文提出的BERTBiLSTM-MHA-CRF模型与引入的两个模型以及基线 模型进行对比，评估BERT-BiLSTM-MHA-CRF模型中 各个组件的贡献，并对更换了词嵌入模型的ALBERTBiLSTM-CRF[26]模型和Word2vec-BiLSTM-CRF[27]模型进 行实验，探索不同词嵌入方法对模型性能的影响。更 换的ALBERT是BERT的轻量化版本，Word2vec是一 种经典的词嵌入模型。命名实体识别实验模型对比结 果如表5所示。\n\n表 5 命名实体识别实验模型对比结果\n\n| 模型                  | Precision   | Recall   | F1 值   |\n|---------------------|-------------|----------|--------|\n| BERT-BiLSTM-MHA-CRF | 84.52%      | 89.29%   | 86.84% |\n| BERT-BiLSTM-CRF     | 82.55%      | 86.49%   | 84.48% |\n| BERT-CRF            | 71.68%      | 82.01%   | 76.50% |\n| BERT-MHA-CRF        | 75.28%      | 81.35%   | 78.19% |\n| ALBERT-BiLSTM-CRF   | 84.13%      | 83.53%   | 83.83% |\n| Word2vec-BiLSTM-CRF | 79.05%      | 87.83%   | 83.21% |",
+      "content": "## 5）实验结果\n\n为验证本文提出的BERT-BiLSTM-MHA-CRF模型 在网络安全实体识别任务中的效果，在同一数据集中 对比了多个不同的模型。本实验将BERT-CRF[24]模型 设置为基线模型，该模型主要由BERT和CRF两个主 要部分组成，BERT作为预训练模型负责生成每个词 的词向量，CRF用于对词的标签序列进行全局游湖， 捕捉标签间依赖关系，并确保输出标签序列符合一定\n\n的规则。该模型作为基线模型，能够提供一个基础的 性能参考，用来评估后续改进模型的效果。在该基线 模型的基础上引入BERT-BiLSTM-CRF[25]模型和BERTMHA-CRF模型。BERT-BiLSTM-CRF模型在BERT-CRF 模型的基础上引入了BiLSTM，旨在通过BiLSTM的双 向特性同时考虑前后文信息，提升模型对长文本的处 理能力。BERT-MHA-CRF模型则是在BERT-CRF模型 的基础上加入了MHA，MHA能够关注不同部分的信息， 增强模型对复杂关系的建模能力。将本文提出的BERTBiLSTM-MHA-CRF模型与引入的两个模型以及基线 模型进行对比，评估BERT-BiLSTM-MHA-CRF模型中 各个组件的贡献，并对更换了词嵌入模型的ALBERTBiLSTM-CRF[26]模型和Word2vec-BiLSTM-CRF[27]模型进 行实验，探索不同词嵌入方法对模型性能的影响。更 换的ALBERT是BERT的轻量化版本，Word2vec是一 种经典的词嵌入模型。命名实体识别实验模型对比结 果如表5所示。",
       "page_start": 10,
       "page_end": 10,
       "section": "5）实验结果",
@@ -657,14 +655,12 @@
       "parent_chunk_id": "基于本体的网络安全知识图谱构建方法:par:p0010:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "5）实验结果",
         "section_level": 1,
-        "chunk_type": "table",
+        "chunk_type": "body",
         "is_front_matter": false,
-        "chunk_flags": [
-          "table"
-        ],
+        "chunk_flags": [],
         "parent_chunk_id": "基于本体的网络安全知识图谱构建方法:par:p0010:s0003"
       }
     },
@@ -672,7 +668,7 @@
       "chunkId": "基于本体的网络安全知识图谱构建方法:p0010:s0004",
       "paperId": "基于本体的网络安全知识图谱构建方法",
       "chunk_index": 30,
-      "content": "从表5可以看出，基础的BERT-CRF模型在实验 中的表现最差，其精确率和F1值都是最低的，F1值仅 为76.50%。这表明，仅依赖BERT和CRF的组合在实 体识别任务中效果有限，因为BERT模型缺乏对长文 本的建模能力，特别是对于长距离依赖的捕捉，CRF 虽然能够对标签序列进行全局约束，但是没有进一步 增强上下文信息的能力。BERT-BiLSTM-CRF模型在其 基础上增加了BiLSTM，BiLSTM能够有效补充BERT 在上下文建模中的不足，使得模型能够更好的学习上 下文的信息，对前后文的依赖关系进行建模，从而提 升实体识别效果，精确率和F1值分别提升了7.37%和 6.71%。\n\n与BERT-CRF模型相比，增加了MHA的BERT- MHA-CRF模型在F1值上提升了1.69%，这说明MHA 能够有效捕捉文本中的重要局部信息。通过多个注意 力头并行地关注不同部分的信息，使得模型在复杂文 本中的实体识别能力得以增强。",
+      "content": "表 5 命名实体识别实验模型对比结果\n\n| 模型                  | Precision   | Recall   | F1 值   |\n|---------------------|-------------|----------|--------|\n| BERT-BiLSTM-MHA-CRF | 84.52%      | 89.29%   | 86.84% |\n| BERT-BiLSTM-CRF     | 82.55%      | 86.49%   | 84.48% |\n| BERT-CRF            | 71.68%      | 82.01%   | 76.50% |\n| BERT-MHA-CRF        | 75.28%      | 81.35%   | 78.19% |\n| ALBERT-BiLSTM-CRF   | 84.13%      | 83.53%   | 83.83% |\n| Word2vec-BiLSTM-CRF | 79.05%      | 87.83%   | 83.21% |\n\n从表5可以看出，基础的BERT-CRF模型在实验 中的表现最差，其精确率和F1值都是最低的，F1值仅 为76.50%。这表明，仅依赖BERT和CRF的组合在实 体识别任务中效果有限，因为BERT模型缺乏对长文 本的建模能力，特别是对于长距离依赖的捕捉，CRF 虽然能够对标签序列进行全局约束，但是没有进一步 增强上下文信息的能力。BERT-BiLSTM-CRF模型在其 基础上增加了BiLSTM，BiLSTM能够有效补充BERT 在上下文建模中的不足，使得模型能够更好的学习上 下文的信息，对前后文的依赖关系进行建模，从而提 升实体识别效果，精确率和F1值分别提升了7.37%和 6.71%。\n\n与BERT-CRF模型相比，增加了MHA的BERT- MHA-CRF模型在F1值上提升了1.69%，这说明MHA 能够有效捕捉文本中的重要局部信息。通过多个注意 力头并行地关注不同部分的信息，使得模型在复杂文 本中的实体识别能力得以增强。",
       "page_start": 10,
       "page_end": 10,
       "section": "5）实验结果",
@@ -681,12 +677,14 @@
       "parent_chunk_id": "基于本体的网络安全知识图谱构建方法:par:p0010:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "5）实验结果",
         "section_level": 1,
-        "chunk_type": "body",
+        "chunk_type": "table",
         "is_front_matter": false,
-        "chunk_flags": [],
+        "chunk_flags": [
+          "table"
+        ],
         "parent_chunk_id": "基于本体的网络安全知识图谱构建方法:par:p0010:s0003"
       }
     },
@@ -700,81 +698,77 @@
       "section": "5）实验结果",
       "previous_chunk_id": "基于本体的网络安全知识图谱构建方法:p0010:s0004",
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0011:s0002",
-      "parent_chunk_id": "基于本体的网络安全知识图谱构建方法:par:p0010:s0003",
+      "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "5）实验结果",
         "section_level": 1,
         "chunk_type": "body",
         "is_front_matter": false,
-        "chunk_flags": [],
-        "parent_chunk_id": "基于本体的网络安全知识图谱构建方法:par:p0010:s0003"
+        "chunk_flags": []
       }
     },
     {
       "chunkId": "基于本体的网络安全知识图谱构建方法:p0011:s0002",
       "paperId": "基于本体的网络安全知识图谱构建方法",
       "chunk_index": 32,
-      "content": "## 1）数据集构建\n\n与命名实体识别任务类似，当前没有公开发布的 通用网络安全领域关系抽取实验数据集，因此，使用 收集到的情报信息作为原始数据，情报信息主要来源\n\n图 7 5 种实体类型的精确率对比结果\n\n图 8 5 种实体类型的召回率对比结果\n\n图 9 5 种实体类型的 F1 值对比结果\n\n于360安全[28]、国家计算机网络应急技术处理协调中 心[29]等平台发布的开源网络安全报告。针对关系抽取 任务，筛选出3918条语句，根据本体模型中预定义的 关系类型对其进行标注。完成数据标注之后，为能够 在数据集上科学合理地评估所提出方法的性能，将已",
+      "content": "## 1）数据集构建\n\n与命名实体识别任务类似，当前没有公开发布的 通用网络安全领域关系抽取实验数据集，因此，使用 收集到的情报信息作为原始数据，情报信息主要来源\n\n图 7 5 种实体类型的精确率对比结果\n\n图 8 5 种实体类型的召回率对比结果\n\n图 9 5 种实体类型的 F1 值对比结果\n\n于360安全[28]、国家计算机网络应急技术处理协调中 心[29]等平台发布的开源网络安全报告。针对关系抽取 任务，筛选出3918条语句，根据本体模型中预定义的 关系类型对其进行标注。完成数据标注之后，为能够 在数据集上科学合理地评估所提出方法的性能，将已\n\n经标注好的威胁情报语料按照70%、20%和10%的百 分比随机划分为训练集、测试集和验证集。数据集中 各类型实体关系统计信息如表6所示。\n\n表6 各类型实体关系统计信息\n\n| 关系类型   |   训练集/个 |   测试集/个 |   验证集/个 |\n|--------|---------|---------|---------|\n| 管理     |     200 |      90 |      35 |\n| 存在     |     212 |      52 |      40 |\n| 拥有     |     236 |      65 |      28 |\n| 暴露     |     199 |      38 |      33 |\n| 利用     |     185 |      46 |      17 |\n| 修复     |     244 |      75 |      55 |\n| 使用     |     281 |      82 |      42 |\n| 属于     |     245 |      66 |      23 |\n| 清除     |     208 |      50 |      21 |\n| 查杀     |     272 |      88 |      32 |",
       "page_start": 11,
-      "page_end": 11,
+      "page_end": 12,
       "section": "1）数据集构建",
       "previous_chunk_id": "基于本体的网络安全知识图谱构建方法:p0011:s0001",
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0012:s0001",
-      "parent_chunk_id": "基于本体的网络安全知识图谱构建方法:par:p0011:s0002",
+      "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "1）数据集构建",
         "section_level": 1,
-        "chunk_type": "body",
+        "chunk_type": "table",
         "is_front_matter": false,
         "chunk_flags": [
-          "image"
-        ],
-        "parent_chunk_id": "基于本体的网络安全知识图谱构建方法:par:p0011:s0002"
+          "image",
+          "table"
+        ]
       }
     },
     {
       "chunkId": "基于本体的网络安全知识图谱构建方法:p0012:s0001",
       "paperId": "基于本体的网络安全知识图谱构建方法",
       "chunk_index": 33,
-      "content": "经标注好的威胁情报语料按照70%、20%和10%的百 分比随机划分为训练集、测试集和验证集。数据集中 各类型实体关系统计信息如表6所示。\n\n表6 各类型实体关系统计信息\n\n| 关系类型   |   训练集/个 |   测试集/个 |   验证集/个 |\n|--------|---------|---------|---------|\n| 管理     |     200 |      90 |      35 |\n| 存在     |     212 |      52 |      40 |\n| 拥有     |     236 |      65 |      28 |\n| 暴露     |     199 |      38 |      33 |\n| 利用     |     185 |      46 |      17 |\n| 修复     |     244 |      75 |      55 |\n| 使用     |     281 |      82 |      42 |\n| 属于     |     245 |      66 |      23 |\n| 清除     |     208 |      50 |      21 |\n| 查杀     |     272 |      88 |      32 |",
+      "content": "## 2）实验环境配置\n\n本实验所使用的实验环境配置信息与命名实体识 别实验完全相同，同表3中配置信息。",
       "page_start": 12,
       "page_end": 12,
-      "section": "1）数据集构建",
+      "section": "2）实验环境配置",
       "previous_chunk_id": "基于本体的网络安全知识图谱构建方法:p0011:s0002",
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0012:s0002",
-      "parent_chunk_id": "基于本体的网络安全知识图谱构建方法:par:p0011:s0002",
+      "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
-        "section_path": "1）数据集构建",
+        "chunker_version": 10,
+        "section_path": "2）实验环境配置",
         "section_level": 1,
-        "chunk_type": "table",
+        "chunk_type": "body",
         "is_front_matter": false,
-        "chunk_flags": [
-          "table"
-        ],
-        "parent_chunk_id": "基于本体的网络安全知识图谱构建方法:par:p0011:s0002"
+        "chunk_flags": []
       }
     },
     {
       "chunkId": "基于本体的网络安全知识图谱构建方法:p0012:s0002",
       "paperId": "基于本体的网络安全知识图谱构建方法",
       "chunk_index": 34,
-      "content": "## 2）实验环境配置\n\n本实验所使用的实验环境配置信息与命名实体识 别实验完全相同，同表3中配置信息。",
+      "content": "## 3）评价标准\n\n本实验与命名实体识别实验同样采用精确率、召 回率和F1值3个指标为评价标准来评估模型的性能。",
       "page_start": 12,
       "page_end": 12,
-      "section": "2）实验环境配置",
+      "section": "3）评价标准",
       "previous_chunk_id": "基于本体的网络安全知识图谱构建方法:p0012:s0001",
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0012:s0003",
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
-        "section_path": "2）实验环境配置",
+        "chunker_version": 10,
+        "section_path": "3）评价标准",
         "section_level": 1,
         "chunk_type": "body",
         "is_front_matter": false,
@@ -785,37 +779,16 @@
       "chunkId": "基于本体的网络安全知识图谱构建方法:p0012:s0003",
       "paperId": "基于本体的网络安全知识图谱构建方法",
       "chunk_index": 35,
-      "content": "## 3）评价标准\n\n本实验与命名实体识别实验同样采用精确率、召 回率和F1值3个指标为评价标准来评估模型的性能。",
+      "content": "## 4）参数设置\n\n本实验使用的具体参数设置如表7所示。\n\n表 7参数设置\n\n| 名称          |   数值 |\n|-------------|------|\n| batch_size  |   16 |\n| epochs      |   30 |\n| max_seq_len |  128 |\n| dropot      | 0.15 |",
       "page_start": 12,
       "page_end": 12,
-      "section": "3）评价标准",
+      "section": "4）参数设置",
       "previous_chunk_id": "基于本体的网络安全知识图谱构建方法:p0012:s0002",
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0012:s0004",
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
-        "section_path": "3）评价标准",
-        "section_level": 1,
-        "chunk_type": "body",
-        "is_front_matter": false,
-        "chunk_flags": []
-      }
-    },
-    {
-      "chunkId": "基于本体的网络安全知识图谱构建方法:p0012:s0004",
-      "paperId": "基于本体的网络安全知识图谱构建方法",
-      "chunk_index": 36,
-      "content": "## 4）参数设置\n\n本实验使用的具体参数设置如表7所示。\n\n表 7参数设置\n\n| 名称          |   数值 |\n|-------------|------|\n| batch_size  |   16 |\n| epochs      |   30 |\n| max_seq_len |  128 |\n| dropot      | 0.15 |",
-      "page_start": 12,
-      "page_end": 12,
-      "section": "4）参数设置",
-      "previous_chunk_id": "基于本体的网络安全知识图谱构建方法:p0012:s0003",
-      "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0012:s0005",
-      "parent_chunk_id": null,
-      "metadata": {
-        "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "4）参数设置",
         "section_level": 1,
         "chunk_type": "table",
@@ -826,19 +799,19 @@
       }
     },
     {
-      "chunkId": "基于本体的网络安全知识图谱构建方法:p0012:s0005",
+      "chunkId": "基于本体的网络安全知识图谱构建方法:p0012:s0004",
       "paperId": "基于本体的网络安全知识图谱构建方法",
-      "chunk_index": 37,
-      "content": "## 5）实验结果\n\n为了验证本文提出的BERT-SA-CNN模型的关系抽 取效果，采用不同模型在同一数据集上进行实验，实 验中设置BERT-CNN[30]模型作为基线模型，该模型结 合了BERT的词嵌入和CNN，为关系抽取任务提供基 础的性能参考，在该模型基础上，更换不同的模块， 引入了BERT-FN[31]模型和BERT-SA-FN模型，这两种 模型分别代表了不同的模块设计和网络架构，作为对 照组进行比较，以验证所提出模型有效性。BERT-FN 模型是将BERT-CNN模型中的CNN更换成全连接网络，\n\n全连接网络是一种将前一层的所有神经元连接到当前 层每个神经元的结构。BERT-SA-FN模型在更换成全连 接网络的同时，增加了SA，可以增强模型对长距离依 赖关系的捕捉能力。关系抽取实验模型对比结果如表8 所示。\n\n表 8 关系抽取实验模型对比结果\n\n| 模型          | Precision   | Recall   | F1 值   |\n|-------------|-------------|----------|--------|\n| BERT-SA-CNN | 86.27%      | 86.14%   | 86.20% |\n| BERT-CNN    | 83.91%      | 84.19%   | 84.05% |\n| BERT-FN     | 81.70%      | 85.34%   | 83.48% |\n| BERT-SA-FN  | 83.85%      | 85.07%   | 84.46% |\n\n如表8所示，BERT-FN模型的精确率和F1值都最低， 精确率为81.70%，F1值为86.20%。这表明该模型在关 系抽取任务中的效果有限。这是因为全连接网络中本 身在捕捉特征时存在局限性，使得模型在处理复杂的 关系抽取任务时不能全面考虑文本的语义结构和细节。 与其相比，BERT-CNN模型通过将全连接网络更换为 CNN，提高了模型性能。CNN能够有效减少模型的参 数数量和计算复杂度，同时通过卷积操作在不同的窗 口大小下对输入的词向量进行过滤和压缩，增强了特 征提取能力，使得模型的F1值提升了0.57%。这一提 升显示了CNN在处理文本数据时的优势，尤其在提取 局部特征方面更具有优势。\n\nBERT-SA-FN模型则是在BERT-FN模型的基础上 增加了SA，精确率和F1值分别提升了2.15%和0.98%， 这是因为SA能够在全局范围内动态地调整不同输入特 征的权重，并且通过计算输入序列中各个位置的关联 度来有效捕捉远距离的依赖关系，从而提升了模型对 复杂数据的理解和处理能力，证明了SA在增强模型性 能方面的有效性。",
+      "chunk_index": 36,
+      "content": "## 5）实验结果\n\n为了验证本文提出的BERT-SA-CNN模型的关系抽 取效果，采用不同模型在同一数据集上进行实验，实 验中设置BERT-CNN[30]模型作为基线模型，该模型结 合了BERT的词嵌入和CNN，为关系抽取任务提供基 础的性能参考，在该模型基础上，更换不同的模块， 引入了BERT-FN[31]模型和BERT-SA-FN模型，这两种 模型分别代表了不同的模块设计和网络架构，作为对 照组进行比较，以验证所提出模型有效性。BERT-FN 模型是将BERT-CNN模型中的CNN更换成全连接网络，\n\n全连接网络是一种将前一层的所有神经元连接到当前 层每个神经元的结构。BERT-SA-FN模型在更换成全连 接网络的同时，增加了SA，可以增强模型对长距离依 赖关系的捕捉能力。关系抽取实验模型对比结果如表8 所示。\n\n表 8 关系抽取实验模型对比结果\n\n| 模型          | Precision   | Recall   | F1 值   |\n|-------------|-------------|----------|--------|\n| BERT-SA-CNN | 86.27%      | 86.14%   | 86.20% |\n| BERT-CNN    | 83.91%      | 84.19%   | 84.05% |\n| BERT-FN     | 81.70%      | 85.34%   | 83.48% |\n| BERT-SA-FN  | 83.85%      | 85.07%   | 84.46% |",
       "page_start": 12,
       "page_end": 12,
       "section": "5）实验结果",
-      "previous_chunk_id": "基于本体的网络安全知识图谱构建方法:p0012:s0004",
-      "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0012:s0006",
-      "parent_chunk_id": "基于本体的网络安全知识图谱构建方法:par:p0012:s0005",
+      "previous_chunk_id": "基于本体的网络安全知识图谱构建方法:p0012:s0003",
+      "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0012:s0005",
+      "parent_chunk_id": "基于本体的网络安全知识图谱构建方法:par:p0012:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "5）实验结果",
         "section_level": 1,
         "chunk_type": "table",
@@ -846,23 +819,23 @@
         "chunk_flags": [
           "table"
         ],
-        "parent_chunk_id": "基于本体的网络安全知识图谱构建方法:par:p0012:s0005"
+        "parent_chunk_id": "基于本体的网络安全知识图谱构建方法:par:p0012:s0004"
       }
     },
     {
-      "chunkId": "基于本体的网络安全知识图谱构建方法:p0012:s0006",
+      "chunkId": "基于本体的网络安全知识图谱构建方法:p0012:s0005",
       "paperId": "基于本体的网络安全知识图谱构建方法",
-      "chunk_index": 38,
-      "content": "本文提出的模型BERT-SA-CNN的精确率、召回率 和F1值都最高，分别为86.27%、86.14%和86.20%。这 是因为该模型融合了BERT的词嵌入提供了丰富的语 义信息和上下文知识，同时利用SA增强对文本的远距 离依赖的捕捉能力以及使用CNN对局部特征进行有效 提取。这种融合方式使得BERT-SA-CNN模型能够更好\n\n地理解和处理复杂的文本数据，从而在关系抽取任务 中取得了最优的效果，同时通过精确识别实体间的关 系，促进了知识图谱中关系部分的构建，为智能化检 索任务提供了更加精准的关系信息支持。\n\n本文针对上述的4种模型对管理、拥有、暴露、 使用和属于5种关系类别上的精确率、召回率和F1值 进行详细的统计分析，结果分别如图10~图12所示。 通过对每种关系类别的性能进行评估，能够全面了解 不同模型在处理特定关系类型时的表现差异。\n\n图10 5 种关系类型的精确率对比结果\n\n图11 5 种关系类型的召回率对比结果\n\n100%\n\n图 12 5 种关系类型的 F1 值对比结果",
+      "chunk_index": 37,
+      "content": "如表8所示，BERT-FN模型的精确率和F1值都最低， 精确率为81.70%，F1值为86.20%。这表明该模型在关 系抽取任务中的效果有限。这是因为全连接网络中本 身在捕捉特征时存在局限性，使得模型在处理复杂的 关系抽取任务时不能全面考虑文本的语义结构和细节。 与其相比，BERT-CNN模型通过将全连接网络更换为 CNN，提高了模型性能。CNN能够有效减少模型的参 数数量和计算复杂度，同时通过卷积操作在不同的窗 口大小下对输入的词向量进行过滤和压缩，增强了特 征提取能力，使得模型的F1值提升了0.57%。这一提 升显示了CNN在处理文本数据时的优势，尤其在提取 局部特征方面更具有优势。\n\nBERT-SA-FN模型则是在BERT-FN模型的基础上 增加了SA，精确率和F1值分别提升了2.15%和0.98%， 这是因为SA能够在全局范围内动态地调整不同输入特 征的权重，并且通过计算输入序列中各个位置的关联 度来有效捕捉远距离的依赖关系，从而提升了模型对 复杂数据的理解和处理能力，证明了SA在增强模型性 能方面的有效性。\n\n本文提出的模型BERT-SA-CNN的精确率、召回率 和F1值都最高，分别为86.27%、86.14%和86.20%。这 是因为该模型融合了BERT的词嵌入提供了丰富的语 义信息和上下文知识，同时利用SA增强对文本的远距 离依赖的捕捉能力以及使用CNN对局部特征进行有效 提取。这种融合方式使得BERT-SA-CNN模型能够更好\n\n地理解和处理复杂的文本数据，从而在关系抽取任务 中取得了最优的效果，同时通过精确识别实体间的关 系，促进了知识图谱中关系部分的构建，为智能化检 索任务提供了更加精准的关系信息支持。\n\n本文针对上述的4种模型对管理、拥有、暴露、 使用和属于5种关系类别上的精确率、召回率和F1值 进行详细的统计分析，结果分别如图10~图12所示。 通过对每种关系类别的性能进行评估，能够全面了解 不同模型在处理特定关系类型时的表现差异。\n\n图10 5 种关系类型的精确率对比结果\n\n图11 5 种关系类型的召回率对比结果\n\n100%\n\n图 12 5 种关系类型的 F1 值对比结果",
       "page_start": 12,
       "page_end": 13,
       "section": "5）实验结果",
-      "previous_chunk_id": "基于本体的网络安全知识图谱构建方法:p0012:s0005",
+      "previous_chunk_id": "基于本体的网络安全知识图谱构建方法:p0012:s0004",
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0013:s0001",
-      "parent_chunk_id": "基于本体的网络安全知识图谱构建方法:par:p0012:s0005",
+      "parent_chunk_id": "基于本体的网络安全知识图谱构建方法:par:p0012:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "5）实验结果",
         "section_level": 1,
         "chunk_type": "body",
@@ -870,23 +843,23 @@
         "chunk_flags": [
           "image"
         ],
-        "parent_chunk_id": "基于本体的网络安全知识图谱构建方法:par:p0012:s0005"
+        "parent_chunk_id": "基于本体的网络安全知识图谱构建方法:par:p0012:s0004"
       }
     },
     {
       "chunkId": "基于本体的网络安全知识图谱构建方法:p0013:s0001",
       "paperId": "基于本体的网络安全知识图谱构建方法",
-      "chunk_index": 39,
+      "chunk_index": 38,
       "content": "## 3.1.3 图谱展示\n\n完成命名实体识别和关系抽取过程之后，需要对\n\n知识进行融合以及存储，形成最终的网络安全知识图 谱，实现对知识的形式化表示。最终构建的部分网络 安全知识图谱如图13所示。\n\n属于\n\n图13部分网络安全知识图谱",
       "page_start": 13,
       "page_end": 13,
       "section": "3.1.3 图谱展示",
-      "previous_chunk_id": "基于本体的网络安全知识图谱构建方法:p0012:s0006",
+      "previous_chunk_id": "基于本体的网络安全知识图谱构建方法:p0012:s0005",
       "next_chunk_id": "基于本体的网络安全知识图谱构建方法:p0013:s0002",
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "5）实验结果 > 3.1.3 图谱展示",
         "section_level": 3,
         "chunk_type": "body",
@@ -899,7 +872,7 @@
     {
       "chunkId": "基于本体的网络安全知识图谱构建方法:p0013:s0002",
       "paperId": "基于本体的网络安全知识图谱构建方法",
-      "chunk_index": 40,
+      "chunk_index": 39,
       "content": "## 3.2 图谱智能化检索实验\n\n基于网络安全知识图谱的智能化检索利用知识 图谱技术和高级查询语言，相较于传统检索方式，提 供更加丰富的语义特征和结构化的表示形式，可以对 关键实体进行结构化表示，支持可视化查询和分析。 Cypher语言是一种基于Neo4j数据库的描述性图形查询 语言，具有较高的效率。在检索过程中，Cypher语言 能够将用户的查询请求转换成子图匹配任务，与网络 安全知识图谱进行匹配。网络安全知识图谱识别检索 式中的实体，并对实体间的结构关系进行查询扩展与 推理。最后，对检索处理的结果进行相关性排序，向 用户返回图形化知识结构。基于网络安全知识图谱的 智能化检索过程如图14所示。针对给定的主机节点 \"主机1\"，利用文本分类模型识别出给定的实体，规范 实体名称。通过Cypher语言对已确定的实体名称进行 搜索，可以查询出与该节点相关的实体，如软件、硬 件和操作系统。智能化检索结果如图15所示。在实际 网络安全场景中，基于图谱的智能化检索能够发掘出\n\n传统检索方法无法发现的潜在安全威胁以及使得网络 安全团队能够更高效地进行威胁分析和相关防御措施 制定。\n\n图14 知识图谱的智能化检索过程\n\n存在\n\n拥有\n\n图 15 智能化检索结果",
       "page_start": 13,
       "page_end": 14,
@@ -909,7 +882,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "5）实验结果 > 3.2 图谱智能化检索实验",
         "section_level": 2,
         "chunk_type": "body",
@@ -922,7 +895,7 @@
     {
       "chunkId": "基于本体的网络安全知识图谱构建方法:p0014:s0001",
       "paperId": "基于本体的网络安全知识图谱构建方法",
-      "chunk_index": 41,
+      "chunk_index": 40,
       "content": "## 3.3 图谱自动更新实验\n\n图谱自动更新实验在已有知识图谱的基础上，通 过自动化的方式将新增数据动态融入图谱中，同时保 持图谱的一致性、完整性和准确率。针对网络安全知 识图谱中的节点\"主机1\"的自动更新，系统通过动 态增量数据的采集与处理实现知识的实时扩展与融合。 首先，从本文使用的数据中提取与该节点相关的新增 实体和关系，然后将其转换为结构化的三元组形式， 通过自动化脚本，将这些增量数据插入到知识图谱中， 并且和现有的节点和关系进行融合，避免出现重复和 冲突。自动更新前的知识图谱如图16所示，自动更新 后知识图谱如图17所示。\n\n拥有\n\n图16更新前的知识图谱\n\n图17更新后的知识图谱\n\n在实际网络环境中，知识图谱的自动更新极大增 强了网络安全的动态响应能力。通过自动更新机制， 系统能够实时提取最新的信息，确保知识图谱始终反 映当前的威胁态势。这不仅能提升安全防护的准确率， 还能在攻击发生时迅速调整应对策略，减少人工干预， 提高应急响应效率。",
       "page_start": 14,
       "page_end": 14,
@@ -932,7 +905,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "5）实验结果 > 3.3 图谱自动更新实验",
         "section_level": 2,
         "chunk_type": "body",
@@ -945,7 +918,7 @@
     {
       "chunkId": "基于本体的网络安全知识图谱构建方法:p0014:s0002",
       "paperId": "基于本体的网络安全知识图谱构建方法",
-      "chunk_index": 42,
+      "chunk_index": 41,
       "content": "## 4 结束语\n\n本文工作主要涉及网络安全知识图谱的设计和构 建。本文设计了一个本体模型，系统地完成了实体类 型、关系类型和属性类型的划分，确保在知识图谱中 能够准确、全面地表示网络安全领域的核心概念及其 相互关系，为知识图谱的构建奠定了坚实的理论基础。 同时针对知识抽取过程中的非结构化数据，提出了命 名实体识别模型BERT-BiLSTM-MHA-CRF和关系抽取\n\n模型BERT-SA-CNN，并进行相关实验，这两个模型在 实验过程中均取得了最高的F1值，证明了他们良好的 性能。未来将进一步研究如何将本文方法部署并应用 在更复杂和多变的实际网络环境中。",
       "page_start": 14,
       "page_end": 15,
@@ -955,7 +928,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "4 结束语",
         "section_level": 1,
         "chunk_type": "body",
@@ -979,7 +952,7 @@
       "section": "0引言",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "0引言",
         "section_level": 1,
         "child_count": 2
@@ -989,10 +962,28 @@
       "parentId": "基于本体的网络安全知识图谱构建方法:par:p0009:s0003",
       "paperId": "基于本体的网络安全知识图谱构建方法",
       "parent_index": 1,
-      "content": "## 3）评价指标\n\n本文采用的主要评估指标是精确率、召回率和F1 值，定义如下。\n\n- （1）精确率（Precision）表示在模型预测为正样 本的样本中，真实正样本所占的比例。它更关注于预 测为正样本中的正确预测比例。\n- （2）召回率（Recall）表示在所有实际正样本中，\n\n| 符号              | 含义           | 符号             | 含义           |\n|-----------------|--------------|----------------|--------------|\n| B-administrator | 管理员实体的开始 部分  | I-network      | 网络实体的其余部分    |\n| I-administrator | 管理员实体的其余 部分  | B-attacker     | 攻击者实体的开始部分   |\n| B-host          | 主机实体的开始 部分   | I-attacker     | 攻击者实体的其余部分   |\n| I-host          | 主机实体的其余 部分   | B-attack_mode  | 攻击方式实体的开始 部分 |\n| B-system        | 操作系统实体的 开始部分 | I-attack_mode  | 攻击方式实体的其余 部分 |\n| I-system        | 操作系统实体的 其余部分 | B-loophole     | 漏洞实体的开始部分    |\n| B-hardware      | 硬件实体的开始 部分   | I-loophole     | 漏洞实体的其余部分    |\n| I-hardware      | 硬件实体的其余 部分   | B-malware      | 恶意软件实体的开始 部分 |\n| B-software      | 软件实体的开始 部分   | I-malware      | 恶意软件实体的其余 部分 |\n| I-software      | 软件实体的其余 部分   | B-virus        | 病毒实体的开始部分    |\n| B-ip            | IP实体的开始部分    | I-virus        | 病毒实体的其余部分    |\n| I-ip            | IP实体的其余部分    | B-defender     | 防御者实体的开始部分   |\n| B-port          | 端口实体的开始 部分   | I-defender     | 防御者实体的其余部分   |\n| I-port          | 端口实体的其余 部分   | B-defense mode | 防\n\n御方式实体的开始 部分 |\n| B-service       | 服务实体的开始 部分   | I-defense_mode | 防御方式实体的其余 部分 |\n| I-service       | 服务实体的其余 部分   | 0              | 非实体          |\n| B-network       | 网络实体的开始 部分   |                |              |\n\n表2数据集划分统计信息\n\n| 数据集   |   训练集/个 |   测试集/个 |   验证集/个 |\n|-------|---------|---------|---------|\n| 语句数   |    3101 |     886 |     443 |\n| 实体总数  |    2513 |     718 |     359 |\n| 管理员   |     120 |      12 |       8 |\n| 主机    |     159 |      46 |      20 |\n| 操作系统  |     100 |      53 |       6 |\n| 硬件    |     114 |      21 |      25 |\n| 软件    |     129 |      30 |      32 |\n| IP    |     120 |      12 |       8 |\n| 端口    |     160 |      12 |       8 |\n| 服务    |     100 |      12 |       9 |\n| 网络    |      49 |      11 |       9 |\n| 攻击者   |     219 |      66 |      37 |\n| 攻击方式  |     276 |      58 |      58 |\n| 漏洞    |     185 |      92 |      10 |\n| 恶意软件  |     294 |     113 |      28 |\n| 病毒    |     104 |      97 |      42 |\n| 防御者   |     222 |      50 |      28 |\n| 防御方式  |     162 |      33 |      31 |\n\n表 3 实验环境配置信息\n\n| 名称   | 配置信息                                           |\n|------|------------------------------------------------|\n| CPU  | AMD Ryzen Threadripper 3970X 32-Core Processor |\n| 内存   | 251 GB                                         |\n| 操作系统 | Ubuntu 20.04.5 LTS                             |\n| 开发框架 | Python 3.7.16                                  |\n| 编程语言 | PyTorch 1.13.1                                 |\n\n被正确预测为正样本的比例。它强调实际正样本中正 确预测的比例。\n\n（3）F1值是精确率和召回率的调和平均数，用 于平衡这两个指标。\n\nPrecision、Recall和F1分数的具体计算如公式（15）～ 公式（17）所示。\n\n<!-- formula-not-decoded -->\n\n<!-- formula-not-decoded -->\n\n<!-- formula-not-decoded -->\n\n其中，TP表示实际样本为正例，也被正确预测为正例 的情况；TN表示实际样本为负例，也被正确预测为负 例的情况；FP表示实际样本为负例，被错误预测为正 例的情况；FN表示实际样本为正例，被错误预测为负 例的情况。",
+      "content": "## 3）评价指标\n\n本文采用的主要评估指标是精确率、召回率和F1 值，定义如下。\n\n- （1）精确率（Precision）表示在模型预测为正样 本的样本中，真实正样本所占的比例。它更关注于预 测为正样本中的正确预测比例。\n- （2）召回率（Recall）表示在所有实际正样本中，\n\n| 符号              | 含义           | 符号             | 含义           |\n|-----------------|--------------|----------------|--------------|\n| B-administrator | 管理员实体的开始 部分  | I-network      | 网络实体的其余部分    |\n| I-administrator | 管理员实体的其余 部分  | B-attacker     | 攻击者实体的开始部分   |\n| B-host          | 主机实体的开始 部分   | I-attacker     | 攻击者实体的其余部分   |\n| I-host          | 主机实体的其余 部分   | B-attack_mode  | 攻击方式实体的开始 部分 |\n| B-system        | 操作系统实体的 开始部分 | I-attack_mode  | 攻击方式实体的其余 部分 |\n| I-system        | 操作系统实体的 其余部分 | B-loophole     | 漏洞实体的开始部分    |\n| B-hardware      | 硬件实体的开始 部分   | I-loophole     | 漏洞实体的其余部分    |\n| I-hardware      | 硬件实体的其余 部分   | B-malware      | 恶意软件实体的开始 部分 |\n| B-software      | 软件实体的开始 部分   | I-malware      | 恶意软件实体的其余 部分 |\n| I-software      | 软件实体的其余 部分   | B-virus        | 病毒实体的开始部分    |\n| B-ip            | IP实体的开始部分    | I-virus        | 病毒实体的其余部分    |\n| I-ip            | IP实体的其余部分    | B-defender     | 防御者实体的开始部分   |\n| B-port          | 端口实体的开始 部分   | I-defender     | 防御者实体的其余部分   |\n| I-port          | 端口实体的其余 部分   | B-defense mode | 防御方式实体的开始 部分 |\n| B-service       | 服务实体的开始 部分   | I-defense_mode | 防御方式实体的其余 部分 |\n| I-service       | 服务实体的其余 部分   | 0              | 非实体          |\n| B-network       | 网络实体的开始 部分   |                |              |",
       "child_ids": [
         "基于本体的网络安全知识图谱构建方法:p0009:s0003",
-        "基于本体的网络安全知识图谱构建方法:p0009:s0004",
+        "基于本体的网络安全知识图谱构建方法:p0009:s0004"
+      ],
+      "page_start": 9,
+      "page_end": 9,
+      "section": "3）评价指标",
+      "metadata": {
+        "chunker": "page",
+        "chunker_version": 10,
+        "section_path": "3）评价指标",
+        "section_level": 1,
+        "child_count": 2
+      }
+    },
+    {
+      "parentId": "基于本体的网络安全知识图谱构建方法:par:p0009:s0005",
+      "paperId": "基于本体的网络安全知识图谱构建方法",
+      "parent_index": 2,
+      "content": "表2数据集划分统计信息\n\n| 数据集   |   训练集/个 |   测试集/个 |   验证集/个 |\n|-------|---------|---------|---------|\n| 语句数   |    3101 |     886 |     443 |\n| 实体总数  |    2513 |     718 |     359 |\n| 管理员   |     120 |      12 |       8 |\n| 主机    |     159 |      46 |      20 |\n| 操作系统  |     100 |      53 |       6 |\n| 硬件    |     114 |      21 |      25 |\n| 软件    |     129 |      30 |      32 |\n| IP    |     120 |      12 |       8 |\n| 端口    |     160 |      12 |       8 |\n| 服务    |     100 |      12 |       9 |\n| 网络    |      49 |      11 |       9 |\n| 攻击者   |     219 |      66 |      37 |\n| 攻击方式  |     276 |      58 |      58 |\n| 漏洞    |     185 |      92 |      10 |\n| 恶意软件  |     294 |     113 |      28 |\n| 病毒    |     104 |      97 |      42 |\n| 防御者   |     222 |      50 |      28 |\n| 防御方式  |     162 |      33 |      31 |\n\n表 3 实验环境配置信息\n\n| 名称   | 配置信息                                           |\n|------|------------------------------------------------|\n| CPU  | AMD Ryzen Threadripper 3970X 32-Core Processor |\n| 内存   | 251 GB                                         |\n| 操作系统 | Ubuntu 20.04.5 LTS                             |\n| 开发框架 | Python 3.7.16                                  |\n| 编程语言 | PyTorch 1.13.1                                 |\n\n被正确预测为正样本的比例。它强调实际正样本中正 确预测的比例。\n\n（3）F1值是精确率和召回率的调和平均数，用 于平衡这两个指标。\n\nPrecision、Recall和F1分数的具体计算如公式（15）～ 公式（17）所示。\n\n<!-- formula-not-decoded -->\n\n<!-- formula-not-decoded -->\n\n<!-- formula-not-decoded -->\n\n其中，TP表示实际样本为正例，也被正确预测为正例 的情况；TN表示实际样本为负例，也被正确预测为负 例的情况；FP表示实际样本为负例，被错误预测为正 例的情况；FN表示实际样本为正例，被错误预测为负 例的情况。",
+      "child_ids": [
         "基于本体的网络安全知识图谱构建方法:p0009:s0005",
         "基于本体的网络安全知识图谱构建方法:p0010:s0001"
       ],
@@ -1001,68 +992,47 @@
       "section": "3）评价指标",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "3）评价指标",
-        "section_level": 1,
-        "child_count": 4
-      }
-    },
-    {
-      "parentId": "基于本体的网络安全知识图谱构建方法:par:p0010:s0003",
-      "paperId": "基于本体的网络安全知识图谱构建方法",
-      "parent_index": 2,
-      "content": "## 5）实验结果\n\n为验证本文提出的BERT-BiLSTM-MHA-CRF模型 在网络安全实体识别任务中的效果，在同一数据集中 对比了多个不同的模型。本实验将BERT-CRF[24]模型 设置为基线模型，该模型主要由BERT和CRF两个主 要部分组成，BERT作为预训练模型负责生成每个词 的词向量，CRF用于对词的标签序列进行全局游湖， 捕捉标签间依赖关系，并确保输出标签序列符合一定\n\n的规则。该模型作为基线模型，能够提供一个基础的 性能参考，用来评估后续改进模型的效果。在该基线 模型的基础上引入BERT-BiLSTM-CRF[25]模型和BERTMHA-CRF模型。BERT-BiLSTM-CRF模型在BERT-CRF 模型的基础上引入了BiLSTM，旨在通过BiLSTM的双 向特性同时考虑前后文信息，提升模型对长文本的处 理能力。BERT-MHA-CRF模型则是在BERT-CRF模型 的基础上加入了MHA，MHA能够关注不同部分的信息， 增强模型对复杂关系的建模能力。将本文提出的BERTBiLSTM-MHA-CRF模型与引入的两个模型以及基线 模型进行对比，评估BERT-BiLSTM-MHA-CRF模型中 各个组件的贡献，并对更换了词嵌入模型的ALBERTBiLSTM-CRF[26]模型和Word2vec-BiLSTM-CRF[27]模型进 行实验，探索不同词嵌入方法对模型性能的影响。更 换的ALBERT是BERT的轻量化版本，Word2vec是一 种经典的词嵌入模型。命名实体识别实验模型对比结 果如表5所示。\n\n表 5 命名实体识别实验模型对比结果\n\n| 模型                  | Precision   | Recall   | F1 值   |\n|---------------------|-------------|----------|--------|\n| BERT-BiLSTM-MHA-CRF | 84.52%      | 89.29%   | 86.84% |\n| BERT-BiLSTM-CRF     | 82.55%      | 86.49%   | 84.48% |\n| BERT-CRF            | 71.68%      | 82.01%   | 76.50% |\n| BERT-MHA-CRF        | 75.28%      | 81.35%   | 78.19% |\n| ALBERT-BiLSTM-CRF   | 84.13%      | 83.53%   | 83.83% |\n| Word2vec-BiLSTM-CRF | 79.05%      | 87.83%   | 83.21% |\n\n从表5可以看出，基础的BERT-CRF模型在实验 中的表现最差，其精确率和F1值都是最低的，F1值仅 为76.50%。这表明，仅依赖BERT和CRF的组合在实 体识别任务中效果有限，因为BERT模型缺乏对长文 本的建模能力，特别是对于长距离依赖的捕捉，CRF 虽然能够对标签序列进行全局约束，但是没有进一步 增强上下文信息的能力。BERT-BiLSTM-CRF模型在其 基础上增加了BiLSTM，BiLSTM能够有效补充BERT 在上下文建模中的不足，使得模型能够更好的学习上 下文的信息，对前后文的依赖关系进行建模，从而提 升实体识别效果，精确率和F1值分别提升了7.37%和 6.71%。\n\n与BERT-CRF模型相比，增加了MHA的BERT- MHA-CRF模型在F1值上提升了1.69%，这说明MHA 能够有效捕捉文本中的重要局部信息。通过多个注意 力头并行地关注不同部分的信息，使得模型在复杂文 本中的实体识别能力得以增强。\n\n当在BERT-BiLSTM-CRF模型的基础上更换词嵌 入模型为ALBERT或者Word2vec时，识别效果有所下 降。具体来说，ALBERT-BiLSTM-CRF模型和Word2vecBiLSTM-CRF模型的F1值分别降低了0.65%和1.27%。 ALBERT-BiLSTM-CRF模型的F1值降低的原因是 ALBERT模型的网络参数规模较小，导致在处理复杂 实体识别任务时无法提供足够丰富的上下文信息，其 文本表示能力受到限制，使得实体的识别效果变差。 当更换成Word2vec模型时，其经过训练得到的词向量 是静态词向量，这使得在面对语义丰富的上下文时， 模型无法有效区分上下文和语境的差异，导致很容易 混淆相似的实体，因此，Word2vec-BiLSTM-CRF模型 对实体的识别效果较差。\n\n本文提出的模型BERT-BiLSTM-MHA-CRF模型 的精确率、召回率和F1值都最高，分别为84.52%、 89.29%和86.84%。这是因为该模型融合了BERT的字 符嵌入和文本表示，生成了更加丰富和完整的文本向 量，同时利用了BiLSTM的上下文建模能力以及MHA 的局部信息捕捉能力。此外，CRF的引入能够有效防 止标签的错误匹配，使得实体的识别效果更好。该模 型不仅提升了实体识别的效果，还能够为智能化检索 任务提供更加准确和全面的实体信息。\n\n本文对上述6种模型在攻击方式、防御者、防御方式、 硬件和漏洞5种实体类别上的精确率、召回率和F1值进 行统计，结果分别如图7~图9所示。通过对不同类别的 评估，得出模型在各个类别的实体识别能力表现。",
-      "child_ids": [
-        "基于本体的网络安全知识图谱构建方法:p0010:s0003",
-        "基于本体的网络安全知识图谱构建方法:p0010:s0004",
-        "基于本体的网络安全知识图谱构建方法:p0011:s0001"
-      ],
-      "page_start": 10,
-      "page_end": 11,
-      "section": "5）实验结果",
-      "metadata": {
-        "chunker": "page",
-        "chunker_version": 9,
-        "section_path": "5）实验结果",
-        "section_level": 1,
-        "child_count": 3
-      }
-    },
-    {
-      "parentId": "基于本体的网络安全知识图谱构建方法:par:p0011:s0002",
-      "paperId": "基于本体的网络安全知识图谱构建方法",
-      "parent_index": 3,
-      "content": "## 1）数据集构建\n\n与命名实体识别任务类似，当前没有公开发布的 通用网络安全领域关系抽取实验数据集，因此，使用 收集到的情报信息作为原始数据，情报信息主要来源\n\n图 7 5 种实体类型的精确率对比结果\n\n图 8 5 种实体类型的召回率对比结果\n\n图 9 5 种实体类型的 F1 值对比结果\n\n于360安全[28]、国家计算机网络应急技术处理协调中 心[29]等平台发布的开源网络安全报告。针对关系抽取 任务，筛选出3918条语句，根据本体模型中预定义的 关系类型对其进行标注。完成数据标注之后，为能够 在数据集上科学合理地评估所提出方法的性能，将已\n\n经标注好的威胁情报语料按照70%、20%和10%的百 分比随机划分为训练集、测试集和验证集。数据集中 各类型实体关系统计信息如表6所示。\n\n表6 各类型实体关系统计信息\n\n| 关系类型   |   训练集/个 |   测试集/个 |   验证集/个 |\n|--------|---------|---------|---------|\n| 管理     |     200 |      90 |      35 |\n| 存在     |     212 |      52 |      40 |\n| 拥有     |     236 |      65 |      28 |\n| 暴露     |     199 |      38 |      33 |\n| 利用     |     185 |      46 |      17 |\n| 修复     |     244 |      75 |      55 |\n| 使用     |     281 |      82 |      42 |\n| 属于     |     245 |      66 |      23 |\n| 清除     |     208 |      50 |      21 |\n| 查杀     |     272 |      88 |      32 |",
-      "child_ids": [
-        "基于本体的网络安全知识图谱构建方法:p0011:s0002",
-        "基于本体的网络安全知识图谱构建方法:p0012:s0001"
-      ],
-      "page_start": 11,
-      "page_end": 12,
-      "section": "1）数据集构建",
-      "metadata": {
-        "chunker": "page",
-        "chunker_version": 9,
-        "section_path": "1）数据集构建",
         "section_level": 1,
         "child_count": 2
       }
     },
     {
-      "parentId": "基于本体的网络安全知识图谱构建方法:par:p0012:s0005",
+      "parentId": "基于本体的网络安全知识图谱构建方法:par:p0010:s0003",
+      "paperId": "基于本体的网络安全知识图谱构建方法",
+      "parent_index": 3,
+      "content": "## 5）实验结果\n\n为验证本文提出的BERT-BiLSTM-MHA-CRF模型 在网络安全实体识别任务中的效果，在同一数据集中 对比了多个不同的模型。本实验将BERT-CRF[24]模型 设置为基线模型，该模型主要由BERT和CRF两个主 要部分组成，BERT作为预训练模型负责生成每个词 的词向量，CRF用于对词的标签序列进行全局游湖， 捕捉标签间依赖关系，并确保输出标签序列符合一定\n\n的规则。该模型作为基线模型，能够提供一个基础的 性能参考，用来评估后续改进模型的效果。在该基线 模型的基础上引入BERT-BiLSTM-CRF[25]模型和BERTMHA-CRF模型。BERT-BiLSTM-CRF模型在BERT-CRF 模型的基础上引入了BiLSTM，旨在通过BiLSTM的双 向特性同时考虑前后文信息，提升模型对长文本的处 理能力。BERT-MHA-CRF模型则是在BERT-CRF模型 的基础上加入了MHA，MHA能够关注不同部分的信息， 增强模型对复杂关系的建模能力。将本文提出的BERTBiLSTM-MHA-CRF模型与引入的两个模型以及基线 模型进行对比，评估BERT-BiLSTM-MHA-CRF模型中 各个组件的贡献，并对更换了词嵌入模型的ALBERTBiLSTM-CRF[26]模型和Word2vec-BiLSTM-CRF[27]模型进 行实验，探索不同词嵌入方法对模型性能的影响。更 换的ALBERT是BERT的轻量化版本，Word2vec是一 种经典的词嵌入模型。命名实体识别实验模型对比结 果如表5所示。\n\n表 5 命名实体识别实验模型对比结果\n\n| 模型                  | Precision   | Recall   | F1 值   |\n|---------------------|-------------|----------|--------|\n| BERT-BiLSTM-MHA-CRF | 84.52%      | 89.29%   | 86.84% |\n| BERT-BiLSTM-CRF     | 82.55%      | 86.49%   | 84.48% |\n| BERT-CRF            | 71.68%      | 82.01%   | 76.50% |\n| BERT-MHA-CRF        | 75.28%      | 81.35%   | 78.19% |\n| ALBERT-BiLSTM-CRF   | 84.13%      | 83.53%   | 83.83% |\n| Word2vec-BiLSTM-CRF | 79.05%      | 87.83%   | 83.21% |\n\n从表5可以看出，基础的BERT-CRF模型在实验 中的表现最差，其精确率和F1值都是最低的，F1值仅 为76.50%。这表明，仅依赖BERT和CRF的组合在实 体识别任务中效果有限，因为BERT模型缺乏对长文 本的建模能力，特别是对于长距离依赖的捕捉，CRF 虽然能够对标签序列进行全局约束，但是没有进一步 增强上下文信息的能力。BERT-BiLSTM-CRF模型在其 基础上增加了BiLSTM，BiLSTM能够有效补充BERT 在上下文建模中的不足，使得模型能够更好的学习上 下文的信息，对前后文的依赖关系进行建模，从而提 升实体识别效果，精确率和F1值分别提升了7.37%和 6.71%。\n\n与BERT-CRF模型相比，增加了MHA的BERT- MHA-CRF模型在F1值上提升了1.69%，这说明MHA 能够有效捕捉文本中的重要局部信息。通过多个注意 力头并行地关注不同部分的信息，使得模型在复杂文 本中的实体识别能力得以增强。",
+      "child_ids": [
+        "基于本体的网络安全知识图谱构建方法:p0010:s0003",
+        "基于本体的网络安全知识图谱构建方法:p0010:s0004"
+      ],
+      "page_start": 10,
+      "page_end": 10,
+      "section": "5）实验结果",
+      "metadata": {
+        "chunker": "page",
+        "chunker_version": 10,
+        "section_path": "5）实验结果",
+        "section_level": 1,
+        "child_count": 2
+      }
+    },
+    {
+      "parentId": "基于本体的网络安全知识图谱构建方法:par:p0012:s0004",
       "paperId": "基于本体的网络安全知识图谱构建方法",
       "parent_index": 4,
       "content": "## 5）实验结果\n\n为了验证本文提出的BERT-SA-CNN模型的关系抽 取效果，采用不同模型在同一数据集上进行实验，实 验中设置BERT-CNN[30]模型作为基线模型，该模型结 合了BERT的词嵌入和CNN，为关系抽取任务提供基 础的性能参考，在该模型基础上，更换不同的模块， 引入了BERT-FN[31]模型和BERT-SA-FN模型，这两种 模型分别代表了不同的模块设计和网络架构，作为对 照组进行比较，以验证所提出模型有效性。BERT-FN 模型是将BERT-CNN模型中的CNN更换成全连接网络，\n\n全连接网络是一种将前一层的所有神经元连接到当前 层每个神经元的结构。BERT-SA-FN模型在更换成全连 接网络的同时，增加了SA，可以增强模型对长距离依 赖关系的捕捉能力。关系抽取实验模型对比结果如表8 所示。\n\n表 8 关系抽取实验模型对比结果\n\n| 模型          | Precision   | Recall   | F1 值   |\n|-------------|-------------|----------|--------|\n| BERT-SA-CNN | 86.27%      | 86.14%   | 86.20% |\n| BERT-CNN    | 83.91%      | 84.19%   | 84.05% |\n| BERT-FN     | 81.70%      | 85.34%   | 83.48% |\n| BERT-SA-FN  | 83.85%      | 85.07%   | 84.46% |\n\n如表8所示，BERT-FN模型的精确率和F1值都最低， 精确率为81.70%，F1值为86.20%。这表明该模型在关 系抽取任务中的效果有限。这是因为全连接网络中本 身在捕捉特征时存在局限性，使得模型在处理复杂的 关系抽取任务时不能全面考虑文本的语义结构和细节。 与其相比，BERT-CNN模型通过将全连接网络更换为 CNN，提高了模型性能。CNN能够有效减少模型的参 数数量和计算复杂度，同时通过卷积操作在不同的窗 口大小下对输入的词向量进行过滤和压缩，增强了特 征提取能力，使得模型的F1值提升了0.57%。这一提 升显示了CNN在处理文本数据时的优势，尤其在提取 局部特征方面更具有优势。\n\nBERT-SA-FN模型则是在BERT-FN模型的基础上 增加了SA，精确率和F1值分别提升了2.15%和0.98%， 这是因为SA能够在全局范围内动态地调整不同输入特 征的权重，并且通过计算输入序列中各个位置的关联 度来有效捕捉远距离的依赖关系，从而提升了模型对 复杂数据的理解和处理能力，证明了SA在增强模型性 能方面的有效性。\n\n本文提出的模型BERT-SA-CNN的精确率、召回率 和F1值都最高，分别为86.27%、86.14%和86.20%。这 是因为该模型融合了BERT的词嵌入提供了丰富的语 义信息和上下文知识，同时利用SA增强对文本的远距 离依赖的捕捉能力以及使用CNN对局部特征进行有效 提取。这种融合方式使得BERT-SA-CNN模型能够更好\n\n地理解和处理复杂的文本数据，从而在关系抽取任务 中取得了最优的效果，同时通过精确识别实体间的关 系，促进了知识图谱中关系部分的构建，为智能化检 索任务提供了更加精准的关系信息支持。\n\n本文针对上述的4种模型对管理、拥有、暴露、 使用和属于5种关系类别上的精确率、召回率和F1值 进行详细的统计分析，结果分别如图10~图12所示。 通过对每种关系类别的性能进行评估，能够全面了解 不同模型在处理特定关系类型时的表现差异。\n\n图10 5 种关系类型的精确率对比结果\n\n图11 5 种关系类型的召回率对比结果\n\n100%\n\n图 12 5 种关系类型的 F1 值对比结果",
       "child_ids": [
-        "基于本体的网络安全知识图谱构建方法:p0012:s0005",
-        "基于本体的网络安全知识图谱构建方法:p0012:s0006"
+        "基于本体的网络安全知识图谱构建方法:p0012:s0004",
+        "基于本体的网络安全知识图谱构建方法:p0012:s0005"
       ],
       "page_start": 12,
       "page_end": 13,
       "section": "5）实验结果",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 9,
+        "chunker_version": 10,
         "section_path": "5）实验结果",
         "section_level": 1,
         "child_count": 2

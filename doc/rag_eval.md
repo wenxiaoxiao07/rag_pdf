@@ -48,8 +48,8 @@ gold histogram={1:23, 2:13, 3:9, 4:4, 5:2, 6:1}
 multi_chunk=29 max_gold_size=6
 page mismatches=q006,q013,q034
 negative sentinels={N/A:5, N/A（该文未涉及）:3}
-index=538 chunks / 132 parents / 10 papers / dim 1024 / chunker v9 / index_version=4
-（源 547，排除 9）
+index=419 chunks / 84 parents / 10 papers / dim 1024 / chunker v10 / index_version=5
+（源 428，排除 9）
 ```
 
 ## 4. 指标
@@ -142,6 +142,9 @@ eval/rag_results/<run>/
 > 2026-11-19 v9：保持子块边界不变，增加 132 个父块、`parent_chunk_id` 和 keywords；
 > 索引升级到 `index_version=4`。检索指标与 v8 一致（子块未变），新增
 > `parent_hit@k` / `parent_recall@k` 用于观察父子块覆盖。
+> 2026-11-20 v10：token 感知切分 + 表格分组；源 428 chunks → 索引 419 子块、
+> 84 父块，`index_version=5`。别名从 v9 迁移到 v10；评测改用
+> `rag/eval_aliases.json` 的 v10 映射。
 
 更新 baseline：
 
@@ -154,8 +157,8 @@ python eval/run_rag_eval.py --all --provider local \
 
 ## 7. 限制
 
-- 已做 chunk_type 标注、前置元数据/文末/纯图片过滤、父子块和关键词 metadata；
-  尚未做 reranker、BM25、表格摘要、prompt 优化；noise 标签是启发式。
+- 已做 chunk_type 标注、前置过滤、父子块、关键词 metadata、BM25+RRF、reranker
+  和 v10 token 切分；尚未做表格摘要、prompt 优化；noise 标签是启发式。
 - 生成指标不是严格事实核查；reference F1 只是粗略重叠。
 - 负例中 3 条指向真实论文，单独做拒答诊断，不进入 recall 分母。
 - 1.7B 生成质量有限，baseline 只用于建立对比起点。

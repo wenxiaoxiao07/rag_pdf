@@ -41,8 +41,8 @@ HASH_DIM = int(os.environ.get("RAG_HASH_DIM", "512"))
 # ---- 检索 ----
 # vector：只看 embedding；bm25：只看关键词；hybrid：两路召回 + RRF。
 RETRIEVAL_MODE = os.environ.get("RAG_RETRIEVAL_MODE", "vector")
-# v9 60 条评测上，candidate_k=20 / bm25_weight=0.05 在不损失 MRR 的前提下
-# 修复 q029@5 和 q027@10；默认仍保持 vector，避免未验证行为变化。
+# v9/v10 60 条评测上，candidate_k=20 / bm25_weight=0.05 作为保守混合配置；
+# 默认仍保持 vector，避免未验证行为变化。
 RETRIEVAL_CANDIDATE_K = int(os.environ.get("RAG_RETRIEVAL_CANDIDATE_K", "20"))
 RRF_K = int(os.environ.get("RAG_RRF_K", "60"))
 BM25_WEIGHT = float(os.environ.get("RAG_BM25_WEIGHT", "0.05"))

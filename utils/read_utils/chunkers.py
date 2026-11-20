@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import unicodedata
 from abc import ABC, abstractmethod
@@ -16,7 +17,8 @@ JsonObject = dict[str, Any]
 
 # chunk.json 的结构版本。改了切分/清洗规则就加一，旧缓存会自动重建。
 # v9：在 v8 子块之上增加 parent 分组和 parent_chunk_id，子块边界保持不变。
-CHUNKER_VERSION = 9
+# v10：子块改为 token 感知切分（300–600 token，硬上限 800），表格按行分组。
+CHUNKER_VERSION = 10
 
 # 块类型：默认检索只应使用 body；其余类型由索引/检索层按策略过滤或降权。
 CHUNK_TYPES = (
@@ -29,6 +31,41 @@ CHUNK_TYPES = (
     "image",
     "back_matter",
 )
+
+_TOKENIZER = None
+_TOKENIZER_LOADED = False
+_DEFAULT_TOKENIZER = (
+    "/home/user/data/2025/wen/Pre_Models/Qwen3-Embedding-0.6B"
+)
+
+
+def _get_tokenizer():
+    """惰性加载 Qwen tokenizer；不可用时退回字符近似计数。"""
+
+    global _TOKENIZER, _TOKENIZER_LOADED
+    if _TOKENIZER_LOADED:
+        return _TOKENIZER
+    _TOKENIZER_LOADED = True
+    path = os.environ.get("RAG_TOKENIZER_MODEL") or os.environ.get("RAG_EMBEDDING_MODEL")
+    try:
+        from transformers import AutoTokenizer
+
+        _TOKENIZER = AutoTokenizer.from_pretrained(
+            path or _DEFAULT_TOKENIZER,
+            local_files_only=True,
+        )
+    except Exception:  # noqa: BLE001 - 没有 tokenizer 时用近似值继续
+        _TOKENIZER = None
+    return _TOKENIZER
+
+
+def count_tokens(text: str) -> int:
+    """用 Qwen tokenizer 计数；不可用时按“英文词 + CJK 字符”近似。"""
+
+    tokenizer = _get_tokenizer()
+    if tokenizer is not None:
+        return len(tokenizer(str(text or ""), add_special_tokens=False)["input_ids"])
+    return len(re.findall(r"[A-Za-z0-9_]+|[^\sA-Za-z0-9_]", str(text or "")))
 
 
 def count_headings(markdown: str) -> int:
@@ -148,10 +185,20 @@ class PageChunker(BaseChunker):
     """
 
     name = "page"
+    # 保留字符常量作为 tokenizer 不可用时的兜底。
     max_chunk_characters = 1200
     min_chunk_characters = 200
+    # v10 token 目标：子块 300–600，合并上限 800；父块 800–1200。
+    min_chunk_tokens = 300
+    max_chunk_tokens = 600
+    # 合并只允许到 600，避免把 500+400 的相邻块并成 900 token 的大块。
+    merge_max_tokens = 600
+    hard_max_tokens = 800
+    parent_max_tokens = 1200
     # 父块只用于回填上下文，不参与 embedding；上限刻意比子块大。
     parent_max_characters = 3200
+    # 默认不加 overlap；父块回填已经覆盖大量边界场景。
+    overlap_tokens = int(os.environ.get("RAG_CHUNK_OVERLAP_TOKENS", "0"))
 
     def chunk(self, paper: PaperDocument, markdown: str) -> list[TextChunk]:
         """按 `<!-- page: N -->` 标记切分正文，并维护跨页的标题栈。"""
@@ -178,7 +225,12 @@ class PageChunker(BaseChunker):
                 section_path = " > ".join(title for _, title in section_stack)
                 section = nearest or (f"page_{page_number}" if page_number is not None else "正文")
                 section_level = section_stack[-1][0] if section_stack else 0
-                for segment in _split_long_content(block, self.max_chunk_characters):
+                for segment in _split_content_by_tokens(
+                    block,
+                    max_tokens=self.max_chunk_tokens,
+                    token_counter=count_tokens,
+                    overlap_tokens=self.overlap_tokens,
+                ):
                     chunks.append(
                         TextChunk(
                             chunk_id="",
@@ -201,6 +253,9 @@ class PageChunker(BaseChunker):
             chunks,
             min_characters=self.min_chunk_characters,
             max_characters=self.max_chunk_characters,
+            min_tokens=self.min_chunk_tokens,
+            max_tokens=self.merge_max_tokens,
+            token_counter=count_tokens,
         )
         # 先按原始内容打标签，再清理混入的图片占位/重复标题/前置行；
         # 这样“标题+摘要+收稿日期”这类混合块仍能保留正确的主类型。
@@ -345,21 +400,35 @@ def _merge_small_chunks(
     *,
     min_characters: int,
     max_characters: int,
+    min_tokens: int = 0,
+    max_tokens: int = 0,
+    token_counter=None,
 ) -> list[TextChunk]:
-    """合并同一章节内过短的相邻块，避免 15 字的表格碎片。"""
+    """合并同一章节内过短的相邻块。
+
+    v10 传 token_counter 时按 token 判断；否则保持旧的字符逻辑，方便单测。
+    """
+
+    use_tokens = token_counter is not None and max_tokens > 0
+    min_size = min_tokens if use_tokens else min_characters
+    max_size = max_tokens if use_tokens else max_characters
+
+    def size(text: str) -> int:
+        return token_counter(text) if use_tokens else len(text)
 
     merged: list[TextChunk] = []
     for chunk in chunks:
         if merged:
             previous = merged[-1]
-            combined_length = len(previous.content) + len(chunk.content) + 2
+            combined = previous.content.rstrip() + "\n\n" + chunk.content.lstrip()
+            combined_size = size(combined)
             # 页尾只有标题、正文在下一页：即使章节不同，也把标题并进下一块。
             if (
                 _is_heading_only(previous.content)
-                and len(previous.content) < min_characters
-                and combined_length <= max_characters
+                and size(previous.content) < min_size
+                and combined_size <= max_size
             ):
-                previous.content = previous.content.rstrip() + "\n\n" + chunk.content.lstrip()
+                previous.content = combined
                 previous.section = chunk.section
                 previous.metadata["section_path"] = chunk.metadata.get(
                     "section_path", previous.metadata.get("section_path", "")
@@ -377,10 +446,10 @@ def _merge_small_chunks(
             )
             if (
                 same_section
-                and (len(previous.content) < min_characters or len(chunk.content) < min_characters)
-                and combined_length <= max_characters
+                and (size(previous.content) < min_size or size(chunk.content) < min_size)
+                and combined_size <= max_size
             ):
-                previous.content = previous.content.rstrip() + "\n\n" + chunk.content.lstrip()
+                previous.content = combined
                 if chunk.page_end is not None:
                     previous.page_end = chunk.page_end
                 continue
@@ -440,7 +509,12 @@ def build_chunks_file(
     body_markdown = preprocess_markdown_body(markdown)
     chunks = resolved_chunker.chunk(paper, body_markdown)
     paper_id = str(paper.paperId or paper.id)
-    parents = _build_parents(chunks, paper_id)
+    parents = _build_parents(
+        chunks,
+        paper_id,
+        max_tokens=PageChunker.parent_max_tokens,
+        token_counter=count_tokens,
+    )
     payload: JsonObject = {
         "paperId": paper_id,
         "chunker": resolved_chunker.name,
@@ -489,7 +563,14 @@ def _cache_is_valid(payload: JsonObject | None, markdown_sha256: str) -> bool:
         # 纯图片块清理后内容为空；它是索引层要排除的审计块，不算非法缓存。
         if metadata.get("chunk_type") == "image" and not content:
             return True
-        return 0 < len(content) <= PageChunker.max_chunk_characters
+        if not content:
+            return False
+        limit = (
+            PageChunker.hard_max_tokens * 2
+            if metadata.get("chunk_type") == "table"
+            else PageChunker.hard_max_tokens
+        )
+        return count_tokens(content) <= limit
 
     return all(_valid(item) for item in raw_chunks)
 
@@ -536,6 +617,157 @@ def _split_long_content(content: str, max_characters: int) -> list[str]:
             segments.append(segment)
         start = end
     return segments
+
+
+def _find_table_region(content: str) -> tuple[int, int] | None:
+    """返回 Markdown 表格起止行号；没有至少 3 行管道时返回 None。"""
+
+    lines = content.splitlines()
+    start = next(
+        (index for index, line in enumerate(lines) if line.lstrip().startswith("|")),
+        None,
+    )
+    if start is None:
+        return None
+    end = start
+    while end < len(lines) and lines[end].lstrip().startswith("|"):
+        end += 1
+    return (start, end) if end - start >= 3 else None
+
+
+_TABLE_CAPTION_LINE = re.compile(
+    r"^\s*(?:表|table)\s*[0-9０-９一二三四五六七八九十]",
+    re.I,
+)
+
+
+def _split_table_text(
+    text: str,
+    *,
+    max_tokens: int,
+    token_counter,
+) -> list[str]:
+    """把表格按行分组，并在每组重复表标题和表头。"""
+
+    text = text.strip()
+    if not text:
+        return []
+    if token_counter(text) <= max_tokens:
+        return [text]
+    lines = text.splitlines()
+    table_start = next(
+        (index for index, line in enumerate(lines) if line.lstrip().startswith("|")),
+        None,
+    )
+    if table_start is None:
+        return [text]
+    caption = "\n".join(lines[:table_start]).strip()
+    table_lines = lines[table_start:]
+    if len(table_lines) < 3:
+        return [text]
+    prefix = "\n".join(part for part in (caption, "\n".join(table_lines[:2])) if part)
+    rows = table_lines[2:]
+    if not rows:
+        return [text]
+
+    chunks: list[str] = []
+    current_rows: list[str] = []
+    for row in rows:
+        candidate_rows = current_rows + [row]
+        candidate = prefix + "\n" + "\n".join(candidate_rows)
+        if current_rows and token_counter(candidate) > max_tokens:
+            chunks.append((prefix + "\n" + "\n".join(current_rows)).strip())
+            current_rows = [row]
+        else:
+            current_rows = candidate_rows
+    if current_rows:
+        chunks.append((prefix + "\n" + "\n".join(current_rows)).strip())
+    return [chunk for chunk in chunks if chunk]
+
+
+def _split_text_by_tokens(
+    text: str,
+    *,
+    max_tokens: int,
+    token_counter,
+    overlap_tokens: int = 0,
+) -> list[str]:
+    """不含表格的普通文本：semchunk 优先，失败退回字符切分。"""
+
+    text = text.strip()
+    if not text:
+        return []
+    if token_counter(text) <= max_tokens:
+        return [text]
+    try:
+        import semchunk
+
+        chunks = semchunk.chunk(
+            text,
+            chunk_size=max_tokens,
+            token_counter=token_counter,
+            overlap=overlap_tokens or None,
+            memoize=False,
+        )
+        cleaned = [str(chunk).strip() for chunk in chunks if str(chunk).strip()]
+        if cleaned:
+            return cleaned
+    except Exception:  # noqa: BLE001 - semchunk 不可用时退回字符切分
+        pass
+    return _split_long_content(text, max_characters=max_tokens * 4)
+
+
+def _split_content_by_tokens(
+    content: str,
+    *,
+    max_tokens: int,
+    token_counter,
+    overlap_tokens: int = 0,
+) -> list[str]:
+    """按 token 上限切分；表格单独按行分组，避免 semchunk 产生重叠块。"""
+
+    text = str(content or "").strip()
+    if not text:
+        return []
+    region = _find_table_region(text)
+    if region is None:
+        return _split_text_by_tokens(
+            text,
+            max_tokens=max_tokens,
+            token_counter=token_counter,
+            overlap_tokens=overlap_tokens,
+        )
+
+    lines = text.splitlines()
+    start, end = region
+    # 把紧贴表格的“表 1 …”标题一起带进表格块，避免表头失去语义。
+    look = start - 1
+    while look >= 0 and not lines[look].strip():
+        look -= 1
+    if look >= 0 and _TABLE_CAPTION_LINE.match(lines[look]):
+        start = look
+    before = "\n".join(lines[:start]).strip()
+    table = "\n".join(lines[start:end]).strip()
+    after = "\n".join(lines[end:]).strip()
+    chunks: list[str] = []
+    chunks.extend(
+        _split_text_by_tokens(
+            before,
+            max_tokens=max_tokens,
+            token_counter=token_counter,
+            overlap_tokens=overlap_tokens,
+        )
+    )
+    chunks.extend(_split_table_text(table, max_tokens=max_tokens, token_counter=token_counter))
+    chunks.extend(
+        _split_text_by_tokens(
+            after,
+            max_tokens=max_tokens,
+            token_counter=token_counter,
+            overlap_tokens=overlap_tokens,
+        )
+    )
+    return [chunk for chunk in chunks if chunk]
 
 
 def load_chunks_file(chunks_path: Path) -> list[TextChunk]:
@@ -1202,25 +1434,33 @@ def _build_parents(
     paper_id: str,
     *,
     max_characters: int = PageChunker.parent_max_characters,
+    max_tokens: int = 0,
+    token_counter=None,
 ) -> list[ParentChunk]:
     """把同一章节内相邻的子块合并成父块。
 
-    v9 不改 v8 的子块边界，只增加父子关系，因此旧索引的 chunkId/content 可以
-    原样复用 embedding；父块不参与向量检索。
+    父块逻辑从 v9 开始；v10 子块边界变化，但父块仍只用于上下文回填，
+    不参与向量检索。
     """
+
+    use_tokens = token_counter is not None and max_tokens > 0
+    max_size = max_tokens if use_tokens else max_characters
+
+    def size(text: str) -> int:
+        return token_counter(text) if use_tokens else len(text)
 
     groups: list[list[TextChunk]] = []
     current: list[TextChunk] = []
     current_key: tuple[str, str] | None = None
-    current_chars = 0
+    current_size = 0
 
     def flush() -> None:
-        nonlocal current, current_key, current_chars
+        nonlocal current, current_key, current_size
         if current:
             groups.append(current)
         current = []
         current_key = None
-        current_chars = 0
+        current_size = 0
 
     for chunk in chunks:
         chunk_type = str(chunk.metadata.get("chunk_type") or "body")
@@ -1230,11 +1470,11 @@ def _build_parents(
         key = (chunk.paperId, str(chunk.metadata.get("section_path") or chunk.section or ""))
         if current and key != current_key:
             flush()
-        if current and current_chars + len(chunk.content) + 2 > max_characters:
+        if current and current_size + size(chunk.content) + 2 > max_size:
             flush()
         current.append(chunk)
         current_key = key
-        current_chars += len(chunk.content) + 2
+        current_size += size(chunk.content) + 2
     flush()
 
     parents: list[ParentChunk] = []

@@ -123,6 +123,8 @@ RAG_LLM_MODEL=Qwen3-8B \
 uvicorn server.main:app --host 127.0.0.1 --port 8001
 
 # 启用混合检索 + 重排（可选；默认 vector）
+# 注意：v10 子块 300–600 token，bge-reranker-base 的 512 上限会截断，
+# 当前 v10 默认不建议开启 rerank。
 RAG_RETRIEVAL_MODE=hybrid \
 RAG_RETRIEVAL_CANDIDATE_K=20 \
 RAG_BM25_WEIGHT=0.05 \

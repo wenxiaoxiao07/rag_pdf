@@ -11,11 +11,12 @@
   },
   "chunk": {
     "file": "data/paper_cache/一种基于多智能体架构的自动化渗透测试系统/chunk.json",
-    "count": 38,
-    "avg_chars": 578.0,
-    "max_chars": 1200,
+    "count": 37,
+    "avg_chars": 601.6,
+    "max_chars": 2556,
     "headings": 29,
-    "seconds": 0.0
+    "seconds": 0.0,
+    "parents": 6
   },
   "warnings": []
 }

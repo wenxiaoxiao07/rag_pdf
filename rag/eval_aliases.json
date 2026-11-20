@@ -3,7 +3,10 @@
   "source_file": "rag/eval_queries.jsonl",
   "source_sha256": "a51e8abd5e6fe0cbf2cefc18c7ebf613ddbcd82049d1f8434d32cb32911d6431",
   "id_scheme": "q{line:03d}",
-  "negative_sentinels": ["N/A", "N/A（该文未涉及）"],
+  "negative_sentinels": [
+    "N/A",
+    "N/A（该文未涉及）"
+  ],
   "section_aliases": {
     "q006": {
       "query_sha256": "3b1a42bb5eb3c5b847539b1309d2c5a3fc0c5c65457164239217a814954bc896",
@@ -13,21 +16,24 @@
         "大语言模型驱动的网络渗透测试智能体综述:p0013:s0002",
         "大语言模型驱动的网络渗透测试智能体综述:p0013:s0003"
       ],
-      "reason": "6.1.6 正文 + 表4 评估场景行；查询问的是对比表"
+      "reason": "6.1.6 正文 + 表4 评估场景行；查询问的是对比表",
+      "migrated_from_v9": true
     },
     "q014": {
       "query_sha256": "764d754c912e6949c9777b56be3ea25e0a623cf21df429f361c76b5f98790e98",
       "chunk_ids": [
-        "基于AI的智能化渗透测试技术研究:p0003:s0001"
+        "基于AI的智能化渗透测试技术研究:p0002"
       ],
-      "reason": "2.1.1 标题和正文被并入 section=2.1 智能化资产识别；SDAE 正文在 p0003:s0001"
+      "reason": "2.1.1 标题和正文被并入 section=2.1 智能化资产识别；SDAE 正文在 p0003:s0001",
+      "migrated_from_v9": true
     },
     "q026": {
       "query_sha256": "1c0b75e60564f88e169c009391306479c2674aca6ad5d200d4ee656248200521",
       "chunk_ids": [
         "融合异构图网络与大语言模型推理的恶意域名检测方法_王闪闪:p0007:s0002"
       ],
-      "reason": "OCR 将 3.3 标题识别为 ＨＧＡＴèＬＬＭ；指标在 p0007:s0002"
+      "reason": "OCR 将 3.3 标题识别为 ＨＧＡＴèＬＬＭ；指标在 p0007:s0002",
+      "migrated_from_v9": true
     },
     "q047": {
       "query_sha256": "b6dc8a6db8139a5d2af3d6498a666c90dff406d0fe584a5de521734e9d9b7d7f",
@@ -36,25 +42,35 @@
         "基于本体的网络安全知识图谱构建方法:p0010:s0003",
         "基于本体的网络安全知识图谱构建方法:p0010:s0004"
       ],
-      "reason": "3.1.1 标题/数据集信息在 p0009:s0001；指标表在 p0010:s0003；相对提升在 p0010:s0004"
+      "reason": "3.1.1 标题/数据集信息在 p0009:s0001；指标表在 p0010:s0003；相对提升在 p0010:s0004",
+      "migrated_from_v9": true
     }
   },
   "page_notes": {
     "q006": {
       "expected_page": 13,
-      "gold_chunk_pages": [12, 13],
+      "gold_chunk_pages": [
+        12,
+        13
+      ],
       "status": "secondary_mismatch",
       "note": "6.1.6 正文在 p12，答案所引用表 4 在 p13；page 仅作辅助"
     },
     "q013": {
       "expected_page": 2,
-      "gold_chunk_pages": [1],
+      "gold_chunk_pages": [
+        1
+      ],
       "status": "secondary_mismatch",
       "note": "section 2 的导语块起始于 p1；page 仅作辅助"
     },
     "q034": {
       "expected_page": 11,
-      "gold_chunk_pages": [12, 13, 14],
+      "gold_chunk_pages": [
+        12,
+        13,
+        14
+      ],
       "status": "secondary_mismatch",
       "note": "3.2 Baselines 跨 p12-p14；page 仅作辅助"
     }

@@ -339,7 +339,7 @@ def main(argv: list[str] | None = None) -> int:
         chunk_type_counts[chunk_type] = chunk_type_counts.get(chunk_type, 0) + 1
 
     manifest = {
-        "index_version": 4,
+        "index_version": 5,
         "created_at": datetime.now().astimezone().isoformat(timespec="seconds"),
         "backend": args.backend,
         "model": getattr(embedder, "model_path", args.model),

@@ -11,11 +11,12 @@
   },
   "chunk": {
     "file": "data/paper_cache/人工智能大模型安全机理研究/chunk.json",
-    "count": 26,
-    "avg_chars": 408.5,
-    "max_chars": 1183,
+    "count": 25,
+    "avg_chars": 424.9,
+    "max_chars": 1846,
     "headings": 26,
-    "seconds": 0.0
+    "seconds": 0.0,
+    "parents": 1
   },
   "warnings": []
 }

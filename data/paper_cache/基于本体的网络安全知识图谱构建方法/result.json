@@ -11,11 +11,12 @@
   },
   "chunk": {
     "file": "data/paper_cache/基于本体的网络安全知识图谱构建方法/chunk.json",
-    "count": 43,
-    "avg_chars": 520.0,
-    "max_chars": 1200,
+    "count": 42,
+    "avg_chars": 532.4,
+    "max_chars": 1287,
     "headings": 40,
-    "seconds": 0.0
+    "seconds": 0.0,
+    "parents": 5
   },
   "warnings": []
 }

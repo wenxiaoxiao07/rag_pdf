@@ -19,6 +19,10 @@ from utils.read_utils.chunkers import (  # noqa: E402
     TextChunk,
     _clean_chunk_content,
     _dedupe_leading_headings,
+    _find_table_region,
+    _merge_small_chunks,
+    _split_content_by_tokens,
+    _split_table_text,
     _strip_front_matter_lines,
     classify_chunk,
 )
@@ -143,6 +147,46 @@ class CleanupTest(unittest.TestCase):
         )
         _clean_chunk_content([chunk])
         self.assertEqual(chunk.content, "")
+
+
+class V10ChunkingTest(unittest.TestCase):
+    def _table(self) -> str:
+        rows = "\n".join(f"| r{i} | value-{i} |" for i in range(12))
+        return "| name | value |\n|---|---|\n" + rows
+
+    def test_table_region(self) -> None:
+        text = "表 1 示例\n\n" + self._table() + "\n\n表后说明"
+        region = _find_table_region(text)
+        self.assertIsNotNone(region)
+        start, end = region
+        self.assertGreaterEqual(end - start, 3)
+
+    def test_table_split_repeats_header(self) -> None:
+        chunks = _split_table_text(self._table(), max_tokens=45, token_counter=len)
+        self.assertGreater(len(chunks), 1)
+        for chunk in chunks:
+            self.assertTrue(chunk.startswith("| name | value |\n|---|---|"))
+
+    def test_table_prefix_is_not_repeated(self) -> None:
+        text = "前缀说明\n\n" + self._table() + "\n\n后缀说明"
+        chunks = _split_content_by_tokens(text, max_tokens=45, token_counter=len)
+        self.assertEqual(sum("前缀说明" in chunk for chunk in chunks), 1)
+        self.assertEqual(sum("后缀说明" in chunk for chunk in chunks), 1)
+
+    def test_merge_small_chunks_uses_tokens(self) -> None:
+        chunks = [
+            TextChunk("p:p1", "p", 0, "a" * 100, section="1", metadata={"section_path": "1"}),
+            TextChunk("p:p2", "p", 1, "b" * 100, section="1", metadata={"section_path": "1"}),
+        ]
+        merged = _merge_small_chunks(
+            chunks,
+            min_characters=200,
+            max_characters=1200,
+            min_tokens=150,
+            max_tokens=300,
+            token_counter=len,
+        )
+        self.assertEqual(len(merged), 1)
 
 
 if __name__ == "__main__":

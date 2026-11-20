@@ -11,11 +11,12 @@
   },
   "chunk": {
     "file": "data/paper_cache/LLMs作黑客_自主Linux特权升级攻击/chunk.json",
-    "count": 178,
-    "avg_chars": 807.9,
-    "max_chars": 1199,
+    "count": 94,
+    "avg_chars": 1558.8,
+    "max_chars": 4619,
     "headings": 61,
-    "seconds": 0.0
+    "seconds": 0.0,
+    "parents": 23
   },
   "warnings": []
 }
