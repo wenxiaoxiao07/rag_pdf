@@ -17,6 +17,7 @@ PDF → paper.md（带页码标记）→ chunk.json → 向量索引
 | 索引与检索 | `rag/` | embedding、索引构建、检索、答案、评测核心 | server |
 | 评测入口 | `eval/` | 解析质量评测 + RAG 评测 CLI/测试 | 正式数据集产物 |
 | 后端 | `server/` | 会话/命令/任务/事件/API/SSE | 除 `adapters/rag_unit.py` 外不 import rag |
+| 前端 | `web/` | Next.js + TypeScript：会话/消息流/sources/SSE | 只调用 `server/` API |
 | 归档 | `archive/` | 当前链路未使用的旧模块 | 主链路 |
 
 关键约定：
@@ -62,6 +63,12 @@ server/
 ├── api/                  routes / schemas / security
 ├── main.py               create_app + uvicorn 入口
 └── tests/                FakeAnswerUnit 驱动的 API 测试
+
+web/
+├── app/                  Next.js App Router（页面 + 全局样式）
+├── hooks/                useChatSession（snapshot + SSE）
+├── lib/                  API client + TypeScript 类型
+└── scripts/              本地缓存环境 + dev/build 包装
 
 archive/read_utils_extraction/   已归档的结构化抽取/核查模块（未接入主链路）
 ```

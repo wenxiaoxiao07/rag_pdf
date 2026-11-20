@@ -1,0 +1,175 @@
+"use client";
+
+import { FormEvent, useEffect, useRef, useState } from "react";
+
+import { useChatSession } from "@/hooks/useChatSession";
+
+function roleLabel(role: string) {
+  return role === "assistant" ? "助手" : "你";
+}
+
+export default function HomePage() {
+  const {
+    sessionId,
+    snapshot,
+    sources,
+    connection,
+    error,
+    loading,
+    busy,
+    activeRun,
+    send,
+    cancel,
+    newSession,
+  } = useChatSession();
+  const [question, setQuestion] = useState("");
+  const bottomRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [snapshot?.messages.length, busy]);
+
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const value = question.trim();
+    if (!value || busy) {
+      return;
+    }
+    setQuestion("");
+    await send(value);
+  }
+
+  return (
+    <main className="shell">
+      <header className="topbar">
+        <div>
+          <h1>RAG PDF Cloud</h1>
+          <p className="subtitle">论文知识库检索与问答</p>
+        </div>
+        <div className="topbar-actions">
+          <span className={`connection ${connection}`}>
+            {connection === "open"
+              ? "已连接"
+              : connection === "error"
+                ? "重连中"
+                : "连接中"}
+          </span>
+          <button className="ghost" onClick={() => void newSession()}>
+            新建会话
+          </button>
+        </div>
+      </header>
+
+      <div className="workspace">
+        <section className="chat-panel">
+          <div className="chat-scroll">
+            {loading && !snapshot ? (
+              <p className="muted">正在加载会话…</p>
+            ) : null}
+            {!loading && snapshot && snapshot.messages.length === 0 ? (
+              <div className="empty">
+                <h2>开始提问</h2>
+                <p>
+                  例如：多智能体系统有哪些安全防护技术？V10 会检索子块并回填父块上下文。
+                </p>
+              </div>
+            ) : null}
+
+            {snapshot?.messages.map((message) => (
+              <article
+                key={message.id}
+                className={`message ${message.role}`}
+              >
+                <div className="message-role">{roleLabel(message.role)}</div>
+                <div className="message-content">{message.content}</div>
+              </article>
+            ))}
+
+            {busy ? (
+              <div className="thinking">
+                <span className="dot" />
+                <span className="dot" />
+                <span className="dot" />
+                <span>{activeRun ? `运行中 · ${activeRun.status}` : "提交中"}</span>
+              </div>
+            ) : null}
+            <div ref={bottomRef} />
+          </div>
+
+          {error ? (
+            <div className="error-banner" role="alert">
+              {error}
+            </div>
+          ) : null}
+
+          <form className="composer" onSubmit={onSubmit}>
+            <textarea
+              value={question}
+              onChange={(event) => setQuestion(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" && !event.shiftKey) {
+                  event.preventDefault();
+                  event.currentTarget.form?.requestSubmit();
+                }
+              }}
+              placeholder="输入问题，Enter 发送，Shift+Enter 换行"
+              rows={3}
+              disabled={loading}
+            />
+            <div className="composer-actions">
+              <span className="session-id">
+                {sessionId ? `会话 ${sessionId.slice(0, 8)}` : "未建立会话"}
+              </span>
+              <div className="buttons">
+                {busy ? (
+                  <button type="button" className="danger" onClick={() => void cancel()}>
+                    取消
+                  </button>
+                ) : null}
+                <button type="submit" disabled={busy || !question.trim()}>
+                  发送
+                </button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <aside className="sources-panel">
+          <div className="panel-header">
+            <h2>来源</h2>
+            <span className="muted">{sources.length} 个片段</span>
+          </div>
+          {sources.length === 0 ? (
+            <p className="muted">检索完成后会在这里显示 sources。</p>
+          ) : (
+            <div className="source-list">
+              {sources.map((source, index) => (
+                <article className="source-card" key={`${source.chunkId}-${index}`}>
+                  <div className="source-title">
+                    <span className="rank">{index + 1}</span>
+                    <span>{source.title || source.chunkId}</span>
+                  </div>
+                  <div className="source-meta">
+                    {source.section_path || source.section || "-"}
+                  </div>
+                  <div className="source-meta">
+                    p{source.page_start ?? "-"}–{source.page_end ?? "-"}
+                    {typeof source.score === "number"
+                      ? ` · score ${source.score.toFixed(3)}`
+                      : ""}
+                  </div>
+                  <code>{source.chunkId}</code>
+                  {source.parent_chunk_id ? (
+                    <div className="source-parent">
+                      parent: {source.parent_chunk_id}
+                    </div>
+                  ) : null}
+                </article>
+              ))}
+            </div>
+          )}
+        </aside>
+      </div>
+    </main>
+  );
+}

@@ -11,7 +11,8 @@
   支持 paper/year/section/keyword 过滤。
 - 生成：echo / OpenAI 兼容接口 / 本地 transformers 三种 provider。
 - 后端：FastAPI + SSE + 快照，SQLite/内存队列可替换。
-- 运行时缓存/模型下载固定在项目目录内，不写 `~/.cache` 或共享 `/tmp`。
+- 前端：`web/`，Next.js + TypeScript；调用 Python 后端，不重复实现 RAG。
+- 运行时缓存/模型下载/前端依赖缓存固定在项目目录内，不写 `~/.cache` 或共享 `/tmp`。
 
 ## 当前状态
 
@@ -40,6 +41,35 @@ python -m utils.read_utils --dir data --cache data/paper_cache --prefer auto
 ```text
 original.pdf  paper.md  chunk.json  metadata.json  result.json
 ```
+
+## 前端（TypeScript）
+
+```text
+web/  Next.js + React + TypeScript
+```
+
+前端只负责会话、消息流、sources、取消和 SSE；检索/embedding/reranker/LLM 仍在
+`server/` 的 Python 后端。启动：
+
+```bash
+# 终端 1：Python 后端（默认 echo，不需要 GPU）
+uvicorn server.main:app --host 127.0.0.1 --port 8000
+
+# 终端 2：前端
+cd web
+./scripts/dev.sh
+```
+
+首次安装依赖：
+
+```bash
+cd web
+source scripts/env.sh
+npm install
+```
+
+`web/scripts/env.sh` 会把 npm/Next/Playwright 等缓存限制在 `web/` 内，
+`TMPDIR` 指向项目根目录 `.tmp/`。
 
 ## RAG 索引与查询
 

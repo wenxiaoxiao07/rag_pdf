@@ -186,7 +186,8 @@ parent_chunk_id / page_start / page_end`。父块另存 `parents.jsonl`；检索
 
 - 忽略：`.venv/`、`.hf/`、`.uvcache/`、`.pipcache/`、`.cache/`、`.tmp/`、`.python/`、
   `__pycache__/`、`*.pyc`、`eval/work/`、`eval/results/`、`*.log`、
-  `data/*.pdf`、`data/paper_cache/*/original.pdf`；
+  `data/*.pdf`、`data/paper_cache/*/original.pdf`、`web/node_modules/`、
+  `web/.next/`、`web/.npm-cache/`、`web/.pnpm-store/`、`web/*.tsbuildinfo`；
 - 追踪：代码、`doc/`、`deploy/`、`eval/*.py`、`data/*.meta.json`、`data/README.txt`、
   `data/paper_cache/*/paper.md`、`chunk.json`、`metadata.json`、`result.json`。
 
@@ -215,7 +216,29 @@ python eval/test_parser_fallback.py
 python eval/run_rag_eval.py --validate-only
 ```
 
-## 8. 权限
+## 8. 前端（TypeScript）
+
+```bash
+# 后端（默认 echo，不需要 GPU）
+uvicorn server.main:app --host 127.0.0.1 --port 8000
+
+# 前端
+cd web
+./scripts/dev.sh
+```
+
+首次安装依赖：
+
+```bash
+cd web
+source scripts/env.sh
+npm install
+```
+
+`web/.npmrc` 和 `web/scripts/env.sh` 会把 npm cache、logs、Next、Playwright、
+node-gyp 等全部限制在 `web/` 内，`TMPDIR` 指向项目根目录 `.tmp/`。
+
+## 9. 权限
 
 如果以 root 运行过，产物会变成 root 属主。切换回 `user` 前执行：
 

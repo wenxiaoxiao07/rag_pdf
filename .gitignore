@@ -45,3 +45,20 @@ Thumbs.db
 .idea/
 .vscode/
 *.swp
+
+# TypeScript / Next.js 前端：依赖、构建缓存和下载全部留在 web/ 内
+web/node_modules/
+web/.next/
+web/out/
+web/.npm-cache/
+web/.pnpm-store/
+web/.yarn-cache/
+web/.corepack/
+web/.node-gyp/
+web/.playwright/
+web/.cypress/
+web/.puppeteer/
+web/.turbo/
+web/*.tsbuildinfo
+web/.eslintcache
+web/.env.local

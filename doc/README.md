@@ -18,6 +18,7 @@
 | [rag_eval.md](rag_eval.md) | RAG 评测集、别名映射、指标定义与运行方式 |
 | [rag_eval_baseline.md](rag_eval_baseline.md) | 当前检索/生成 baseline 报告（由评测脚本生成） |
 | [backend.md](backend.md) | 前后端分离后端：API、SSE、快照、分层与测试 |
+| [../web/README.md](../web/README.md) | TypeScript / Next.js 前端：启动、SSE、sources、数据本地化 |
 | [项目优化清单.md](项目优化清单.md) | 检索质量、分块、答案质量 backlog（P0–P5） |
 | [runbook.md](runbook.md) | 环境、全量重建、sidecar 更新、验证、评测、git |
 

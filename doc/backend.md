@@ -2,6 +2,9 @@
 
 目标：把 RAG 能力包装成可测试、可替换的后端服务，web / 调度 / 执行解耦。
 
+`server/` 仍是**唯一的 Python RAG 后端**；`web/` 的 TypeScript 前端只调用这里的
+REST/SSE，不重写检索、embedding、reranker 或 LLM 编排。
+
 ## 目录与分层
 
 ```text

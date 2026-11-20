@@ -1,0 +1,291 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+
+import {
+  ApiError,
+  cancelRun,
+  createSession,
+  eventsUrl,
+  getSnapshot,
+  submitQuery,
+} from "@/lib/api";
+import type {
+  AnswerEventData,
+  EventEnvelope,
+  RetrievalEventData,
+  Snapshot,
+  Source,
+} from "@/lib/types";
+
+const USER_KEY = "rag_pdf_cloud_user_id";
+const SESSION_KEY = "rag_pdf_cloud_session_id";
+
+type ConnectionStatus = "connecting" | "open" | "error";
+
+function ensureUserId(): string {
+  const existing = window.localStorage.getItem(USER_KEY);
+  if (existing) {
+    return existing;
+  }
+  const value =
+    typeof crypto !== "undefined" && "randomUUID" in crypto
+      ? crypto.randomUUID()
+      : `web-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+  window.localStorage.setItem(USER_KEY, value);
+  return value;
+}
+
+export function useChatSession() {
+  const [userId, setUserId] = useState("");
+  const [sessionId, setSessionId] = useState<string | null>(null);
+  const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
+  const [sources, setSources] = useState<Source[]>([]);
+  const [connection, setConnection] = useState<ConnectionStatus>("connecting");
+  const [error, setError] = useState("");
+  const [pending, setPending] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  const userIdRef = useRef("");
+  const sessionIdRef = useRef<string | null>(null);
+  const lastSeqRef = useRef(0);
+
+  const refresh = useCallback(async () => {
+    const sid = sessionIdRef.current;
+    const uid = userIdRef.current;
+    if (!sid || !uid) {
+      return;
+    }
+    const next = await getSnapshot(sid, uid);
+    lastSeqRef.current = Math.max(lastSeqRef.current, next.last_seq);
+    setSnapshot(next);
+  }, []);
+
+  useEffect(() => {
+    const id = ensureUserId();
+    userIdRef.current = id;
+    setUserId(id);
+  }, []);
+
+  useEffect(() => {
+    if (!userId) {
+      return;
+    }
+    let cancelled = false;
+
+    async function bootstrap() {
+      setLoading(true);
+      setError("");
+      try {
+        let sid = window.localStorage.getItem(SESSION_KEY);
+        if (sid) {
+          try {
+            const existing = await getSnapshot(sid, userId);
+            if (cancelled) return;
+            sessionIdRef.current = sid;
+            lastSeqRef.current = existing.last_seq;
+            setSessionId(sid);
+            setSnapshot(existing);
+            setLoading(false);
+            return;
+          } catch (err) {
+            if (!(err instanceof ApiError) || err.status !== 404) {
+              throw err;
+            }
+            window.localStorage.removeItem(SESSION_KEY);
+            sid = null;
+          }
+        }
+
+        const created = await createSession(userId);
+        if (cancelled) return;
+        window.localStorage.setItem(SESSION_KEY, created.id);
+        sessionIdRef.current = created.id;
+        lastSeqRef.current = 0;
+        setSessionId(created.id);
+        const fresh = await getSnapshot(created.id, userId);
+        if (cancelled) return;
+        lastSeqRef.current = fresh.last_seq;
+        setSnapshot(fresh);
+      } catch (err) {
+        if (!cancelled) {
+          setError(err instanceof Error ? err.message : "初始化会话失败");
+        }
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      }
+    }
+
+    void bootstrap();
+    return () => {
+      cancelled = true;
+    };
+  }, [userId]);
+
+  useEffect(() => {
+    if (!userId || !sessionId) {
+      return;
+    }
+    setConnection("connecting");
+    const source = new EventSource(
+      eventsUrl(sessionId, userId, lastSeqRef.current),
+    );
+
+    source.onopen = () => {
+      setConnection("open");
+    };
+
+    source.onerror = () => {
+      setConnection("error");
+    };
+
+    source.onmessage = (event) => {
+      let envelope: EventEnvelope;
+      try {
+        envelope = JSON.parse(event.data) as EventEnvelope;
+      } catch {
+        return;
+      }
+      if (envelope.seq <= lastSeqRef.current) {
+        return;
+      }
+      lastSeqRef.current = envelope.seq;
+
+      if (envelope.type === "retrieval.completed") {
+        const data = envelope.data as unknown as RetrievalEventData;
+        if (Array.isArray(data.sources)) {
+          setSources(data.sources);
+        }
+      }
+
+      if (envelope.type === "answer.completed") {
+        const data = envelope.data as unknown as AnswerEventData;
+        if (Array.isArray(data.sources)) {
+          setSources(data.sources);
+        }
+        void refresh();
+      }
+
+      if (envelope.type === "run.failed") {
+        const message = String(envelope.data.error ?? "生成失败");
+        setError(message);
+        void refresh();
+      }
+
+      if (envelope.type === "run.cancelled") {
+        void refresh();
+      }
+
+      if (envelope.type === "run.queued" || envelope.type === "run.started") {
+        setPending(true);
+      }
+
+      if (
+        envelope.type === "answer.completed" ||
+        envelope.type === "run.failed" ||
+        envelope.type === "run.cancelled"
+      ) {
+        setPending(false);
+      }
+    };
+
+    return () => {
+      source.close();
+    };
+  }, [sessionId, userId, refresh]);
+
+  const send = useCallback(
+    async (question: string) => {
+      const sid = sessionIdRef.current;
+      const uid = userIdRef.current;
+      if (!sid || !uid || pending) {
+        return;
+      }
+      const query = question.trim();
+      if (!query) {
+        return;
+      }
+      setPending(true);
+      setError("");
+      try {
+        await submitQuery(sid, uid, query);
+        await refresh();
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "提交失败");
+        setPending(false);
+      }
+    },
+    [pending, refresh],
+  );
+
+  const cancel = useCallback(async () => {
+    const sid = sessionIdRef.current;
+    const uid = userIdRef.current;
+    if (!sid || !uid) {
+      return;
+    }
+    const activeRun =
+      snapshot?.active_run ??
+      snapshot?.runs.find((run) => run.status === "running") ??
+      snapshot?.runs.find((run) => run.status === "queued");
+    if (!activeRun) {
+      return;
+    }
+    setError("");
+    try {
+      await cancelRun(sid, uid, activeRun.id);
+      await refresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "取消失败");
+    }
+  }, [refresh, snapshot]);
+
+  const newSession = useCallback(async () => {
+    const uid = userIdRef.current;
+    if (!uid) {
+      return;
+    }
+    setLoading(true);
+    setError("");
+    try {
+      const created = await createSession(uid);
+      window.localStorage.setItem(SESSION_KEY, created.id);
+      sessionIdRef.current = created.id;
+      lastSeqRef.current = 0;
+      setSessionId(created.id);
+      setSources([]);
+      const fresh = await getSnapshot(created.id, uid);
+      lastSeqRef.current = fresh.last_seq;
+      setSnapshot(fresh);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "新建会话失败");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  const activeRun =
+    snapshot?.active_run ??
+    snapshot?.runs.find((run) => run.status === "running") ??
+    snapshot?.runs.find((run) => run.status === "queued") ??
+    null;
+  const busy = pending || Boolean(activeRun);
+
+  return {
+    userId,
+    sessionId,
+    snapshot,
+    sources,
+    connection,
+    error,
+    loading,
+    pending,
+    busy,
+    activeRun,
+    send,
+    cancel,
+    newSession,
+  };
+}
