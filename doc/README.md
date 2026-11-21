@@ -10,6 +10,7 @@
 | 文档 | 内容 |
 |---|---|
 | [项目状态.md](项目状态.md) | **活文档**：当前数据、已完成/未完成、下一步、更新记录 |
+| [项目收尾.md](项目收尾.md) | 最终交付物、指标、启动演示、已知限制、后续 backlog |
 | [architecture.md](architecture.md) | 模块划分、数据流、解析回退、缓存策略 |
 | [data_and_metadata.md](data_and_metadata.md) | 目录约定、产物清单、metadata 优先级、sidecar |
 | [chunking_and_quality.md](chunking_and_quality.md) | chunker v10、token 切分、表格分组、父子块、关键词、质量审计 |
