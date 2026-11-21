@@ -9,7 +9,8 @@
 - 元数据：标题、作者、关键词、年份、期刊/会议、DOI；支持手工 sidecar 覆盖。
 - 检索：Qwen3-Embedding-0.6B + numpy 余弦；可选 BM25 + RRF 混合检索、bge-reranker 重排；
   支持 paper/year/section/keyword 过滤。
-- 生成：echo / OpenAI 兼容接口 / 本地 transformers 三种 provider。
+- 生成：echo / OpenAI 兼容接口 / 本地 transformers 三种 provider；
+  16GB 卡跑 Qwen3-8B 可开启 bitsandbytes 4-bit。
 - 后端：FastAPI + SSE + 快照，SQLite/内存队列可替换。
 - 前端：`web/`，Next.js + TypeScript；调用 Python 后端，不重复实现 RAG。
 - 运行时缓存/模型下载/前端依赖缓存固定在项目目录内，不写 `~/.cache` 或共享 `/tmp`。

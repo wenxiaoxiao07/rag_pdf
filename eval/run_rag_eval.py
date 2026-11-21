@@ -115,6 +115,8 @@ def _provenance(args: argparse.Namespace, manifest: dict[str, Any], queries_path
             "rerank_model": args.rerank_model,
             "rerank_top_n": args.rerank_top_n,
             "query_instruction": args.query_instruction,
+            "load_in_4bit": args.load_in_4bit,
+            "device_map": args.device_map,
         },
     }
 
@@ -451,6 +453,13 @@ def main(argv: list[str] | None = None) -> int:
         help="生成评测时不使用父块上下文（用于对比父子块效果）",
     )
     parser.add_argument("--enable-thinking", action="store_true", default=rag_config.LLM_ENABLE_THINKING)
+    parser.add_argument(
+        "--load-in-4bit",
+        action="store_true",
+        default=rag_config.LLM_LOAD_IN_4BIT,
+        help="本地 8B 在 16GB 卡上使用 bitsandbytes 4-bit 量化",
+    )
+    parser.add_argument("--device-map", default=rag_config.LLM_DEVICE_MAP)
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--ids", default="")
     parser.add_argument("--types", default="")
@@ -570,6 +579,8 @@ def main(argv: list[str] | None = None) -> int:
                 device=args.device,
                 max_tokens=args.max_tokens,
                 enable_thinking=args.enable_thinking,
+                load_in_4bit=args.load_in_4bit,
+                device_map=args.device_map,
             )
             answer_records = _run_answers(selected, gold_map, retriever, client, args, run_dir)
     except Exception as exc:  # noqa: BLE001

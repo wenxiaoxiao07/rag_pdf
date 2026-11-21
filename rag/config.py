@@ -72,5 +72,8 @@ LLM_MODEL_PATH = os.environ.get("RAG_LLM_MODEL_PATH", "REPLACE_WITH_LOCAL_LLM_PA
 LLM_TEMPERATURE = float(os.environ.get("RAG_LLM_TEMPERATURE", "0"))
 LLM_MAX_TOKENS = int(os.environ.get("RAG_LLM_MAX_TOKENS", "2048"))
 LLM_ENABLE_THINKING = os.environ.get("RAG_LLM_ENABLE_THINKING", "0") == "1"
+# 8B bf16 在 16GB 卡上会 OOM；开启 4-bit 后权重约 5GB。
+LLM_LOAD_IN_4BIT = os.environ.get("RAG_LLM_LOAD_IN_4BIT", "0") == "1"
+LLM_DEVICE_MAP = os.environ.get("RAG_LLM_DEVICE_MAP", "auto")
 ANSWER_TOP_K = int(os.environ.get("RAG_ANSWER_TOP_K", "6"))
 ANSWER_MAX_CONTEXT_CHARS = int(os.environ.get("RAG_ANSWER_MAX_CONTEXT_CHARS", "12000"))

@@ -35,6 +35,25 @@
 > V10 修复 q029@5、q027@10，q039 保持命中；q012/q033 仍未命中。
 > V10 子块 300–600 token，bge-reranker-base 的 512 上限会截断，重排使 MRR 下降，
 > 因此 V10 默认关闭 rerank。别名已迁移到 v10 的 `rag/eval_aliases.json`。
+>
+> **2026-11-21 Qwen3-8B 4-bit 完整生成 baseline**（v10 vector，60 条）：
+>
+> | 指标 | 值 |
+> |---|---:|
+> | coverage / errors | 1.000 / 0 |
+> | citation_precision_gold | 0.747 |
+> | citation_recall_gold | 0.642 |
+> | citation_hit_gold_rate | 0.827 |
+> | citation_precision_paper | 0.942 |
+> | invalid_citation_rate | 0.0096 |
+> | negative_abstention_soft / exact | 0.875 / 0.375 |
+> | answerable_abstention_soft | 0.000 |
+> | negative_spurious_citation | 1.000 |
+> | answer_chars / context_chars | 282 / 6505 |
+> | latency_ms | 3474 |
+>
+> 4-bit 权重约 5.7GB，16GB 卡可同时容纳 embedding + 8B + KV cache。
+> 负例即使拒答也会引用片段，后续需要调整 prompt/引用策略。
 
 ## 0. P0 前后对比（52 条 answerable）
 

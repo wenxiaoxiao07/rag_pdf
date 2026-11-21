@@ -14,6 +14,9 @@ from pathlib import Path
 from .config import (
     LLM_API_KEY,
     LLM_BASE_URL,
+    LLM_DEVICE_MAP,
+    LLM_ENABLE_THINKING,
+    LLM_LOAD_IN_4BIT,
     LLM_MAX_TOKENS,
     LLM_MODEL,
     LLM_MODEL_PATH,
@@ -105,6 +108,8 @@ class LocalChatClient:
         device: str = "auto",
         max_new_tokens: int = LLM_MAX_TOKENS,
         enable_thinking: bool = False,
+        load_in_4bit: bool = LLM_LOAD_IN_4BIT,
+        device_map: str = LLM_DEVICE_MAP,
     ) -> None:
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -130,13 +135,41 @@ class LocalChatClient:
         )
         if self.tokenizer.pad_token is None:
             self.tokenizer.pad_token = self.tokenizer.eos_token
-        self.model = (
-            AutoModelForCausalLM.from_pretrained(
-                model_path, dtype=dtype, local_files_only=local_only, trust_remote_code=False
+
+        if load_in_4bit:
+            if not device.startswith("cuda"):
+                raise LLMError("4-bit 量化需要 CUDA 设备；请使用 --device cuda")
+            from transformers import BitsAndBytesConfig
+
+            compute_dtype = (
+                torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
             )
-            .to(device)
-            .eval()
-        )
+            quantization_config = BitsAndBytesConfig(
+                load_in_4bit=True,
+                bnb_4bit_quant_type="nf4",
+                bnb_4bit_compute_dtype=compute_dtype,
+                bnb_4bit_use_double_quant=True,
+            )
+            self.model = AutoModelForCausalLM.from_pretrained(
+                model_path,
+                quantization_config=quantization_config,
+                device_map=device_map or "auto",
+                local_files_only=local_only,
+                trust_remote_code=False,
+                low_cpu_mem_usage=True,
+            ).eval()
+            self.input_device = next(self.model.parameters()).device
+        else:
+            self.model = (
+                AutoModelForCausalLM.from_pretrained(
+                    model_path, dtype=dtype, local_files_only=local_only, trust_remote_code=False
+                )
+                .to(device)
+                .eval()
+            )
+            self.input_device = torch.device(device)
+        self.device = device
+        self.load_in_4bit = bool(load_in_4bit)
         self.model_path = model_path
         self.max_new_tokens = max_new_tokens
         self.enable_thinking = enable_thinking
@@ -165,7 +198,7 @@ class LocalChatClient:
         import torch
 
         prompt = self._prompt(messages)
-        inputs = self.tokenizer(prompt, return_tensors="pt").to(self.device)
+        inputs = self.tokenizer(prompt, return_tensors="pt").to(self.input_device)
         kwargs = {
             "max_new_tokens": max_tokens or self.max_new_tokens,
             "do_sample": temperature > 0,
@@ -189,7 +222,9 @@ def build_llm_client(
     model_path: str = LLM_MODEL_PATH,
     device: str = "auto",
     max_tokens: int = LLM_MAX_TOKENS,
-    enable_thinking: bool = False,
+    enable_thinking: bool = LLM_ENABLE_THINKING,
+    load_in_4bit: bool = LLM_LOAD_IN_4BIT,
+    device_map: str = LLM_DEVICE_MAP,
 ):
     if provider == "echo":
         return EchoClient()
@@ -201,5 +236,7 @@ def build_llm_client(
             device=device,
             max_new_tokens=max_tokens,
             enable_thinking=enable_thinking,
+            load_in_4bit=load_in_4bit,
+            device_map=device_map,
         )
     raise LLMError(f"未知 LLM provider：{provider}")

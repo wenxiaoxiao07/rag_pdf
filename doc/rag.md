@@ -211,12 +211,16 @@ python -m rag.answer "多智能体系统有哪些安全防护技术？" --top-k 
 ```bash
 RAG_LLM_BACKEND=local \
 RAG_LLM_MODEL_PATH=/abs/path/to/Qwen3-8B \
+RAG_LLM_LOAD_IN_4BIT=1 \
 python -m rag.answer "多智能体系统有哪些安全防护技术？" --top-k 6
 ```
 
-- 8B bf16 大约需要 16 GB 显存，16 GB 卡会比较紧；4B/1.7B 更稳；
-- `local` 模式会在同一进程同时加载 embedding 和生成模型；16 GB 卡建议生成模型 ≤4B，
-  或改用 OpenAI 兼容服务（vLLM/Ollama）把生成放到另一个进程/显卡；
+- 8B bf16 约 16GB，16GB 卡会 OOM；使用 `--load-in-4bit` 或
+  `RAG_LLM_LOAD_IN_4BIT=1`，权重约 5.7GB；
+- 4-bit 需要 `bitsandbytes`；当前 `.venv` 已安装；
+- `local` 模式会在同一进程同时加载 embedding 和生成模型；4-bit 后
+  16GB 卡可同时容纳 embedding + 8B + KV cache；
+- 也可以改用 OpenAI 兼容服务（vLLM/Ollama）把生成放到另一个进程；
 - Qwen3 默认关闭 thinking；需要推理过程时加 `--enable-thinking`，并把 `--max-tokens` 调到
   4096 左右，否则 `<think>` 会挤占答案 token；
 - 1.7B 可以跑通流程，但答案完整度和细节有限；正式使用建议 4B/8B 或 vLLM/Ollama。

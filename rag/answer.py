@@ -25,7 +25,9 @@ from .config import (
     LLM_API_KEY,
     LLM_BACKEND,
     LLM_BASE_URL,
+    LLM_DEVICE_MAP,
     LLM_ENABLE_THINKING,
+    LLM_LOAD_IN_4BIT,
     LLM_MAX_TOKENS,
     LLM_MODEL,
     LLM_MODEL_PATH,
@@ -84,6 +86,13 @@ def main(argv: list[str] | None = None) -> int:
         default=LLM_ENABLE_THINKING,
         help="Qwen3 等模型是否保留 thinking；默认关闭",
     )
+    parser.add_argument(
+        "--load-in-4bit",
+        action="store_true",
+        default=LLM_LOAD_IN_4BIT,
+        help="本地 8B 使用 bitsandbytes 4-bit 量化",
+    )
+    parser.add_argument("--device-map", default=LLM_DEVICE_MAP)
     parser.add_argument("--max-context-chars", type=int, default=ANSWER_MAX_CONTEXT_CHARS)
     parser.add_argument("--show-context", action="store_true")
     parser.add_argument("--json", action="store_true")
@@ -115,6 +124,8 @@ def main(argv: list[str] | None = None) -> int:
             device=args.device,
             max_tokens=args.max_tokens,
             enable_thinking=args.enable_thinking,
+            load_in_4bit=args.load_in_4bit,
+            device_map=args.device_map,
         )
     except Exception as exc:  # noqa: BLE001
         print(f"初始化 LLM 失败：{type(exc).__name__}: {exc}", file=sys.stderr)

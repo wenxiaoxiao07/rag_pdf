@@ -117,6 +117,7 @@ uvicorn server.main:app --host 127.0.0.1 --port 8000
 # 接本地生成模型（1.7B 用于流程验证，8B 用于正式效果）
 RAG_LLM_BACKEND=local \
 RAG_LLM_MODEL_PATH=/home/user/data/2025/wen/Pre_Models/Qwen3_8B \
+RAG_LLM_LOAD_IN_4BIT=1 \
 uvicorn server.main:app --host 127.0.0.1 --port 8000
 
 # 接 OpenAI 兼容服务
@@ -138,6 +139,9 @@ uvicorn server.main:app --host 127.0.0.1 --port 8000
 ```
 
 也可以用 `python -m server`。注意：`uvicorn` 和 RAG 的 LLM 服务不要占用同一个端口（示例里 RAG 服务用 8001）。
+
+8B bf16 在 16GB 卡上会与 embedding 一起 OOM；启动时加
+`RAG_LLM_LOAD_IN_4BIT=1`（依赖 `bitsandbytes`），权重约 5.7GB。
 
 ## 测试
 

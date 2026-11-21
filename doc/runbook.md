@@ -155,6 +155,15 @@ python eval/run_rag_eval.py --all --provider local \
   --model-path /abs/path/to/Qwen3-1.7B \
   --top-k 5,10 --answer-top-k 6 \
   --run-name baseline --summary doc/rag_eval_baseline.md
+
+# 16GB 卡跑 8B：必须 4-bit
+RAG_DEVICE=cuda PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
+python eval/run_rag_eval.py --all --provider local \
+  --model-path /home/user/data/2025/wen/Pre_Models/Qwen3_8B \
+  --device cuda --load-in-4bit \
+  --retrieval-mode vector --top-k 5,10 --answer-top-k 6 \
+  --temperature 0 --max-tokens 2048 \
+  --run-name v10_baseline_8b_4bit
 ```
 
 指标定义见 [rag_eval.md](rag_eval.md)；当前结果见 [rag_eval_baseline.md](rag_eval_baseline.md)。
