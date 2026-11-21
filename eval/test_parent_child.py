@@ -14,7 +14,11 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.dont_write_bytecode = True
 
-from rag.answer_service import answer_question  # noqa: E402
+from rag.answer_service import (  # noqa: E402
+    _format_context,
+    _normalise_citation,
+    answer_question,
+)
 from utils.read_utils.chunkers import (  # noqa: E402
     TextChunk,
     _build_parents,
@@ -184,6 +188,32 @@ class AnswerParentTest(unittest.TestCase):
         self.assertIn("p:c2", result.context)
         self.assertEqual(result.invalid_citations, [])
         self.assertEqual(result.citations, ["p:c2"])
+
+    def test_parent_context_marks_parent_as_not_citable(self) -> None:
+        context = _format_context(
+            [
+                {
+                    "is_parent": True,
+                    "parentId": "p:par:c1",
+                    "child_ids": ["p:c1", "p:c2"],
+                    "title": "论文",
+                    "section": "1 方法",
+                    "page_start": 1,
+                    "page_end": 2,
+                    "content": "父块正文",
+                }
+            ],
+            1000,
+        )
+        self.assertIn("父块定位（不可引用）", context)
+        self.assertNotIn("parentId:", context)
+        self.assertIn("可引用子块", context)
+
+    def test_normalise_parent_citation(self) -> None:
+        self.assertEqual(
+            _normalise_citation("parentId: p:par:c1"),
+            "p:par:c1",
+        )
 
 
 if __name__ == "__main__":

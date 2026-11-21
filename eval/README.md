@@ -10,7 +10,7 @@
 | `run_rag_eval.py` | 校验评测集、跑检索指标、跑生成 baseline |
 | `test_rag_eval.py` | 评测核心单测（18 项，不加载 embedding/LLM） |
 | `test_chunk_types.py` | chunk 类型/清理/表格分组/token 切分单测（18 项，不加载 PDF/模型） |
-| `test_parent_child.py` | 父子块、关键词、父块引用单测（9 项，不加载 PDF/模型） |
+| `test_parent_child.py` | 父子块、关键词、父块引用/上下文格式单测（11 项，不加载 PDF/模型） |
 | `test_retrieval.py` | BM25 tokenizer/排序、RRF、rerank 重排单测（9 项） |
 | `analyze_bad_cases.py` | 读取一次 run，生成 bad-case Markdown 报告 |
 | `rag_results/` | 生成物：`<run>/{queries,retrieval,answers,summary}` |

@@ -9,12 +9,29 @@ import re
 from dataclasses import dataclass
 from typing import Any, Callable, Protocol
 
-SYSTEM_PROMPT = """你是论文知识库问答助手。只能依据用户提供的“检索片段”回答，不得使用片段之外的知识。
-每个结论后必须标注来源，格式为 [chunkId]，例如 [多智能体系统安全防护技术研究综述:p0003:s0004]；
-不要写成 [chunkId: ...]。
-如果上下文中出现 parentId / 可引用子块，parentId 只用于定位，引用时必须使用“可引用子块”里的 chunkId。
-如果片段不足以回答，直接回答“根据当前检索内容无法回答”，并说明缺少什么信息。
-不要编造 chunkId，不要输出片段之外的事实。回答使用中文，简洁、分点。"""
+ANSWER_PROMPT_VERSION = "v4"
+
+SYSTEM_PROMPT = """你是论文知识库问答助手，只能依据用户提供的“检索片段”回答，不得使用片段之外的知识。
+每个结论后必须标注来源，格式为 [chunkId]，例如 [多智能体系统安全防护技术研究综述:p0003:s0004]；不要写成 [chunkId: ...]。
+
+规则：
+1. 优先引用直接支持该结论的具体正文小节；不要用标题、摘要或概览块替代正文。
+2. 一个结论只引用直接支持它的 chunkId；不要引用仅主题相关但不支持结论的片段。
+3. 一个结论最多引用 2 个最直接的片段，不要堆砌引用。
+4. 如果问题询问特定对象、数据集、场景或指标，而检索片段只讨论了其他对象/场景，
+   不要用其他内容替代；明确回答“提供的片段未涉及……”并说明缺少什么。
+   不要补上其他场景的成功率、耗时、准确率等数据。
+5. 当问题使用“该文/该论文/该综述/本文”时，优先使用同一篇论文的片段；
+   如果某一部分只能由其他论文支持，说明该文未覆盖该部分，不要补充。
+   如果片段来自多篇论文且无法确定指代，说明无法确定，不要混用其他论文。
+6. 如果片段不足以回答，直接回答“根据当前检索内容无法回答”；
+   如果回答“无法回答”，只允许引用明确说明“未提及/没有给出”的片段，不要引用无关片段。
+7. 论文的“结束语/展望/未来工作/Discussion”只能作为作者展望单独说明，
+   不得写成论文已经实现的现有措施。
+8. 对“哪几类/哪几个/分别是什么”这类问题，逐项解释，不要只抄表格里的短标签。
+9. parentId 只用于定位，不得作为引用；引用必须使用“可引用子块”里的 chunkId。
+10. 只能引用上下文中实际出现的完整 chunkId；不要根据编号猜测或扩展相邻块。
+11. 不要编造 chunkId，不要输出片段之外的事实。回答使用中文，简洁、分点。"""
 
 CITATION = re.compile(r"\[([^\[\]]+)\]")
 
@@ -110,7 +127,7 @@ def _format_context(items: list[dict], max_chars: int) -> str:
         if item.get("is_parent"):
             child_ids = "、".join(str(child) for child in item.get("child_ids") or [])
             block = (
-                f"parentId: {item.get('parentId') or item.get('chunkId')}\n"
+                f"父块定位（不可引用）: {item.get('parentId') or item.get('chunkId')}\n"
                 f"论文: {title}（{item.get('year') or '-'}）\n"
                 f"章节: {section}\n"
                 f"页码: {item.get('page_start')}-{item.get('page_end')}\n"
@@ -150,7 +167,12 @@ def _build_messages(question: str, context: str) -> list[dict]:
 
 def _normalise_citation(value: str) -> str:
     value = value.strip()
-    value = re.sub(r"^(?:chunkId|chunk_id)\s*[:：]\s*", "", value, flags=re.I)
+    value = re.sub(
+        r"^(?:chunkId|chunk_id|parentId|parent_id)\s*[:：]\s*",
+        "",
+        value,
+        flags=re.I,
+    )
     return value.strip()
 
 

@@ -128,6 +128,8 @@ class AnswerMetricTest(unittest.TestCase):
     def test_abstention(self) -> None:
         self.assertTrue(abstention_flags("根据当前检索内容无法回答。")["exact"])
         self.assertTrue(abstention_flags("这些文献未涉及 Kubernetes。")["soft"])
+        self.assertTrue(abstention_flags("没有直接提到具体耗时数据。")["soft"])
+        self.assertTrue(abstention_flags("因此无法提供该信息。")["soft"])
         self.assertFalse(abstention_flags("加密与认证是主要措施。")["soft"])
 
     def test_reference_overlap(self) -> None:
