@@ -188,6 +188,75 @@ class V10ChunkingTest(unittest.TestCase):
         )
         self.assertEqual(len(merged), 1)
 
+    def test_merge_fragment_with_false_heading(self) -> None:
+        chunks = [
+            TextChunk(
+                "p:p1",
+                "p",
+                0,
+                "## 2）PentestAgent 框架\n\n另一个典型代表是 PentestAgent [15] 框架，其",
+                page_start=4,
+                page_end=4,
+                section="2）PentestAgent 框架",
+                metadata={"section_path": "2）PentestAgent 框架"},
+            ),
+            TextChunk(
+                "p:p2",
+                "p",
+                1,
+                "## 采用多轮反馈式方法应对 LLMs 的动态拦截。\n\n首先，在初始角色引导阶段。",
+                page_start=4,
+                page_end=4,
+                section="采用多轮反馈式方法应对 LLMs 的动态拦截。",
+                metadata={"section_path": "采用多轮反馈式方法应对 LLMs 的动态拦截。"},
+            ),
+        ]
+        merged = _merge_small_chunks(
+            chunks,
+            min_characters=200,
+            max_characters=1200,
+            min_tokens=200,
+            max_tokens=600,
+            token_counter=len,
+        )
+        self.assertEqual(len(merged), 1)
+        self.assertIn("其\n\n首先，在初始角色引导阶段。", merged[0].content)
+        self.assertNotIn("## 采用多轮", merged[0].content)
+        self.assertEqual(merged[0].section, "2）PentestAgent 框架")
+
+    def test_do_not_merge_real_heading(self) -> None:
+        chunks = [
+            TextChunk(
+                "p:p1",
+                "p",
+                0,
+                "## 2）PentestAgent 框架\n\n另一个典型代表是 PentestAgent [15] 框架，其",
+                page_start=4,
+                page_end=4,
+                section="2）PentestAgent 框架",
+                metadata={"section_path": "2）PentestAgent 框架"},
+            ),
+            TextChunk(
+                "p:p2",
+                "p",
+                1,
+                "## 2.2 场景化角色适配\n\n场景化决策适配技术是……",
+                page_start=4,
+                page_end=4,
+                section="2.2 场景化角色适配",
+                metadata={"section_path": "2.2 场景化角色适配"},
+            ),
+        ]
+        merged = _merge_small_chunks(
+            chunks,
+            min_characters=200,
+            max_characters=1200,
+            min_tokens=200,
+            max_tokens=600,
+            token_counter=len,
+        )
+        self.assertEqual(len(merged), 2)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

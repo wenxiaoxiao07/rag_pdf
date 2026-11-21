@@ -1,11 +1,21 @@
 # 切块规则与质量审计
 
-> 当前 chunker 为 **v10**：v7 增加 `chunk_type` / `is_front_matter` / `chunk_flags`
+> 当前 chunker 为 **v11**：v7 增加 `chunk_type` / `is_front_matter` / `chunk_flags`
 > 标注；v8 清理图片占位、块首重复标题和混入的前置元数据行；v9 增加同章节
 > **parent 父块**、`parent_chunk_id` 和论文 `keywords`；v10 把子块改为 token 感知切分
-> （300–600 token，硬上限 800），表格按行分组。
-> 索引默认排除 `front_matter` / `back_matter` / `image`，源 428 chunks → 索引 419，
+> （300–600 token，硬上限 800），表格按行分组；v11 保守合并“短碎块 + 被误判成标题的
+> 句子续行”。
+> 索引默认排除 `front_matter` / `back_matter` / `image`，源 427 chunks → 索引 418，
 > 父块 84 个。字段设计见 [项目优化清单.md](项目优化清单.md) 第 6 节。
+
+## chunker v11：碎块合并
+
+- 只处理“短块 + 句尾未结束 + 下一页标题像句子 + 同页 + 非表格”的相邻块；
+- 合并时保留前一块的 `section` / `section_path`，去掉被误判的标题行；
+- 不丢弃任何碎块；
+- 当前只触发 1 处：`大语言模型驱动的网络渗透测试智能体综述:p0004:s0002`
+  从 53 字合并为 421 字；
+- 源 428→427，索引 419→418，父块 84 不变。
 
 ## chunker v10：token 感知 + 表格分组
 
@@ -18,7 +28,7 @@
   - 避免 semchunk 对表格产生累积/重叠块；
 - `overlap_tokens` 默认 0；父块回填已经覆盖大部分边界场景，需要时用
   `RAG_CHUNK_OVERLAP_TOKENS` 开启；
-- 当前诊断：token p50=320、p90=554、max=600；无重复块。
+- 当前诊断：token p50=321、p90=554、max=600；无重复块。
 
 ## chunker v9：父子块与关键词
 
@@ -108,7 +118,7 @@ v8 内容清理（只对 `title/abstract/body/table/figure_caption` 生效）：
   "paperId": "…",
   "paper": {"title": "…", "authors": ["…"], "year": 2026, "venue": "…", "doi": "…"},
   "chunker": "page",
-  "chunker_version": 10,
+  "chunker_version": 11,
   "markdown_sha256": "…",
   "chunks": [
     {
@@ -124,7 +134,7 @@ v8 内容清理（只对 `title/abstract/body/table/figure_caption` 生效）：
       "parent_chunk_id": "…:par:p0005:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "2 背景 > 2.2 … > 2.2.1 …",
         "section_level": 3,
         "chunk_type": "body",
@@ -168,19 +178,19 @@ v8 内容清理（只对 `title/abstract/body/table/figure_caption` 生效）：
 | 基于AI的智能化渗透测试技术研究 | 7 | 16 | 15 | 1 | 28/544 |
 | 基于本体的网络安全知识图谱构建方法 | 16 | 42 | 41 | 5 | 33/578 |
 | 多智能体系统安全防护技术研究综述 | 15 | 37 | 36 | 12 | 63/554 |
-| 大语言模型驱动的网络渗透测试智能体综述 | 21 | 63 | 62 | 4 | 27/570 |
+| 大语言模型驱动的网络渗透测试智能体综述 | 21 | 62 | 61 | 4 | 27/570 |
 | 自动化渗透测试技术研究综述 | 21 | 36 | 36 | 11 | 44/600 |
 | 融合异构图网络与大语言模型推理的恶意域名检测方法_王闪闪 | 11 | 34 | 33 | 11 | 70/594 |
 
-合计：178 页，源 428 个 chunk，索引 419 个子块（排除 9），84 个父块。
+合计：178 页，源 427 个 chunk，索引 418 个子块（排除 9），84 个父块。
 
-v10 类型分布：
+v11 类型分布：
 
-源 `chunk.json`（428 chunks）：
+源 `chunk.json`（427 chunks）：
 
 | 类型 | 数量 |
 |---|---:|
-| body | 336 |
+| body | 335 |
 | table | 57 |
 | title | 18 |
 | front_matter | 7 |
@@ -189,27 +199,27 @@ v10 类型分布：
 | image | 1 |
 | back_matter | 1 |
 
-索引 `data/index`（419 子块，排除 9）：
+索引 `data/index`（418 子块，排除 9）：
 
 | 类型 | 数量 |
 |---|---:|
-| body | 336 |
+| body | 335 |
 | table | 57 |
 | title | 18 |
 | figure_caption | 5 |
 | abstract | 3 |
 
-v10 父块：84 个（平均 2.2 个子块，最大 3 个；平均 876 token，最大 1187）；
+v11 父块：84 个（平均 2.2 个子块，最大 3 个；平均 876 token，最大 1187）；
 父块只影响答案上下文，不参与 embedding。
 关键词：10 篇中 9 篇提取到 keywords（PentestGPT 原文没有关键词行），
 写入 `metadata.json`、`chunk.json.paper.keywords` 和索引记录顶层。
 
 说明：
 
-- token 分布：p50=320、p90=554、p95=575、max=600；
+- token 分布：p50=321、p90=554、p95=575、max=600；
 - 表格 57 个保留在索引里；对比类问题需要表格证据，不能默认当噪声；
-- v10 诊断（419 索引子块）：`multiple heading lines=3`、`front-matter-like=0`、
-  `no-text=0`、`duplicate groups=0`、`tiny <200 chars=52`；
+- v11 诊断（418 索引子块）：`multiple heading lines=3`、`front-matter-like=0`、
+  `no-text=0`、`duplicate groups=0`、`tiny <200 chars=51`；
 - 父块回填仍可能放大 OCR/页序噪声，见“已知非阻塞噪声”。
 
 - 10/10 使用 Docling；3 篇扫描件 OCR 成功。

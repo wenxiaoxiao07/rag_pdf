@@ -52,14 +52,14 @@ data/
 `chunk.json` 顶层还有一份 `paper` 书目块，内容与 metadata 的
 title/authors/keywords/year/venue/doi 对齐，检索时不必再回查 metadata.json。
 
-chunker v9/v10 起：
+chunker v9–v11 起：
 
 - 每个 chunk 的 `metadata` 包含 `chunk_type`、`is_front_matter`、`chunk_flags`；
 - v10 子块按 300–600 token 切分，表格按行分组并重复表头；
 - 同一章节内多个子块会生成 `parents` 父块，子块带 `parent_chunk_id`；
 - `paper.keywords` 写入 `chunk.json`，建索引时提升到 `chunks.jsonl` 记录顶层；
 - `rag/build_index.py` 默认排除 `front_matter` / `back_matter` / `image`，
-  所以 v10 源 428 chunks → 索引 419，父块 84 个。
+  所以 v11 源 427 chunks → 索引 418，父块 84 个。
 类型定义、父块和过滤规则见 [chunking_and_quality.md](chunking_and_quality.md)。
 
 ## 当前 10 篇的元数据

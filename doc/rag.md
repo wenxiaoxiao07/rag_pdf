@@ -9,7 +9,7 @@ data/paper_cache/*/chunk.json
   → python -m rag.query "问题" --top-k 5
 ```
 
-当前索引 419 个子块（源 428，排除 front_matter/back_matter/image）、84 个父块；
+当前索引 418 个子块（源 427，排除 front_matter/back_matter/image）、84 个父块；
 用 numpy 做余弦暴力检索即可（毫秒级），后续可换 FAISS/Chroma/Qdrant。
 
 ## 代码
@@ -81,14 +81,14 @@ python -m rag.build_index
 
 ```text
 data/index/
-├── embeddings.npy   float32, L2 normalized, (419, 1024)
+├── embeddings.npy   float32, L2 normalized, (418, 1024)
 ├── chunks.jsonl     每行一个子块（元数据 + content + parent_chunk_id + keywords）
 ├── parents.jsonl    每行一个父块（content + child_ids，不参与 embedding）
 └── manifest.json    backend/model/dim/chunk_count/parent_count/source_chunk_count/
                      chunk_type_counts/excluded_types/query_instruction/…
 ```
 
-当前实测：10 篇、源 428 chunks、索引 419 子块、84 父块、dim=1024、索引约 2.9 MB。
+当前实测：10 篇、源 427 chunks、索引 418 子块、84 父块、dim=1024、索引约 2.9 MB。
 
 `data/index/` 是生成物，已加入 `.gitignore`；换模型或 chunker 版本变化后重建。
 
@@ -255,10 +255,10 @@ python -m rag.answer "多智能体系统有哪些安全防护技术？" --top-k 
 - 真实查询：
   - `大模型如何用于自动化渗透测试？` → 自动化渗透测试综述（0.7107）、PentestGPT（0.7076）等；
   - `恶意域名检测 异构图 大语言模型` → 王闪闪那篇前 3 条（0.8584 / 0.8258 / 0.8173）。
-- 正式 `data/index/` 已生成（源 428 → 索引 419 子块、84 父块，dim=1024，
-  `index_version=5`）；chunk 或模型变化后运行 `python -m rag.build_index` 重建。
+- 正式 `data/index/` 已生成（源 427 → 索引 418 子块、84 父块，dim=1024，
+  `index_version=6`）；chunk 或模型变化后运行 `python -m rag.build_index` 重建。
 
-### V9 → V10 检索实验（60 条，2026-11-20）
+### V9 → V11 检索实验（60 条，2026-11-21）
 
 | 配置 | section_hit@5 | MRR@10 | noise@5 | section_hit@10 |
 |---|---:|---:|---:|---:|
@@ -267,14 +267,16 @@ python -m rag.answer "多智能体系统有哪些安全防护技术？" --top-k 
 | v10 vector（默认） | 0.942 | 0.830 | 0.115 | 0.962 |
 | v10 hybrid | 0.942 | 0.836 | 0.119 | 0.962 |
 | v10 hybrid + rerank | 0.923 | 0.782 | 0.100 | 0.962 |
+| v11 vector（默认） | 0.942 | **0.845** | 0.115 | 0.962 |
 
 结论：
 
-- v10 把 MRR 从 0.763 提升到 0.834，@5 从 0.923 提升到 0.942；
-- v10 修复 q029@5、q027@10，q039 保持命中；
+- v10 把 MRR 从 0.763 提升到 0.830；
+- v11 合并 1 个碎块后 MRR 进一步提升到 **0.845**，@5 保持 0.942；
+- v10/v11 修复 q029@5、q027@10，q039 保持命中；
 - q012/q033 仍未命中，属于 query 歧义/语义问题；
-- v10 子块更长（300–600 token），bge-reranker-base 的 512 上限会截断，
-  重排反而使 MRR 下降；V10 默认关闭 rerank；
+- 子块 300–600 token，bge-reranker-base 的 512 上限会截断，
+  重排反而使 MRR 下降；默认关闭 rerank；
 - 默认检索仍为 `vector`，hybrid 可选用。
 
 ## 重建规则
@@ -298,7 +300,7 @@ python -m rag.diagnostics --json
 
 ## 规模扩展
 
-- 当前索引 419 子块 / 84 父块：numpy 余弦足够；
+- 当前索引 418 子块 / 84 父块：numpy 余弦足够；
 - 1 万+：换 FAISS（本地、快）或 Chroma/Qdrant（元数据过滤/增量）；
 - 查询时每次加载 0.6B 模型约几秒；高频查询可做常驻服务或缓存 query embedding；
 - 嵌入模型/索引版本应写入 manifest，重建时据此判断。

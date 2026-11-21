@@ -19,8 +19,9 @@
 评测集本身不改写；无法直接映射的章节和页码差异放在 sidecar：
 
 - `section_aliases`：
+  - q002：reference 对应 PentestAgent 三步 → `p0004:s0002`（原 2.1 节 gold 偏差）；
   - q006：6.1.6 正文 + 表 4 评估场景行；
-  - q014：`2.1.1 资产数据降噪技术` → `p0003:s0001`；
+  - q014：`2.1.1 资产数据降噪技术` → `p0002`；
   - q026：OCR 损坏的 `3.3 HGAT-LLM指标表现` → `p0007:s0002`；
   - q047：`3.1.1 命名实体识别实验` → `p0009:s0001` + `p0010:s0003` + `p0010:s0004`。
 - `page_notes`：q006、q013、q034 的 page 只作辅助，不参与 gold 选择。
@@ -43,13 +44,13 @@
 ```text
 queries=60 answerable=52 negatives=8
 paper mapped=55/55
-section exact=39 normalized=9 alias=4 unresolved=0 mapped=52
+section exact=38 normalized=9 alias=5 unresolved=0 mapped=52
 gold histogram={1:23, 2:13, 3:9, 4:4, 5:2, 6:1}
 multi_chunk=29 max_gold_size=6
 page mismatches=q006,q013,q034
 negative sentinels={N/A:5, N/A（该文未涉及）:3}
-index=419 chunks / 84 parents / 10 papers / dim 1024 / chunker v10 / index_version=5
-（源 428，排除 9）
+index=418 chunks / 84 parents / 10 papers / dim 1024 / chunker v11 / index_version=6
+（源 427，排除 9）
 ```
 
 ## 4. 指标
@@ -145,6 +146,8 @@ eval/rag_results/<run>/
 > 2026-11-20 v10：token 感知切分 + 表格分组；源 428 chunks → 索引 419 子块、
 > 84 父块，`index_version=5`。别名从 v9 迁移到 v10；评测改用
 > `rag/eval_aliases.json` 的 v10 映射。
+> 2026-11-21 v11：保守合并 1 个碎块；源 427、索引 418、`index_version=6`；
+> q002 gold 修正为 `p0004:s0002`，alias 从 4 条变为 5 条。
 
 更新 baseline：
 
@@ -158,7 +161,7 @@ python eval/run_rag_eval.py --all --provider local \
 ## 7. 限制
 
 - 已做 chunk_type 标注、前置过滤、父子块、关键词 metadata、BM25+RRF、reranker
-  和 v10 token 切分；尚未做表格摘要、prompt 优化；noise 标签是启发式。
+  和 v11 token 切分/碎块合并；尚未做表格摘要；noise 标签是启发式。
 - 生成指标不是严格事实核查；reference F1 只是粗略重叠。
 - 负例中 3 条指向真实论文，单独做拒答诊断，不进入 recall 分母。
 - 1.7B 生成质量有限，baseline 只用于建立对比起点。

@@ -1,7 +1,7 @@
 {
   "paperId": "融合异构图网络与大语言模型推理的恶意域名检测方法_王闪闪",
   "chunker": "page",
-  "chunker_version": 10,
+  "chunker_version": 11,
   "markdown_sha256": "5dbf3fe2466c4729170812772286584ef18d6f7af61343f15d769c09a79b1f65",
   "chunks": [
     {
@@ -17,7 +17,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "西 安 邮 电 大 学 学 报",
         "section_level": 1,
         "chunk_type": "front_matter",
@@ -40,7 +40,7 @@
       "parent_chunk_id": "融合异构图网络与大语言模型推理的恶意域名检测方法_王闪闪:par:p0001:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "融合异构图网络与大语言模型推理的恶意域名 检测方法",
         "section_level": 1,
         "chunk_type": "title",
@@ -65,7 +65,7 @@
       "parent_chunk_id": "融合异构图网络与大语言模型推理的恶意域名检测方法_王闪闪:par:p0001:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "融合异构图网络与大语言模型推理的恶意域名 检测方法",
         "section_level": 1,
         "chunk_type": "body",
@@ -87,7 +87,7 @@
       "parent_chunk_id": "融合异构图网络与大语言模型推理的恶意域名检测方法_王闪闪:par:p0001:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "融合异构图网络与大语言模型推理的恶意域名 检测方法",
         "section_level": 1,
         "chunk_type": "abstract",
@@ -111,7 +111,7 @@
       "parent_chunk_id": "融合异构图网络与大语言模型推理的恶意域名检测方法_王闪闪:par:p0001:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "融合异构图网络与大语言模型推理的恶意域名 检测方法",
         "section_level": 1,
         "chunk_type": "body",
@@ -133,7 +133,7 @@
       "parent_chunk_id": "融合异构图网络与大语言模型推理的恶意域名检测方法_王闪闪:par:p0001:s0006",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "融合异构图网络与大语言模型推理的恶意域名 检测方法",
         "section_level": 1,
         "chunk_type": "title",
@@ -158,7 +158,7 @@
       "parent_chunk_id": "融合异构图网络与大语言模型推理的恶意域名检测方法_王闪闪:par:p0001:s0006",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "融合异构图网络与大语言模型推理的恶意域名 检测方法",
         "section_level": 1,
         "chunk_type": "body",
@@ -180,7 +180,7 @@
       "parent_chunk_id": "融合异构图网络与大语言模型推理的恶意域名检测方法_王闪闪:par:p0002:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "融合异构图网络与大语言模型推理的恶意域名 检测方法",
         "section_level": 1,
         "chunk_type": "body",
@@ -202,7 +202,7 @@
       "parent_chunk_id": "融合异构图网络与大语言模型推理的恶意域名检测方法_王闪闪:par:p0002:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "融合异构图网络与大语言模型推理的恶意域名 检测方法",
         "section_level": 1,
         "chunk_type": "body",
@@ -224,7 +224,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "１ 域名特征及差异分析",
         "section_level": 1,
         "chunk_type": "body",
@@ -247,7 +247,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "２ ＨＧＡＴèＬＬＭ恶意域名检测方法",
         "section_level": 1,
         "chunk_type": "body",
@@ -268,7 +268,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "提供可解释的证据判决报告。ＨＧＡＴèＬＬＭ恶意域 名检测方法架构如图４所示。",
         "section_level": 1,
         "chunk_type": "body",
@@ -291,7 +291,7 @@
       "parent_chunk_id": "融合异构图网络与大语言模型推理的恶意域名检测方法_王闪闪:par:p0004:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "２．１ 异构信息网络构建与元路径挖掘",
         "section_level": 1,
         "chunk_type": "body",
@@ -315,7 +315,7 @@
       "parent_chunk_id": "融合异构图网络与大语言模型推理的恶意域名检测方法_王闪闪:par:p0004:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "２．１ 异构信息网络构建与元路径挖掘",
         "section_level": 1,
         "chunk_type": "body",
@@ -337,7 +337,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "２．１ 异构信息网络构建与元路径挖掘",
         "section_level": 1,
         "chunk_type": "body",
@@ -358,7 +358,7 @@
       "parent_chunk_id": "融合异构图网络与大语言模型推理的恶意域名检测方法_王闪闪:par:p0005:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "２．２ 基于元路径的图注意力网络",
         "section_level": 1,
         "chunk_type": "body",
@@ -382,7 +382,7 @@
       "parent_chunk_id": "融合异构图网络与大语言模型推理的恶意域名检测方法_王闪闪:par:p0005:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "２．２ 基于元路径的图注意力网络",
         "section_level": 1,
         "chunk_type": "body",
@@ -404,7 +404,7 @@
       "parent_chunk_id": "融合异构图网络与大语言模型推理的恶意域名检测方法_王闪闪:par:p0005:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "２．２ 基于元路径的图注意力网络",
         "section_level": 1,
         "chunk_type": "body",
@@ -426,7 +426,7 @@
       "parent_chunk_id": "融合异构图网络与大语言模型推理的恶意域名检测方法_王闪闪:par:p0006:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "２．２ 基于元路径的图注意力网络",
         "section_level": 1,
         "chunk_type": "body",
@@ -448,7 +448,7 @@
       "parent_chunk_id": "融合异构图网络与大语言模型推理的恶意域名检测方法_王闪闪:par:p0006:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "２．２ 基于元路径的图注意力网络",
         "section_level": 1,
         "chunk_type": "body",
@@ -470,7 +470,7 @@
       "parent_chunk_id": "融合异构图网络与大语言模型推理的恶意域名检测方法_王闪闪:par:p0006:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "２．３ 基于检索增强的ＬＬＭ协同推理引擎",
         "section_level": 1,
         "chunk_type": "body",
@@ -492,7 +492,7 @@
       "parent_chunk_id": "融合异构图网络与大语言模型推理的恶意域名检测方法_王闪闪:par:p0006:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "２．３ 基于检索增强的ＬＬＭ协同推理引擎",
         "section_level": 1,
         "chunk_type": "body",
@@ -516,7 +516,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "３．１ 实验环境及参数",
         "section_level": 1,
         "chunk_type": "body",
@@ -537,7 +537,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "３．２ 图结构分析",
         "section_level": 1,
         "chunk_type": "body",
@@ -560,7 +560,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "３．３ ＨＧＡＴèＬＬＭ指标表现",
         "section_level": 1,
         "chunk_type": "body",
@@ -581,7 +581,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "３．４ ＨＧＡＴèＬＬＭ细粒度分类表现",
         "section_level": 1,
         "chunk_type": "body",
@@ -604,7 +604,7 @@
       "parent_chunk_id": "融合异构图网络与大语言模型推理的恶意域名检测方法_王闪闪:par:p0007:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "３．５ 同类相关工作对比",
         "section_level": 1,
         "chunk_type": "table",
@@ -628,7 +628,7 @@
       "parent_chunk_id": "融合异构图网络与大语言模型推理的恶意域名检测方法_王闪闪:par:p0007:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "３．５ 同类相关工作对比",
         "section_level": 1,
         "chunk_type": "table",
@@ -652,7 +652,7 @@
       "parent_chunk_id": "融合异构图网络与大语言模型推理的恶意域名检测方法_王闪闪:par:p0008:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "３．６ 消融实验",
         "section_level": 1,
         "chunk_type": "table",
@@ -676,7 +676,7 @@
       "parent_chunk_id": "融合异构图网络与大语言模型推理的恶意域名检测方法_王闪闪:par:p0008:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "３．６ 消融实验",
         "section_level": 1,
         "chunk_type": "table",
@@ -700,7 +700,7 @@
       "parent_chunk_id": "融合异构图网络与大语言模型推理的恶意域名检测方法_王闪闪:par:p0009:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "３．７ ＬＬＭ推理引擎案例检测",
         "section_level": 1,
         "chunk_type": "table",
@@ -724,7 +724,7 @@
       "parent_chunk_id": "融合异构图网络与大语言模型推理的恶意域名检测方法_王闪闪:par:p0009:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "３．７ ＬＬＭ推理引擎案例检测",
         "section_level": 1,
         "chunk_type": "body",
@@ -748,7 +748,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "３．８ 冷启动检测",
         "section_level": 1,
         "chunk_type": "table",
@@ -771,7 +771,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "４ 结语",
         "section_level": 1,
         "chunk_type": "body",
@@ -795,7 +795,7 @@
       "section": "融合异构图网络与大语言模型推理的恶意域名 检测方法",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "融合异构图网络与大语言模型推理的恶意域名 检测方法",
         "section_level": 1,
         "child_count": 2
@@ -815,7 +815,7 @@
       "section": "融合异构图网络与大语言模型推理的恶意域名 检测方法",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "融合异构图网络与大语言模型推理的恶意域名 检测方法",
         "section_level": 1,
         "child_count": 2
@@ -835,7 +835,7 @@
       "section": "融合异构图网络与大语言模型推理的恶意域名 检测方法",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "融合异构图网络与大语言模型推理的恶意域名 检测方法",
         "section_level": 1,
         "child_count": 2
@@ -855,7 +855,7 @@
       "section": "融合异构图网络与大语言模型推理的恶意域名 检测方法",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "融合异构图网络与大语言模型推理的恶意域名 检测方法",
         "section_level": 1,
         "child_count": 2
@@ -875,7 +875,7 @@
       "section": "２．１ 异构信息网络构建与元路径挖掘",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "２．１ 异构信息网络构建与元路径挖掘",
         "section_level": 1,
         "child_count": 2
@@ -896,7 +896,7 @@
       "section": "２．２ 基于元路径的图注意力网络",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "２．２ 基于元路径的图注意力网络",
         "section_level": 1,
         "child_count": 3
@@ -916,7 +916,7 @@
       "section": "２．２ 基于元路径的图注意力网络",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "２．２ 基于元路径的图注意力网络",
         "section_level": 1,
         "child_count": 2
@@ -936,7 +936,7 @@
       "section": "２．３ 基于检索增强的ＬＬＭ协同推理引擎",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "２．３ 基于检索增强的ＬＬＭ协同推理引擎",
         "section_level": 1,
         "child_count": 2
@@ -956,7 +956,7 @@
       "section": "３．５ 同类相关工作对比",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "３．５ 同类相关工作对比",
         "section_level": 1,
         "child_count": 2
@@ -976,7 +976,7 @@
       "section": "３．６ 消融实验",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "３．６ 消融实验",
         "section_level": 1,
         "child_count": 2
@@ -996,7 +996,7 @@
       "section": "３．７ ＬＬＭ推理引擎案例检测",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "３．７ ＬＬＭ推理引擎案例检测",
         "section_level": 1,
         "child_count": 2

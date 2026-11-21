@@ -1,7 +1,7 @@
 {
   "paperId": "多智能体系统安全防护技术研究综述",
   "chunker": "page",
-  "chunker_version": 10,
+  "chunker_version": 11,
   "markdown_sha256": "a4605bd9af380e7d0cd9a53d00c3e57e1c41d36c3a39a355cd68bc136f987aa1",
   "chunks": [
     {
@@ -17,7 +17,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "智能体系统安全防护技术研究综述",
         "section_level": 1,
         "chunk_type": "title",
@@ -40,7 +40,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "中图分类号：TP309 文献标志码：A文章编号：1671-1122（2025）07-1138-15",
         "section_level": 1,
         "chunk_type": "front_matter",
@@ -63,7 +63,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "Review of Security Protection Technologies for Multi-Agent Systems",
         "section_level": 1,
         "chunk_type": "title",
@@ -87,7 +87,7 @@
       "parent_chunk_id": "多智能体系统安全防护技术研究综述:par:p0002:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "0引言",
         "section_level": 1,
         "chunk_type": "body",
@@ -109,7 +109,7 @@
       "parent_chunk_id": "多智能体系统安全防护技术研究综述:par:p0002:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "0引言",
         "section_level": 1,
         "chunk_type": "body",
@@ -131,7 +131,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "1相关工作 > 1.1 多智能体系统基础协议",
         "section_level": 2,
         "chunk_type": "body",
@@ -152,7 +152,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "1相关工作 > 1.2 安全风险的特性",
         "section_level": 2,
         "chunk_type": "body",
@@ -175,7 +175,7 @@
       "parent_chunk_id": "多智能体系统安全防护技术研究综述:par:p0003:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "1相关工作 > 1.3 安全威胁的识别方法",
         "section_level": 2,
         "chunk_type": "table",
@@ -199,7 +199,7 @@
       "parent_chunk_id": "多智能体系统安全防护技术研究综述:par:p0003:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "1相关工作 > 1.3 安全威胁的识别方法",
         "section_level": 2,
         "chunk_type": "table",
@@ -223,7 +223,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "2多智能体系统安全防御措施",
         "section_level": 1,
         "chunk_type": "body",
@@ -244,7 +244,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "2.1技术层面的防御措施 > 2.1.1 加密和认证",
         "section_level": 3,
         "chunk_type": "body",
@@ -265,7 +265,7 @@
       "parent_chunk_id": "多智能体系统安全防护技术研究综述:par:p0004:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "1）加密技术",
         "section_level": 1,
         "chunk_type": "body",
@@ -287,7 +287,7 @@
       "parent_chunk_id": "多智能体系统安全防护技术研究综述:par:p0004:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "1）加密技术",
         "section_level": 1,
         "chunk_type": "body",
@@ -309,7 +309,7 @@
       "parent_chunk_id": "多智能体系统安全防护技术研究综述:par:p0004:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "1）加密技术",
         "section_level": 1,
         "chunk_type": "body",
@@ -331,7 +331,7 @@
       "parent_chunk_id": "多智能体系统安全防护技术研究综述:par:p0005:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "1）加密技术",
         "section_level": 1,
         "chunk_type": "table",
@@ -355,7 +355,7 @@
       "parent_chunk_id": "多智能体系统安全防护技术研究综述:par:p0005:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "1）加密技术",
         "section_level": 1,
         "chunk_type": "table",
@@ -379,7 +379,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "2）认证机制",
         "section_level": 1,
         "chunk_type": "body",
@@ -400,7 +400,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "2）认证机制 > 2.1.2 入侵检测与响应",
         "section_level": 3,
         "chunk_type": "body",
@@ -421,7 +421,7 @@
       "parent_chunk_id": "多智能体系统安全防护技术研究综述:par:p0006:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "1）入侵检测",
         "section_level": 1,
         "chunk_type": "body",
@@ -443,7 +443,7 @@
       "parent_chunk_id": "多智能体系统安全防护技术研究综述:par:p0006:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "1）入侵检测",
         "section_level": 1,
         "chunk_type": "body",
@@ -465,7 +465,7 @@
       "parent_chunk_id": "多智能体系统安全防护技术研究综述:par:p0006:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "2）响应",
         "section_level": 1,
         "chunk_type": "body",
@@ -487,7 +487,7 @@
       "parent_chunk_id": "多智能体系统安全防护技术研究综述:par:p0006:s0004",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "2）响应",
         "section_level": 1,
         "chunk_type": "body",
@@ -509,7 +509,7 @@
       "parent_chunk_id": "多智能体系统安全防护技术研究综述:par:p0007:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "2）响应 > 2.1.3 信任与信誉管理",
         "section_level": 3,
         "chunk_type": "body",
@@ -531,7 +531,7 @@
       "parent_chunk_id": "多智能体系统安全防护技术研究综述:par:p0007:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "2）响应 > 2.1.3 信任与信誉管理",
         "section_level": 3,
         "chunk_type": "body",
@@ -553,7 +553,7 @@
       "parent_chunk_id": "多智能体系统安全防护技术研究综述:par:p0008:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "2）响应 > 2.1.3 信任与信誉管理",
         "section_level": 3,
         "chunk_type": "body",
@@ -575,7 +575,7 @@
       "parent_chunk_id": "多智能体系统安全防护技术研究综述:par:p0008:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "2）响应 > 2.1.3 信任与信誉管理",
         "section_level": 3,
         "chunk_type": "table",
@@ -599,7 +599,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "2）响应 > 2.1.3 信任与信誉管理",
         "section_level": 3,
         "chunk_type": "body",
@@ -620,7 +620,7 @@
       "parent_chunk_id": "多智能体系统安全防护技术研究综述:par:p0009:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "2）响应 > 2.2 系统层面的防御措施 > 2.2.1 冗余与容错设计",
         "section_level": 3,
         "chunk_type": "body",
@@ -642,7 +642,7 @@
       "parent_chunk_id": "多智能体系统安全防护技术研究综述:par:p0009:s0003",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "2）响应 > 2.2 系统层面的防御措施 > 2.2.1 冗余与容错设计",
         "section_level": 3,
         "chunk_type": "body",
@@ -664,7 +664,7 @@
       "parent_chunk_id": "多智能体系统安全防护技术研究综述:par:p0010:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "2）响应 > 2.2 系统层面的防御措施 > 2.2.1 冗余与容错设计",
         "section_level": 3,
         "chunk_type": "table",
@@ -688,7 +688,7 @@
       "parent_chunk_id": "多智能体系统安全防护技术研究综述:par:p0010:s0002",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "2）响应 > 2.2 系统层面的防御措施 > 2.2.1 冗余与容错设计",
         "section_level": 3,
         "chunk_type": "body",
@@ -710,7 +710,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "2.2.2安全策略与安全审计",
         "section_level": 1,
         "chunk_type": "body",
@@ -731,7 +731,7 @@
       "parent_chunk_id": "多智能体系统安全防护技术研究综述:par:p0011:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "3跨域安全威胁与安全架构演进 > 3.1 跨域安全威胁",
         "section_level": 2,
         "chunk_type": "body",
@@ -753,7 +753,7 @@
       "parent_chunk_id": "多智能体系统安全防护技术研究综述:par:p0011:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "3跨域安全威胁与安全架构演进 > 3.1 跨域安全威胁",
         "section_level": 2,
         "chunk_type": "body",
@@ -775,7 +775,7 @@
       "parent_chunk_id": "多智能体系统安全防护技术研究综述:par:p0012:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "3.2多智能体系统安全架构演进",
         "section_level": 1,
         "chunk_type": "body",
@@ -797,7 +797,7 @@
       "parent_chunk_id": "多智能体系统安全防护技术研究综述:par:p0012:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "3.2多智能体系统安全架构演进",
         "section_level": 1,
         "chunk_type": "body",
@@ -821,7 +821,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "4结束语",
         "section_level": 1,
         "chunk_type": "body",
@@ -845,7 +845,7 @@
       "section": "0引言",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "0引言",
         "section_level": 1,
         "child_count": 2
@@ -865,7 +865,7 @@
       "section": "1.3 安全威胁的识别方法",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "1相关工作 > 1.3 安全威胁的识别方法",
         "section_level": 2,
         "child_count": 2
@@ -886,7 +886,7 @@
       "section": "1）加密技术",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "1）加密技术",
         "section_level": 1,
         "child_count": 3
@@ -906,7 +906,7 @@
       "section": "1）加密技术",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "1）加密技术",
         "section_level": 1,
         "child_count": 2
@@ -926,7 +926,7 @@
       "section": "1）入侵检测",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "1）入侵检测",
         "section_level": 1,
         "child_count": 2
@@ -946,7 +946,7 @@
       "section": "2）响应",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "2）响应",
         "section_level": 1,
         "child_count": 2
@@ -966,7 +966,7 @@
       "section": "2.1.3 信任与信誉管理",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "2）响应 > 2.1.3 信任与信誉管理",
         "section_level": 3,
         "child_count": 2
@@ -986,7 +986,7 @@
       "section": "2.1.3 信任与信誉管理",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "2）响应 > 2.1.3 信任与信誉管理",
         "section_level": 3,
         "child_count": 2
@@ -1006,7 +1006,7 @@
       "section": "2.2.1 冗余与容错设计",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "2）响应 > 2.2 系统层面的防御措施 > 2.2.1 冗余与容错设计",
         "section_level": 3,
         "child_count": 2
@@ -1026,7 +1026,7 @@
       "section": "2.2.1 冗余与容错设计",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "2）响应 > 2.2 系统层面的防御措施 > 2.2.1 冗余与容错设计",
         "section_level": 3,
         "child_count": 2
@@ -1046,7 +1046,7 @@
       "section": "3.1 跨域安全威胁",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "3跨域安全威胁与安全架构演进 > 3.1 跨域安全威胁",
         "section_level": 2,
         "child_count": 2
@@ -1066,7 +1066,7 @@
       "section": "3.2多智能体系统安全架构演进",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "3.2多智能体系统安全架构演进",
         "section_level": 1,
         "child_count": 2

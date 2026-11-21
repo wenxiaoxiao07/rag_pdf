@@ -186,9 +186,9 @@ class RealFileTest(unittest.TestCase):
         self.assertEqual(stats["real_paper_total"], 55)
         self.assertEqual(stats["sections"]["mapped"], 52)
         self.assertEqual(stats["sections"]["unresolved"], 0)
-        self.assertEqual(stats["sections"]["exact"], 39)
+        self.assertEqual(stats["sections"]["exact"], 38)
         self.assertEqual(stats["sections"]["normalized"], 9)
-        self.assertEqual(stats["sections"]["alias"], 4)
+        self.assertEqual(stats["sections"]["alias"], 5)
         self.assertEqual(stats["page_mismatches"], ["q006", "q013", "q034"])
         self.assertEqual(stats["negatives"], 8)
         self.assertEqual(stats["negative_sentinels"], {"N/A": 5, "N/A（该文未涉及）": 3})
@@ -203,6 +203,7 @@ class RealFileTest(unittest.TestCase):
 
     def test_aliases(self) -> None:
         expected = {
+            "q002": ["大语言模型驱动的网络渗透测试智能体综述:p0004:s0002"],
             "q014": ["基于AI的智能化渗透测试技术研究:p0002"],
             "q026": ["融合异构图网络与大语言模型推理的恶意域名检测方法_王闪闪:p0007:s0002"],
             "q047": [
@@ -222,12 +223,12 @@ class RealFileTest(unittest.TestCase):
                 self.assertEqual(self.gold[query["id"]]["gold_chunk_ids"], [])
 
     def test_index_manifest(self) -> None:
-        self.assertEqual(self.manifest["chunk_count"], 419)
-        self.assertEqual(self.manifest["source_chunk_count"], 428)
+        self.assertEqual(self.manifest["chunk_count"], 418)
+        self.assertEqual(self.manifest["source_chunk_count"], 427)
         self.assertEqual(self.manifest["paper_count"], 10)
         self.assertEqual(self.manifest["dim"], 1024)
-        self.assertEqual(self.manifest["chunker_versions"], [10])
-        self.assertEqual(self.manifest["index_version"], 5)
+        self.assertEqual(self.manifest["chunker_versions"], [11])
+        self.assertEqual(self.manifest["index_version"], 6)
         self.assertEqual(self.manifest["parent_count"], 84)
         self.assertTrue((INDEX / "parents.jsonl").is_file())
         self.assertEqual(self.manifest["excluded_types"], ["back_matter", "front_matter", "image"])
@@ -235,7 +236,7 @@ class RealFileTest(unittest.TestCase):
             self.manifest["excluded_counts"],
             {"back_matter": 1, "front_matter": 7, "image": 1},
         )
-        self.assertEqual(len({r["chunkId"] for r in self.records}), 419)
+        self.assertEqual(len({r["chunkId"] for r in self.records}), 418)
 
 
 if __name__ == "__main__":

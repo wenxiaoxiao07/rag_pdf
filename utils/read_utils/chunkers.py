@@ -18,7 +18,8 @@ JsonObject = dict[str, Any]
 # chunk.json 的结构版本。改了切分/清洗规则就加一，旧缓存会自动重建。
 # v9：在 v8 子块之上增加 parent 分组和 parent_chunk_id，子块边界保持不变。
 # v10：子块改为 token 感知切分（300–600 token，硬上限 800），表格按行分组。
-CHUNKER_VERSION = 10
+# v11：保守合并“短碎块 + 被误判成标题的句子续行”，保留信息而不是丢弃。
+CHUNKER_VERSION = 11
 
 # 块类型：默认检索只应使用 body；其余类型由索引/检索层按策略过滤或降权。
 CHUNK_TYPES = (
@@ -395,6 +396,52 @@ def _is_heading_only(content: str) -> bool:
     return bool(lines) and all(line.startswith("#") for line in lines)
 
 
+_SENTENCE_END = tuple("。！？.!?；;：:，,、）)]】")
+
+
+def _ends_incomplete_sentence(content: str) -> bool:
+    """判断块尾是否没有句末标点/右括号，像被截断的半句话。"""
+
+    text = str(content or "").rstrip()
+    return bool(text) and text[-1] not in _SENTENCE_END
+
+
+def _false_heading_line(content: str) -> str:
+    """返回“看起来像句子而不是标题”的首行标题。
+
+    典型例子：Docling 把 `其采用多轮反馈式方法应对 LLMs 的动态拦截。`
+    误判成 Markdown 标题。真实章节标题通常不以句号/逗号结尾。
+    """
+
+    lines = [line.strip() for line in str(content or "").splitlines() if line.strip()]
+    if not lines:
+        return ""
+    match = re.match(r"^#{1,6}\s+(.+?)\s*$", lines[0])
+    if not match:
+        return ""
+    title = match.group(1).strip().strip("#").strip()
+    if len(title) < 6:
+        return ""
+    if re.match(r"^\d+(?:\.\d+)*\s+\S", title):
+        return ""
+    if title.endswith(("。", "！", "？", "，", ",", "；", ";", "：", ":")):
+        return title
+    return ""
+
+
+def _strip_false_heading(content: str) -> str:
+    """去掉块首被误判成标题的句子行。"""
+
+    lines = str(content or "").splitlines()
+    for index, line in enumerate(lines):
+        if not line.strip():
+            continue
+        if re.match(r"^#{1,6}\s+\S", line.strip()):
+            return _collapse_blank_lines("\n".join(lines[index + 1 :])).strip()
+        return str(content or "").strip()
+    return str(content or "").strip()
+
+
 def _merge_small_chunks(
     chunks: list[TextChunk],
     *,
@@ -435,6 +482,26 @@ def _merge_small_chunks(
                 )
                 previous.metadata["section_level"] = chunk.metadata.get(
                     "section_level", previous.metadata.get("section_level", 0)
+                )
+                if chunk.page_end is not None:
+                    previous.page_end = chunk.page_end
+                continue
+
+            # Docling 偶尔把句子续行误判成标题，导致上一块只剩半句话。
+            # 只合并“短 + 句尾未结束 + 下一页标题像句子”的相邻块，避免过度合并。
+            if (
+                size(previous.content) < min_size
+                and _ends_incomplete_sentence(previous.content)
+                and previous.page_start == chunk.page_start
+                and not _TABLE_LINE.search(previous.content)
+                and not _TABLE_LINE.search(chunk.content)
+                and _false_heading_line(chunk.content)
+                and combined_size <= max_size
+            ):
+                previous.content = (
+                    previous.content.rstrip()
+                    + "\n\n"
+                    + _strip_false_heading(chunk.content)
                 )
                 if chunk.page_end is not None:
                     previous.page_end = chunk.page_end

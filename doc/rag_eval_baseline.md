@@ -67,6 +67,16 @@
 > v4 增加：具体正文优先、拒答/证据引用约束、跨论文约束、
 > parentId 禁引、禁止猜测相邻 chunkId。  
 > 当前剩余：q005 碎块引用、q033 猜测不存在 chunkId、citation support 未独立度量。
+>
+> **2026-11-21 V11 碎块合并**（chunker v11，index v6，60 条）：
+>
+> - 源 428→427 chunks，索引 419→418，父块仍 84；
+> - 只合并 1 处：`p0004:s0002` 53→421 字；
+> - 检索：section_hit@5 0.942、MRR 0.830→**0.845**、noise@5 0.115、@10 0.962；
+> - 生成（prompt v4）：precision 0.768→**0.787**、recall 0.671→**0.677**、
+>   hit 0.846→**0.865**、negative_spurious 0.875；
+> - q005 从引用 `p0004` 改为引用 gold `p0008:s0003`；
+> - q002 gold 修正为 `p0004:s0002`（reference 对应 PentestAgent 三步，不是 2.1 节）。
 
 ## 0. P0 前后对比（52 条 answerable）
 

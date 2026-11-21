@@ -1,7 +1,7 @@
 {
   "paperId": "人工智能大模型安全机理研究",
   "chunker": "page",
-  "chunker_version": 10,
+  "chunker_version": 11,
   "markdown_sha256": "866329851974d9a01c77a6ef1160c9560d703863240625a85f7b1f263436404b",
   "chunks": [
     {
@@ -17,7 +17,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "人工智能大模型安全机理研究",
         "section_level": 1,
         "chunk_type": "title",
@@ -40,7 +40,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "Research on the Security Mechanism of Large Language Model",
         "section_level": 1,
         "chunk_type": "title",
@@ -65,7 +65,7 @@
       "parent_chunk_id": "人工智能大模型安全机理研究:par:p0002:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "0 引言",
         "section_level": 1,
         "chunk_type": "body",
@@ -87,7 +87,7 @@
       "parent_chunk_id": "人工智能大模型安全机理研究:par:p0002:s0001",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "0 引言",
         "section_level": 1,
         "chunk_type": "body",
@@ -109,7 +109,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "1 大模型安全研究现状",
         "section_level": 1,
         "chunk_type": "body",
@@ -130,7 +130,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "1 大模型安全研究现状 > 1.1 大模型安全威胁研究现状",
         "section_level": 2,
         "chunk_type": "body",
@@ -151,7 +151,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "1 大模型安全研究现状 > 1.2 大模型安全防御研究现状",
         "section_level": 2,
         "chunk_type": "body",
@@ -172,7 +172,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "1 大模型安全研究现状 > 1.3 复杂适应系统理论在网络安全中的应用",
         "section_level": 2,
         "chunk_type": "body",
@@ -193,7 +193,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "1 大模型安全研究现状 > 1.4 现有研究的不足与本文定位",
         "section_level": 2,
         "chunk_type": "body",
@@ -214,7 +214,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "2 人工智能大模型安全演进的三大 趋势",
         "section_level": 1,
         "chunk_type": "body",
@@ -235,7 +235,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "2 人工智能大模型安全演进的三大 趋势 > 2.1 攻击由人工化到智能化",
         "section_level": 2,
         "chunk_type": "body",
@@ -256,7 +256,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "2 人工智能大模型安全演进的三大 趋势 > 2.2 防御模式由被动化到体系化",
         "section_level": 2,
         "chunk_type": "body",
@@ -277,7 +277,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "2 人工智能大模型安全演进的三大 趋势 > 2.3 漏洞多样性更加突出",
         "section_level": 2,
         "chunk_type": "body",
@@ -298,7 +298,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "3 复杂适应系统视角下的大模型安 全机理",
         "section_level": 1,
         "chunk_type": "body",
@@ -319,7 +319,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "3 复杂适应系统视角下的大模型安 全机理 > 3.1 攻击-防御-漏洞三元结构",
         "section_level": 2,
         "chunk_type": "body",
@@ -342,7 +342,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "3 复杂适应系统视角下的大模型安 全机理 > 3.1 攻击-防御-漏洞三元结构 > 3.1.1 攻击的适应性扰动",
         "section_level": 3,
         "chunk_type": "body",
@@ -363,7 +363,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "3 复杂适应系统视角下的大模型安 全机理 > 3.1 攻击-防御-漏洞三元结构 > 3.1.2 防御的韧性增强",
         "section_level": 3,
         "chunk_type": "body",
@@ -384,7 +384,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "3 复杂适应系统视角下的大模型安 全机理 > 3.1 攻击-防御-漏洞三元结构 > 3.1.3 漏洞的结构性张力",
         "section_level": 3,
         "chunk_type": "body",
@@ -405,7 +405,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "3 复杂适应系统视角下的大模型安 全机理 > 3.2 安全外延向时间、空间维度拓展",
         "section_level": 2,
         "chunk_type": "body",
@@ -426,7 +426,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "3 复杂适应系统视角下的大模型安 全机理 > 3.3 技术、制度与开放构成三大要素",
         "section_level": 2,
         "chunk_type": "body",
@@ -447,7 +447,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "4 加快构建人工智能大模型安全理 论体系的建议",
         "section_level": 1,
         "chunk_type": "body",
@@ -468,7 +468,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "4 加快构建人工智能大模型安全理 论体系的建议 > 4.1 以一体化视角为导向完善安全技术体系",
         "section_level": 2,
         "chunk_type": "body",
@@ -489,7 +489,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "4 加快构建人工智能大模型安全理 论体系的建议 > 4.2 以分层分类为主线健全治理框架",
         "section_level": 2,
         "chunk_type": "body",
@@ -510,7 +510,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "4 加快构建人工智能大模型安全理 论体系的建议 > 4.3 以开放共赢为取向深化国际合作",
         "section_level": 2,
         "chunk_type": "body",
@@ -531,7 +531,7 @@
       "parent_chunk_id": null,
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "5 结语",
         "section_level": 1,
         "chunk_type": "body",
@@ -555,7 +555,7 @@
       "section": "0 引言",
       "metadata": {
         "chunker": "page",
-        "chunker_version": 10,
+        "chunker_version": 11,
         "section_path": "0 引言",
         "section_level": 1,
         "child_count": 2

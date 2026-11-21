@@ -44,6 +44,13 @@
       ],
       "reason": "3.1.1 标题/数据集信息在 p0009:s0001；指标表在 p0010:s0003；相对提升在 p0010:s0004",
       "migrated_from_v9": true
+    },
+    "q002": {
+      "query_sha256": "4a778b49559c959bae0fd6c3dc849c5ce243785a6a8baf6b11c990d8d54e1077",
+      "chunk_ids": [
+        "大语言模型驱动的网络渗透测试智能体综述:p0004:s0002"
+      ],
+      "reason": "reference_answer 对应 PentestAgent 框架的三步（初始角色引导/拦截反馈修正/边界动态调整），实际在 p0004；expected_section 2.1 指向 p0003 是 gold 偏差"
     }
   },
   "page_notes": {
