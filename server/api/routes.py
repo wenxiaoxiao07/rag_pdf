@@ -49,6 +49,17 @@ def _raise_scheduler(exc: SchedulerError) -> None:
     )
 
 
+@router.get("/sessions")
+def list_sessions(
+    request: Request,
+    user_id: str = Depends(_user_id),
+    limit: int = Query(30, ge=1, le=100),
+) -> dict:
+    return {
+        "items": _container(request).store.list_sessions(user_id, limit=limit)
+    }
+
+
 @router.post("/sessions")
 def create_session(
     body: CreateSessionRequest,
@@ -164,5 +175,20 @@ def health(request: Request) -> dict:
     return {
         "status": "ok",
         "queue_depth": container.queue.size(),
-        "db": str(container.settings.db_path),
+        "profile": container.config.profile,
     }
+
+
+@router.get("/health/ready")
+def health_ready(request: Request) -> JSONResponse:
+    container = _container(request)
+    summary = container.diagnostics.summary()
+    return JSONResponse(
+        summary,
+        status_code=200 if summary["ready"] else 503,
+    )
+
+
+@router.get("/diagnostics")
+def diagnostics(request: Request) -> dict:
+    return _container(request).diagnostics.summary()

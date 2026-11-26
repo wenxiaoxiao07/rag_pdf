@@ -106,6 +106,7 @@ class RagAnswerUnit:
         keyword: str = "",
         neighbors: int = 0,
         use_parents: bool = True,
+        history: list[dict[str, Any]] | None = None,
         emit: Callable[[str, dict[str, Any]], None] | None = None,
         cancel_check: Callable[[], bool] | None = None,
     ) -> AnswerResult:
@@ -140,6 +141,7 @@ class RagAnswerUnit:
             ),
             max_tokens=self.max_tokens,
             prompt=prompt,
+            history=history,
             emit=emit,
             cancel_check=cancel_check,
         )

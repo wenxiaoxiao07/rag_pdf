@@ -119,4 +119,5 @@ SERVER_HOST / SERVER_PORT / SERVER_START_WORKER / ...
 ```bash
 python -m unittest discover -s assistant/tests -v
 python -m unittest discover -s server/tests -v
+python -m assistant.diagnostics --json
 ```

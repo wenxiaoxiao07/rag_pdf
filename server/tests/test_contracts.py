@@ -126,6 +126,30 @@ class FinishContractTest(ContractTestBase):
         events = self.store.list_events(self.session.id)
         self.assertEqual(sum(1 for event in events if event.type == "run.started"), 1)
 
+    def test_run_progress_upsert(self) -> None:
+        _, run, _ = self.submit()
+        self.store.start_run(run.id)
+        self.store.update_run_progress(
+            run.id,
+            self.session.id,
+            current_step="retrieve",
+            status="running",
+            progress=0.4,
+        )
+        self.store.update_run_progress(
+            run.id,
+            self.session.id,
+            current_step="generate",
+            status="running",
+        )
+        progress = self.store.get_run_progress(run.id)
+        assert progress is not None
+        self.assertEqual(progress["current_step"], "generate")
+        self.assertEqual(progress["progress"], 0.4)
+        snapshot = self.store.snapshot(self.session.id)
+        assert snapshot is not None
+        self.assertIn(run.id, snapshot["run_progress"])
+
     def test_finish_is_idempotent_and_writes_one_message(self) -> None:
         _, run, _ = self.submit()
         message = {
@@ -305,7 +329,7 @@ class MigrationContractTest(unittest.TestCase):
             connection = sqlite3.connect(db_path)
             version = connection.execute("PRAGMA user_version").fetchone()[0]
             connection.close()
-            self.assertEqual(version, 2)
+            self.assertEqual(version, 3)
 
     def test_fingerprint_is_stable(self) -> None:
         first = payload_fingerprint("submit_query", {"query": "a", "top_k": 3})

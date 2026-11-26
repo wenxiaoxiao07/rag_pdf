@@ -129,6 +129,18 @@ class SQLiteStore:
                     created_at TEXT NOT NULL,
                     PRIMARY KEY (session_id, seq)
                 );
+                CREATE TABLE IF NOT EXISTS run_progress (
+                    run_id TEXT PRIMARY KEY,
+                    session_id TEXT NOT NULL,
+                    current_step TEXT,
+                    status TEXT,
+                    progress REAL,
+                    partial_answer TEXT,
+                    heartbeat_at TEXT,
+                    updated_at TEXT NOT NULL
+                );
+                CREATE INDEX IF NOT EXISTS idx_run_progress_session
+                    ON run_progress(session_id);
                 CREATE TABLE IF NOT EXISTS schema_migrations (
                     version INTEGER PRIMARY KEY,
                     applied_at TEXT NOT NULL
@@ -223,16 +235,49 @@ class SQLiteStore:
                 connection.execute(
                     "CREATE INDEX IF NOT EXISTS ix_events_run ON events(run_id, seq)"
                 )
+                connection.execute(
+                    "CREATE TABLE IF NOT EXISTS run_progress ("
+                    "run_id TEXT PRIMARY KEY, session_id TEXT NOT NULL, "
+                    "current_step TEXT, status TEXT, progress REAL, "
+                    "partial_answer TEXT, heartbeat_at TEXT, updated_at TEXT NOT NULL)"
+                )
+                connection.execute(
+                    "CREATE INDEX IF NOT EXISTS idx_run_progress_session "
+                    "ON run_progress(session_id)"
+                )
 
-                connection.execute("PRAGMA user_version = 2")
+                connection.execute("PRAGMA user_version = 3")
                 connection.execute(
                     "INSERT OR IGNORE INTO schema_migrations(version, applied_at) VALUES (?, ?)",
                     (2, _now()),
+                )
+                connection.execute(
+                    "INSERT OR IGNORE INTO schema_migrations(version, applied_at) VALUES (?, ?)",
+                    (3, _now()),
                 )
                 connection.commit()
             except Exception:
                 connection.rollback()
                 raise
+
+    def health(self) -> dict[str, Any]:
+        try:
+            with self._connect() as connection:
+                connection.execute("SELECT 1").fetchone()
+                version = int(
+                    connection.execute("PRAGMA user_version").fetchone()[0]
+                )
+            return {
+                "ok": True,
+                "path": str(self.path),
+                "schema_version": version,
+            }
+        except Exception as exc:  # noqa: BLE001
+            return {
+                "ok": False,
+                "path": str(self.path),
+                "error": f"{type(exc).__name__}: {exc}",
+            }
 
     # ------------------------------------------------------------------
     # sessions
@@ -252,6 +297,32 @@ class SQLiteStore:
         with self._connect() as connection:
             row = connection.execute("SELECT * FROM sessions WHERE id = ?", (session_id,)).fetchone()
         return self._row_to_session(row) if row else None
+
+    def list_sessions(self, user_id: str, limit: int = 30) -> list[dict[str, Any]]:
+        with self._connect() as connection:
+            rows = connection.execute(
+                "SELECT s.*, "
+                "(SELECT content FROM messages m WHERE m.session_id = s.id "
+                " ORDER BY m.rowid ASC LIMIT 1) AS title, "
+                "(SELECT content FROM messages m WHERE m.session_id = s.id "
+                " ORDER BY m.rowid DESC LIMIT 1) AS last_message, "
+                "(SELECT created_at FROM messages m WHERE m.session_id = s.id "
+                " ORDER BY m.rowid DESC LIMIT 1) AS last_message_at "
+                "FROM sessions s WHERE s.user_id = ? "
+                "ORDER BY s.updated_at DESC LIMIT ?",
+                (user_id, max(1, min(100, int(limit)))),
+            ).fetchall()
+        items: list[dict[str, Any]] = []
+        for row in rows:
+            session = self._row_to_session(row)
+            item = session.to_dict()
+            item.update(
+                title=str(row["title"] or "")[:120],
+                last_message=str(row["last_message"] or "")[:200],
+                last_message_at=row["last_message_at"],
+            )
+            items.append(item)
+        return items
 
     def set_session_active(self, session_id: str, run_id: str) -> None:
         with self._connect() as connection:
@@ -709,6 +780,15 @@ class SQLiteStore:
                 "UPDATE runs SET status = ?, started_at = ?, heartbeat_at = ? WHERE id = ?",
                 (RunStatus.RUNNING.value, now, now, run.id),
             )
+            connection.execute(
+                "INSERT INTO run_progress "
+                "(run_id, session_id, current_step, status, progress, partial_answer, "
+                "heartbeat_at, updated_at) VALUES (?, ?, 'start', 'running', 0, NULL, ?, ?) "
+                "ON CONFLICT(run_id) DO UPDATE SET "
+                "status = 'running', heartbeat_at = excluded.heartbeat_at, "
+                "updated_at = excluded.updated_at",
+                (run.id, run.session_id, now, now),
+            )
             self._append_event_conn(
                 connection,
                 run.session_id,
@@ -730,6 +810,49 @@ class SQLiteStore:
             raise
         finally:
             connection.close()
+
+    def update_run_progress(
+        self,
+        run_id: str,
+        session_id: str,
+        *,
+        current_step: str | None = None,
+        status: str | None = None,
+        progress: float | None = None,
+        partial_answer: str | None = None,
+    ) -> None:
+        now = _now()
+        with self._connect() as connection:
+            connection.execute(
+                "INSERT INTO run_progress "
+                "(run_id, session_id, current_step, status, progress, partial_answer, "
+                "heartbeat_at, updated_at) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?) "
+                "ON CONFLICT(run_id) DO UPDATE SET "
+                "current_step = COALESCE(excluded.current_step, run_progress.current_step), "
+                "status = COALESCE(excluded.status, run_progress.status), "
+                "progress = COALESCE(excluded.progress, run_progress.progress), "
+                "partial_answer = COALESCE(excluded.partial_answer, run_progress.partial_answer), "
+                "heartbeat_at = excluded.heartbeat_at, "
+                "updated_at = excluded.updated_at",
+                (
+                    run_id,
+                    session_id,
+                    current_step,
+                    status,
+                    progress,
+                    partial_answer,
+                    now,
+                    now,
+                ),
+            )
+
+    def get_run_progress(self, run_id: str) -> dict[str, Any] | None:
+        with self._connect() as connection:
+            row = connection.execute(
+                "SELECT * FROM run_progress WHERE run_id = ?", (run_id,)
+            ).fetchone()
+        return dict(row) if row else None
 
     def finish_run(
         self,
@@ -848,6 +971,10 @@ class SQLiteStore:
                 "WHERE id = ? AND status NOT IN (?, ?, ?)",
                 values,
             )
+            connection.execute(
+                "UPDATE run_progress SET status = ?, updated_at = ? WHERE run_id = ?",
+                (terminal, now, run.id),
+            )
             connection.commit()
             return True
         except Exception:
@@ -963,6 +1090,9 @@ class SQLiteStore:
                 "AND status IN ('queued', 'running') ORDER BY created_at ASC",
                 (session_id,),
             ).fetchall()
+            progress_rows = connection.execute(
+                "SELECT * FROM run_progress WHERE session_id = ?", (session_id,)
+            ).fetchall()
 
             active_run = None
             if session.active_run_id:
@@ -981,6 +1111,9 @@ class SQLiteStore:
                 "active_background_runs": [
                     self._row_to_run(row).to_dict() for row in active_background_rows
                 ],
+                "run_progress": {
+                    str(row["run_id"]): dict(row) for row in progress_rows
+                },
                 "last_seq": session.last_seq,
                 "has_more_messages": False,
                 "next_before": None,

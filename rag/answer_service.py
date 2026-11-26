@@ -9,6 +9,8 @@ import re
 from dataclasses import dataclass
 from typing import Any, Callable, Protocol
 
+from .steps import StepRecorder
+
 ANSWER_PROMPT_VERSION = "v4"
 
 SYSTEM_PROMPT = """你是论文知识库问答助手，只能依据用户提供的“检索片段”回答，不得使用片段之外的知识。
@@ -156,18 +158,37 @@ def _format_context(items: list[dict], max_chars: int) -> str:
     return "\n\n".join(blocks)
 
 
-def _build_messages(question: str, context: str, prompt: Any | None = None) -> list[dict]:
+def _build_messages(
+    question: str,
+    context: str,
+    prompt: Any | None = None,
+    history: list[dict] | None = None,
+) -> list[dict]:
     if prompt is not None and hasattr(prompt, "render_messages"):
-        return prompt.render_messages(question=question, context=context)
-    user = (
-        f"问题：{question}\n\n"
-        f"检索片段：\n\n{context}\n\n"
-        "请只依据以上片段回答，并在每个结论后标注 [chunkId]。"
-    )
-    return [
-        {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": user},
-    ]
+        messages = prompt.render_messages(question=question, context=context)
+    else:
+        user = (
+            f"问题：{question}\n\n"
+            f"检索片段：\n\n{context}\n\n"
+            "请只依据以上片段回答，并在每个结论后标注 [chunkId]。"
+        )
+        messages = [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": user},
+        ]
+    if history:
+        turns = [
+            {
+                "role": str(item.get("role")),
+                "content": str(item.get("content") or "").strip(),
+            }
+            for item in history
+            if item.get("role") in {"user", "assistant"}
+            and str(item.get("content") or "").strip()
+        ]
+        if turns:
+            return [messages[0], *turns, messages[-1]]
+    return messages
 
 
 def _normalise_citation(value: str) -> str:
@@ -245,57 +266,63 @@ def answer_question(
     temperature: float = 0.0,
     max_tokens: int = 2048,
     prompt: Any | None = None,
+    history: list[dict] | None = None,
     emit: Callable[[str, dict], None] | None = None,
     cancel_check: Callable[[], bool] | None = None,
 ) -> AnswerResult:
     """检索 → 上下文 → LLM → 引用校验，返回结构化结果。"""
 
-    results = retriever.search(
-        question,
-        top_k=top_k,
-        paper_id=paper_id,
-        year=year,
-        section=section,
-        keyword=keyword,
-    )
-    if not results:
-        raise NoResultsError("没有检索到符合条件的内容")
-
-    items = _expand_neighbors(results, retriever, neighbors)
-    context_items = _group_parent_items(items, retriever, use_parents)
-    context = _format_context(context_items, max_context_chars)
-    sources = _sources(items)
-    if emit is not None:
-        emit(
-            "retrieval.completed",
-            {
-                "retrieved": len(results),
-                "neighbors": len(items) - len(results),
-                "parents": sum(1 for item in context_items if item.get("is_parent")),
-                "context_chars": len(context),
-                "sources": sources,
-            },
+    steps = StepRecorder(emit)
+    with steps.step("retrieve", kind="retrieval"):
+        results = retriever.search(
+            question,
+            top_k=top_k,
+            paper_id=paper_id,
+            year=year,
+            section=section,
+            keyword=keyword,
         )
+        if not results:
+            raise NoResultsError("没有检索到符合条件的内容")
+
+        items = _expand_neighbors(results, retriever, neighbors)
+        context_items = _group_parent_items(items, retriever, use_parents)
+        context = _format_context(context_items, max_context_chars)
+        sources = _sources(items)
+        if emit is not None:
+            emit(
+                "retrieval.completed",
+                {
+                    "retrieved": len(results),
+                    "neighbors": len(items) - len(results),
+                    "parents": sum(1 for item in context_items if item.get("is_parent")),
+                    "context_chars": len(context),
+                    "sources": sources,
+                },
+            )
 
     if cancel_check is not None and cancel_check():
         raise AnswerCancelled("用户取消了本次运行")
 
-    messages = _build_messages(question, context, prompt)
-    answer = llm.chat(messages, temperature=temperature, max_tokens=max_tokens)
+    with steps.step("generate", kind="llm"):
+        messages = _build_messages(question, context, prompt, history)
+        answer = llm.chat(messages, temperature=temperature, max_tokens=max_tokens)
     if cancel_check is not None and cancel_check():
         raise AnswerCancelled("用户取消了本次运行")
 
-    answer = _normalise_answer(answer)
-    if not answer:
-        raise EmptyAnswerError(
-            "模型没有输出最终答案（可能被 max_tokens 截断，或 thinking 占满了 token）"
-        )
+    with steps.step("cite.validate", kind="validation"):
+        answer = _normalise_answer(answer)
+        if not answer:
+            raise EmptyAnswerError(
+                "模型没有输出最终答案（可能被 max_tokens 截断，或 thinking 占满了 token）"
+            )
 
-    valid_ids = {item["chunkId"] for item in items}
-    for item in context_items:
-        if item.get("is_parent"):
-            valid_ids.update(str(child) for child in item.get("child_ids") or [])
-    cited, invalid = _extract_citations(answer, valid_ids)
+        valid_ids = {item["chunkId"] for item in items}
+        for item in context_items:
+            if item.get("is_parent"):
+                valid_ids.update(str(child) for child in item.get("child_ids") or [])
+        cited, invalid = _extract_citations(answer, valid_ids)
+
     return AnswerResult(
         question=question,
         answer=answer,

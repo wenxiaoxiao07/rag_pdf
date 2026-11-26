@@ -9,6 +9,7 @@ import logging
 import threading
 from typing import Any, Callable
 
+from assistant.context import build_history
 from server.domain.models import AnswerResult, Run, RunKind, RunStatus, Task
 from server.domain.ports import AnswerUnit, Store, TaskQueue
 
@@ -73,11 +74,24 @@ class Worker:
 
         def emit(event_type: str, data: dict[str, Any]) -> None:
             self.store.append_event(run.session_id, event_type, data, run.id)
+            if event_type.startswith("step."):
+                progress = data.get("progress")
+                self.store.update_run_progress(
+                    run.id,
+                    run.session_id,
+                    current_step=str(data.get("name") or data.get("step_id") or ""),
+                    status=str(data.get("status") or ""),
+                    progress=float(progress) if progress is not None else None,
+                )
 
         def cancel_check() -> bool:
             current = self.store.get_run(run.id)
             return bool(current and current.cancel_requested)
 
+        history = build_history(
+            self.store.list_messages(run.session_id),
+            exclude_run_id=run.id,
+        )
         try:
             result: AnswerResult = self.answer_unit.run(
                 str(run.input.get("query") or ""),
@@ -88,6 +102,7 @@ class Worker:
                 keyword=str(run.input.get("keyword") or ""),
                 neighbors=int(run.input.get("neighbors", 0) or 0),
                 use_parents=bool(run.input.get("use_parents", True)),
+                history=history,
                 emit=emit,
                 cancel_check=cancel_check,
             )

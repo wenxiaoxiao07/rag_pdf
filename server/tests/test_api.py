@@ -48,10 +48,26 @@ class FakeAnswerUnit:
         keyword: str = "",
         neighbors: int = 0,
         use_parents: bool = True,
+        history: list[dict[str, Any]] | None = None,
         emit: Callable[[str, dict[str, Any]], None] | None = None,
         cancel_check: Callable[[], bool] | None = None,
     ) -> AnswerResult:
         self.calls += 1
+        if emit is not None:
+            emit(
+                "step.started",
+                {"step_id": "retrieve", "name": "retrieve", "kind": "retrieval", "status": "running"},
+            )
+            emit(
+                "step.completed",
+                {
+                    "step_id": "retrieve",
+                    "name": "retrieve",
+                    "kind": "retrieval",
+                    "status": "completed",
+                    "duration_ms": 1.0,
+                },
+            )
         self.last_kwargs = {
             "query": query,
             "top_k": top_k,
@@ -61,6 +77,7 @@ class FakeAnswerUnit:
             "keyword": keyword,
             "neighbors": neighbors,
             "use_parents": use_parents,
+            "history": history,
         }
         emit(
             "retrieval.completed",
@@ -175,8 +192,13 @@ class ApiFlowTest(ApiTestBase):
         self.assertIn("retrieval.completed", types)
         self.assertIn("run.completed", types)
         self.assertIn("message.created", types)
+        self.assertIn("step.started", types)
+        self.assertIn("step.completed", types)
         self.assertIn("answer.completed", types)
         self.assertTrue(all(event.event_version == 1 for event in events))
+        progress = snapshot["run_progress"][run["id"]]
+        self.assertEqual(progress["status"], "completed")
+        self.assertEqual(progress["current_step"], "retrieve")
 
     def test_command_id_is_idempotent(self) -> None:
         session_id = self.create_session()
@@ -224,6 +246,18 @@ class ApiFlowTest(ApiTestBase):
         self.assertEqual(response.status_code, 409, response.text)
         self.assertEqual(response.json()["detail"]["code"], "command_id_conflict")
 
+    def test_second_turn_receives_bounded_history(self) -> None:
+        session_id = self.create_session()
+        first = self.submit(session_id, command_id="turn-1", query="第一问")
+        self.wait_run(first["run_id"])
+        second = self.submit(session_id, command_id="turn-2", query="第二问")
+        self.wait_run(second["run_id"])
+
+        history = self.answer.last_kwargs["history"]
+        self.assertEqual([item["role"] for item in history], ["user", "assistant"])
+        self.assertEqual(history[0]["content"], "第一问")
+        self.assertIn("答案：第一问", history[1]["content"])
+
     def test_submit_passes_filters_to_answer_unit(self) -> None:
         session_id = self.create_session()
         response = self.client.post(
@@ -246,6 +280,17 @@ class ApiFlowTest(ApiTestBase):
         self.assertEqual(self.answer.last_kwargs["keyword"], "安全")
         self.assertEqual(self.answer.last_kwargs["neighbors"], 1)
         self.assertFalse(self.answer.last_kwargs["use_parents"])
+
+    def test_session_list(self) -> None:
+        session_id = self.create_session()
+        accepted = self.submit(session_id, query="列表问题")
+        self.wait_run(accepted["run_id"])
+        response = self.client.get("/api/v1/sessions", headers=self.headers)
+        self.assertEqual(response.status_code, 200, response.text)
+        items = response.json()["items"]
+        self.assertEqual(items[0]["id"], session_id)
+        self.assertEqual(items[0]["title"], "列表问题")
+        self.assertIn("答案", items[0]["last_message"])
 
     def test_forbidden_for_other_user(self) -> None:
         session_id = self.create_session(user="u1")
@@ -273,6 +318,15 @@ class ApiFlowTest(ApiTestBase):
         response = self.client.get("/api/v1/health")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["status"], "ok")
+        self.assertEqual(response.json()["profile"], "test")
+
+    def test_readiness_and_diagnostics(self) -> None:
+        ready = self.client.get("/api/v1/health/ready")
+        self.assertIn(ready.status_code, {200, 503})
+        self.assertIn("ready", ready.json())
+        diagnostics = self.client.get("/api/v1/diagnostics")
+        self.assertEqual(diagnostics.status_code, 200)
+        self.assertIn("items", diagnostics.json())
 
 
 class QueuedCancelTest(ApiTestBase):

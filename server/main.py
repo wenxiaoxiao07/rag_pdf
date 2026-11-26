@@ -17,6 +17,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from assistant.config import AppConfig, load_config
+from assistant.diagnostics import DiagnosticService
 from assistant.models import ModelRegistry
 from assistant.prompts import PromptRegistry
 from server.adapters.memory_queue import MemoryTaskQueue
@@ -45,6 +46,13 @@ def create_app(
     prompt_registry = PromptRegistry(app_config.prompts.dir)
     prompt_registry.get(app_config.answer.prompt)
     store = store or SQLiteStore(settings.db_path)
+    diagnostics = DiagnosticService(
+        app_config,
+        models=model_registry,
+        prompts=prompt_registry,
+        index_dir=settings.index_dir,
+        db_health=getattr(store, "health", None),
+    )
     queue = queue or MemoryTaskQueue()
     answer_unit = answer_unit or RagAnswerUnit(
         settings.index_dir,
@@ -62,6 +70,7 @@ def create_app(
         config=app_config,
         models=model_registry,
         prompts=prompt_registry,
+        diagnostics=diagnostics,
         store=store,
         queue=queue,
         answer_unit=answer_unit,

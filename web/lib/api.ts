@@ -2,6 +2,7 @@ import type {
   CommandResponse,
   Run,
   Session,
+  SessionSummary,
   Snapshot,
 } from "./types";
 
@@ -55,6 +56,16 @@ export function createSession(userId: string): Promise<Session> {
   return request<Session>(
     "/api/v1/sessions",
     { method: "POST", body: JSON.stringify({}) },
+    userId,
+  );
+}
+
+export function listSessions(
+  userId: string,
+): Promise<{ items: SessionSummary[] }> {
+  return request<{ items: SessionSummary[] }>(
+    "/api/v1/sessions",
+    { method: "GET" },
     userId,
   );
 }

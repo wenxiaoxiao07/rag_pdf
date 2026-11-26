@@ -20,6 +20,12 @@ export interface Session {
   updated_at: string;
 }
 
+export interface SessionSummary extends Session {
+  title: string;
+  last_message: string;
+  last_message_at: string | null;
+}
+
 export interface Message {
   id: string;
   role: "user" | "assistant" | "system";
@@ -84,6 +90,17 @@ export interface AnswerResult {
   context_chars: number;
 }
 
+export interface RunProgress {
+  run_id: string;
+  session_id: string;
+  current_step: string | null;
+  status: string | null;
+  progress: number | null;
+  partial_answer: string | null;
+  heartbeat_at: string | null;
+  updated_at: string;
+}
+
 export interface Snapshot {
   session: Session;
   messages: Message[];
@@ -91,9 +108,21 @@ export interface Snapshot {
   active_run: Run | null;
   active_foreground_run: Run | null;
   active_background_runs: Run[];
+  run_progress: Record<string, RunProgress>;
   last_seq: number;
   has_more_messages: boolean;
   next_before: string | null;
+}
+
+export interface Step {
+  run_id: string;
+  step_id: string;
+  name: string;
+  kind: string;
+  status: "running" | "completed" | "failed";
+  duration_ms?: number;
+  error_type?: string;
+  error?: string;
 }
 
 export interface EventEnvelope {

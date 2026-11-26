@@ -13,8 +13,10 @@ function roleLabel(role: string) {
 export default function HomePage() {
   const {
     sessionId,
+    sessions,
     snapshot,
     sources,
+    steps,
     connection,
     error,
     loading,
@@ -23,6 +25,7 @@ export default function HomePage() {
     send,
     cancel,
     newSession,
+    selectSession,
   } = useChatSession();
   const [question, setQuestion] = useState("");
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -49,6 +52,23 @@ export default function HomePage() {
           <p className="subtitle">论文知识库检索与问答</p>
         </div>
         <div className="topbar-actions">
+          <select
+            className="session-select"
+            value={sessionId ?? ""}
+            onChange={(event) => void selectSession(event.target.value)}
+            disabled={loading || busy || sessions.length === 0}
+            aria-label="切换会话"
+          >
+            {sessions.length === 0 ? (
+              <option value="">暂无会话</option>
+            ) : (
+              sessions.map((session) => (
+                <option key={session.id} value={session.id}>
+                  {session.title || `会话 ${session.id.slice(0, 8)}`}
+                </option>
+              ))
+            )}
+          </select>
           <span className={`connection ${connection}`}>
             {connection === "open"
               ? "已连接"
@@ -165,6 +185,39 @@ export default function HomePage() {
                     <div className="source-parent">
                       parent: {source.parent_chunk_id}
                     </div>
+                  ) : null}
+                </article>
+              ))}
+            </div>
+          )}
+
+          <div className="panel-header steps-header">
+            <h2>步骤</h2>
+            <span className="muted">{steps.length} 个阶段</span>
+          </div>
+          {steps.length === 0 ? (
+            <p className="muted">运行时步骤会在这里实时出现。</p>
+          ) : (
+            <div className="step-list">
+              {steps.map((step) => (
+                <article
+                  className={`step-card ${step.status}`}
+                  key={`${step.run_id}-${step.step_id}`}
+                >
+                  <div className="step-title">
+                    <span className={`step-dot ${step.status}`} />
+                    <span>{step.name}</span>
+                    {typeof step.duration_ms === "number" ? (
+                      <span className="step-duration">
+                        {Math.round(step.duration_ms)} ms
+                      </span>
+                    ) : null}
+                  </div>
+                  <div className="step-meta">
+                    {step.kind} · {step.status}
+                  </div>
+                  {step.error ? (
+                    <div className="step-error">{step.error}</div>
                   ) : null}
                 </article>
               ))}

@@ -10,11 +10,13 @@ from jinja2 import UndefinedError
 from pydantic import ValidationError
 
 from assistant.config import ConfigError, load_config
+from assistant.context import build_history
 from assistant.models import ModelError, ModelRegistry
 from assistant.prompts import PromptError, PromptRegistry
 from rag.answer_service import _build_messages, answer_question
 from rag.embedder import HashEmbedder
 from rag.llm import EchoClient
+from rag.steps import StepRecorder
 
 
 class _FakeRetriever:
@@ -179,6 +181,49 @@ class PromptTest(unittest.TestCase):
         self.assertEqual(result.prompt_version, "v4")
         self.assertEqual(result.prompt_hash, spec.sha256)
         self.assertEqual(llm.messages, spec.render_messages(question="测试问题", context=result.context))
+
+    def test_step_events_and_history(self) -> None:
+        events: list[tuple[str, dict]] = []
+        result = answer_question(
+            _FakeRetriever(),
+            _FakeLLM(),
+            "测试问题",
+            top_k=1,
+            history=[{"role": "user", "content": "上一问"}, {"role": "assistant", "content": "上一答"}],
+            emit=lambda event_type, data: events.append((event_type, data)),
+        )
+        types = [event_type for event_type, _ in events]
+        self.assertIn("step.started", types)
+        self.assertIn("step.completed", types)
+        names = [data.get("name") for event_type, data in events if event_type == "step.started"]
+        self.assertEqual(names, ["retrieve", "generate", "cite.validate"])
+        self.assertIn("step.completed", types)
+        self.assertEqual(result.answer, "答案 [p:c1]")
+
+    def test_step_recorder_marks_failure(self) -> None:
+        events: list[tuple[str, dict]] = []
+        with self.assertRaises(RuntimeError):
+            with StepRecorder(lambda event_type, data: events.append((event_type, data))).step("bad"):
+                raise RuntimeError("boom")
+        self.assertEqual([event_type for event_type, _ in events], ["step.started", "step.failed"])
+        self.assertEqual(events[-1][1]["status"], "failed")
+
+
+class ContextTest(unittest.TestCase):
+    def test_build_history_excludes_current_run_and_bounds_size(self) -> None:
+        messages = [
+            {"role": "user", "content": "旧问题", "run_id": "old"},
+            {"role": "assistant", "content": "旧答案", "run_id": "old"},
+            {"role": "user", "content": "当前问题", "run_id": "current"},
+        ]
+        history = build_history(messages, exclude_run_id="current", max_turns=2)
+        self.assertEqual(
+            history,
+            [
+                {"role": "user", "content": "旧问题"},
+                {"role": "assistant", "content": "旧答案"},
+            ],
+        )
 
 
 class ModelRegistryTest(unittest.TestCase):

@@ -8,14 +8,17 @@ import {
   createSession,
   eventsUrl,
   getSnapshot,
+  listSessions,
   submitQuery,
 } from "@/lib/api";
 import type {
   AnswerEventData,
   EventEnvelope,
   RetrievalEventData,
+  SessionSummary,
   Snapshot,
   Source,
+  Step,
 } from "@/lib/types";
 
 const USER_KEY = "rag_pdf_cloud_user_id";
@@ -40,7 +43,9 @@ export function useChatSession() {
   const [userId, setUserId] = useState("");
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
+  const [sessions, setSessions] = useState<SessionSummary[]>([]);
   const [sources, setSources] = useState<Source[]>([]);
+  const [steps, setSteps] = useState<Step[]>([]);
   const [connection, setConnection] = useState<ConnectionStatus>("connecting");
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
@@ -70,6 +75,15 @@ export function useChatSession() {
     setSnapshot(next);
   }, []);
 
+  const refreshSessions = useCallback(async () => {
+    const uid = userIdRef.current;
+    if (!uid) {
+      return;
+    }
+    const { items } = await listSessions(uid);
+    setSessions(items);
+  }, []);
+
   useEffect(() => {
     const id = ensureUserId();
     userIdRef.current = id;
@@ -96,6 +110,7 @@ export function useChatSession() {
             setSessionId(sid);
             setSnapshot(existing);
             setLoading(false);
+            void refreshSessions().catch(() => undefined);
             return;
           } catch (err) {
             if (!(err instanceof ApiError) || err.status !== 404) {
@@ -116,6 +131,7 @@ export function useChatSession() {
         if (cancelled) return;
         lastSeqRef.current = fresh.last_seq;
         setSnapshot(fresh);
+        void refreshSessions().catch(() => undefined);
       } catch (err) {
         if (!cancelled) {
           setError(err instanceof Error ? err.message : "初始化会话失败");
@@ -131,7 +147,7 @@ export function useChatSession() {
     return () => {
       cancelled = true;
     };
-  }, [userId]);
+  }, [userId, refreshSessions]);
 
   useEffect(() => {
     if (!userId || !sessionId) {
@@ -174,6 +190,30 @@ export function useChatSession() {
       }
 
       if (
+        envelope.type === "step.started" ||
+        envelope.type === "step.completed" ||
+        envelope.type === "step.failed"
+      ) {
+        const data = envelope.data as unknown as Omit<Step, "run_id">;
+        const step: Step = {
+          ...data,
+          run_id: envelope.run_id ?? "",
+        };
+        setSteps((current) => {
+          const index = current.findIndex(
+            (item) =>
+              item.run_id === step.run_id && item.step_id === step.step_id,
+          );
+          if (index < 0) {
+            return [...current, step];
+          }
+          const next = [...current];
+          next[index] = { ...next[index], ...step };
+          return next;
+        });
+      }
+
+      if (
         envelope.type === "answer.completed" ||
         envelope.type === "run.completed"
       ) {
@@ -199,6 +239,9 @@ export function useChatSession() {
       if (envelope.type === "run.queued" || envelope.type === "run.started") {
         setPending(true);
         setSources([]);
+        if (envelope.type === "run.queued") {
+          setSteps([]);
+        }
       }
 
       if (
@@ -267,6 +310,33 @@ export function useChatSession() {
     }
   }, [refresh, snapshot]);
 
+  const selectSession = useCallback(
+    async (nextSessionId: string) => {
+      const uid = userIdRef.current;
+      if (!uid || !nextSessionId || nextSessionId === sessionIdRef.current) {
+        return;
+      }
+      setLoading(true);
+      setError("");
+      try {
+        const next = await getSnapshot(nextSessionId, uid);
+        window.localStorage.setItem(SESSION_KEY, nextSessionId);
+        sessionIdRef.current = nextSessionId;
+        lastSeqRef.current = next.last_seq;
+        setSessionId(nextSessionId);
+        setSnapshot(next);
+        setSources([]);
+        setSteps([]);
+        void refreshSessions().catch(() => undefined);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "切换会话失败");
+      } finally {
+        setLoading(false);
+      }
+    },
+    [refreshSessions],
+  );
+
   const newSession = useCallback(async () => {
     const uid = userIdRef.current;
     if (!uid) {
@@ -281,15 +351,17 @@ export function useChatSession() {
       lastSeqRef.current = 0;
       setSessionId(created.id);
       setSources([]);
+      setSteps([]);
       const fresh = await getSnapshot(created.id, uid);
       lastSeqRef.current = fresh.last_seq;
       setSnapshot(fresh);
+      void refreshSessions().catch(() => undefined);
     } catch (err) {
       setError(err instanceof Error ? err.message : "新建会话失败");
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [refreshSessions]);
 
   const activeRun =
     snapshot?.active_foreground_run ??
@@ -306,8 +378,10 @@ export function useChatSession() {
   return {
     userId,
     sessionId,
+    sessions,
     snapshot,
     sources,
+    steps,
     connection,
     error,
     loading,
@@ -317,5 +391,6 @@ export function useChatSession() {
     send,
     cancel,
     newSession,
+    selectSession,
   };
 }

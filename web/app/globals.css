@@ -101,6 +101,20 @@ button.danger {
   gap: 0.65rem;
 }
 
+.session-select {
+  max-width: 220px;
+  padding: 0.35rem 0.55rem;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: rgba(14, 21, 41, 0.9);
+  color: var(--text);
+  font-size: 0.78rem;
+}
+
+.session-select:disabled {
+  opacity: 0.6;
+}
+
 .connection {
   font-size: 0.78rem;
   padding: 0.35rem 0.6rem;
@@ -346,6 +360,79 @@ button.danger {
   color: #93c5fd;
   font-size: 0.7rem;
   margin-top: 0.35rem;
+  overflow-wrap: anywhere;
+}
+
+.steps-header {
+  border-top: 1px solid var(--border);
+  margin-top: 0.2rem;
+}
+
+.step-list {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 0.8rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.step-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(14, 21, 41, 0.85);
+  padding: 0.55rem 0.65rem;
+}
+
+.step-card.failed {
+  border-color: rgba(248, 113, 113, 0.55);
+}
+
+.step-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 620;
+}
+
+.step-duration {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.step-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--muted);
+}
+
+.step-dot.running {
+  background: var(--accent-2);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.12);
+}
+
+.step-dot.completed {
+  background: #34d399;
+}
+
+.step-dot.failed {
+  background: #f87171;
+}
+
+.step-meta {
+  color: var(--muted);
+  font-size: 0.68rem;
+  margin-top: 0.25rem;
+}
+
+.step-error {
+  color: #fca5a5;
+  font-size: 0.7rem;
+  margin-top: 0.25rem;
   overflow-wrap: anywhere;
 }
 

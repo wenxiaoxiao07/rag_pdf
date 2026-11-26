@@ -65,6 +65,15 @@ curl -s -X POST http://127.0.0.1:8000/api/v1/sessions/<sid>/commands \
   的数据模型已预留，Phase 2 接入 API。
 - 同一 `command_id` 复用不同 payload 返回 `409 command_id_conflict`。
 
+### 会话列表
+
+```bash
+curl -s 'http://127.0.0.1:8000/api/v1/sessions?limit=30' -H 'X-User-Id: u1'
+```
+
+返回 `{items: [...]}`，包含 `title`（首条用户消息）、`last_message` 和
+`last_message_at`。
+
 ### 快照
 
 ```bash
@@ -81,6 +90,7 @@ curl -s http://127.0.0.1:8000/api/v1/sessions/<sid>/snapshot -H 'X-User-Id: u1'
   "active_foreground_run": null,
   "active_background_runs": [],
   "runs": [],
+  "run_progress": {},
   "last_seq": 8,
   "has_more_messages": false,
   "next_before": null
@@ -98,6 +108,7 @@ curl -N 'http://127.0.0.1:8000/api/v1/sessions/<sid>/events?after=0&user_id=u1'
 - 事件类型：
   - `run.queued`
   - `run.started`
+  - `step.started` / `step.completed` / `step.failed`
   - `retrieval.completed`
   - `message.created`
   - `run.completed`（canonical）
@@ -106,6 +117,7 @@ curl -N 'http://127.0.0.1:8000/api/v1/sessions/<sid>/events?after=0&user_id=u1'
   - `run.cancelled`
   - `run.failed`
 - 事件 envelope 带 `event_version` / `durable` / `seq`；`seq` 按 session 单调递增。
+- step 事件同时更新 `run_progress`，用于刷新页面后恢复当前阶段。
 - `EventSource` 不能自定义 header，MVP 用 `?user_id=` 作为开发期身份；真实部署应换成同站 Cookie 或短时效 stream token。
 
 ### Run / Health
@@ -113,7 +125,13 @@ curl -N 'http://127.0.0.1:8000/api/v1/sessions/<sid>/events?after=0&user_id=u1'
 ```bash
 curl -s http://127.0.0.1:8000/api/v1/runs/<run_id> -H 'X-User-Id: u1'
 curl -s http://127.0.0.1:8000/api/v1/health
+curl -s http://127.0.0.1:8000/api/v1/health/ready
+curl -s http://127.0.0.1:8000/api/v1/diagnostics
 ```
+
+`/health` 是轻量存活检查；`/health/ready` 会检查配置、提示词、模型配置、
+索引、SQLite 和磁盘，异常时返回 503。`python -m assistant.diagnostics --json`
+可在终端做同样的检查。
 
 OpenAPI 文档：`http://127.0.0.1:8000/docs`。
 
