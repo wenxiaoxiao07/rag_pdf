@@ -225,11 +225,14 @@ def build_llm_client(
     enable_thinking: bool = LLM_ENABLE_THINKING,
     load_in_4bit: bool = LLM_LOAD_IN_4BIT,
     device_map: str = LLM_DEVICE_MAP,
+    timeout: float = 180.0,
 ):
     if provider == "echo":
         return EchoClient()
     if provider == "openai":
-        return OpenAIChatClient(base_url=base_url, model=model, api_key=api_key)
+        return OpenAIChatClient(
+            base_url=base_url, model=model, api_key=api_key, timeout=timeout
+        )
     if provider == "local":
         return LocalChatClient(
             model_path=model_path or model,

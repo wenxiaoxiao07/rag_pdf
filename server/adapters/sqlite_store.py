@@ -364,6 +364,7 @@ class SQLiteStore:
         kind: RunKind,
         lane: RunLane,
         user_message: str,
+        config_snapshot: dict[str, Any] | None = None,
     ) -> tuple[dict[str, Any], Run, bool]:
         """Atomically accept submit_query and create its run.
 
@@ -429,8 +430,8 @@ class SQLiteStore:
             connection.execute(
                 "INSERT INTO runs "
                 "(id, session_id, command_id, type, status, kind, lane, input_json, "
-                "cancel_requested, attempt, created_at) "
-                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, 1, ?)",
+                "config_json, cancel_requested, attempt, created_at) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 1, ?)",
                 (
                     run_id,
                     session_id,
@@ -440,6 +441,9 @@ class SQLiteStore:
                     kind.value,
                     lane.value,
                     json.dumps(payload, ensure_ascii=False),
+                    json.dumps(config_snapshot, ensure_ascii=False)
+                    if config_snapshot is not None
+                    else None,
                     now,
                 ),
             )

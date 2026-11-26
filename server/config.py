@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -26,3 +27,19 @@ class Settings:
     start_worker: bool = os.environ.get("SERVER_START_WORKER", "1") == "1"
     host: str = os.environ.get("SERVER_HOST", "127.0.0.1")
     port: int = int(os.environ.get("SERVER_PORT", "8000"))
+
+    @classmethod
+    def from_app_config(cls, config: Any) -> "Settings":
+        """Compatibility view over the typed AppConfig."""
+
+        return cls(
+            db_path=Path(config.storage.db_path),
+            index_dir=Path(config.storage.index_dir),
+            cors_origins=list(config.server.cors_origins),
+            sse_poll_seconds=float(config.server.sse_poll_seconds),
+            worker_poll_seconds=float(config.server.worker_poll_seconds),
+            rate_limit_per_minute=int(config.server.rate_limit_per_minute),
+            start_worker=bool(config.server.start_worker),
+            host=str(config.server.host),
+            port=int(config.server.port),
+        )

@@ -65,6 +65,9 @@ class AnswerResult:
     sources: list[dict]
     provider: str
     model: str
+    prompt_id: str = "answer"
+    prompt_version: str = ANSWER_PROMPT_VERSION
+    prompt_hash: str = ""
     context: str = ""
     retrieved: int = 0
     context_chars: int = 0
@@ -153,7 +156,9 @@ def _format_context(items: list[dict], max_chars: int) -> str:
     return "\n\n".join(blocks)
 
 
-def _build_messages(question: str, context: str) -> list[dict]:
+def _build_messages(question: str, context: str, prompt: Any | None = None) -> list[dict]:
+    if prompt is not None and hasattr(prompt, "render_messages"):
+        return prompt.render_messages(question=question, context=context)
     user = (
         f"问题：{question}\n\n"
         f"检索片段：\n\n{context}\n\n"
@@ -239,6 +244,7 @@ def answer_question(
     max_context_chars: int = 12000,
     temperature: float = 0.0,
     max_tokens: int = 2048,
+    prompt: Any | None = None,
     emit: Callable[[str, dict], None] | None = None,
     cancel_check: Callable[[], bool] | None = None,
 ) -> AnswerResult:
@@ -274,7 +280,7 @@ def answer_question(
     if cancel_check is not None and cancel_check():
         raise AnswerCancelled("用户取消了本次运行")
 
-    messages = _build_messages(question, context)
+    messages = _build_messages(question, context, prompt)
     answer = llm.chat(messages, temperature=temperature, max_tokens=max_tokens)
     if cancel_check is not None and cancel_check():
         raise AnswerCancelled("用户取消了本次运行")
@@ -298,6 +304,9 @@ def answer_question(
         sources=sources,
         provider=getattr(llm, "provider", "unknown"),
         model=model_label(llm),
+        prompt_id=str(getattr(prompt, "id", "answer")),
+        prompt_version=str(getattr(prompt, "version", ANSWER_PROMPT_VERSION)),
+        prompt_hash=str(getattr(prompt, "sha256", "")),
         context=context,
         retrieved=len(results),
         context_chars=len(context),

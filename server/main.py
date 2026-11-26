@@ -16,6 +16,9 @@ import uvicorn
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from assistant.config import AppConfig, load_config
+from assistant.models import ModelRegistry
+from assistant.prompts import PromptRegistry
 from server.adapters.memory_queue import MemoryTaskQueue
 from server.adapters.rag_unit import RagAnswerUnit
 from server.adapters.sqlite_store import SQLiteStore
@@ -34,16 +37,31 @@ def create_app(
     store=None,
     queue=None,
     answer_unit=None,
+    config: AppConfig | None = None,
 ) -> FastAPI:
-    settings = settings or Settings()
+    app_config = config or load_config()
+    settings = settings or Settings.from_app_config(app_config)
+    model_registry = ModelRegistry(app_config)
+    prompt_registry = PromptRegistry(app_config.prompts.dir)
+    prompt_registry.get(app_config.answer.prompt)
     store = store or SQLiteStore(settings.db_path)
     queue = queue or MemoryTaskQueue()
-    answer_unit = answer_unit or RagAnswerUnit(settings.index_dir)
-    scheduler = Scheduler(store, queue)
+    answer_unit = answer_unit or RagAnswerUnit(
+        settings.index_dir,
+        model_registry=model_registry,
+        prompt_registry=prompt_registry,
+        prompt_ref=app_config.answer.prompt,
+        retrieval_config=app_config.retrieval,
+        answer_config=app_config.answer,
+    )
+    scheduler = Scheduler(store, queue, config_snapshot=app_config.to_snapshot())
     worker = Worker(store, queue, answer_unit, poll_seconds=settings.worker_poll_seconds)
 
     container = SimpleNamespace(
         settings=settings,
+        config=app_config,
+        models=model_registry,
+        prompts=prompt_registry,
         store=store,
         queue=queue,
         answer_unit=answer_unit,
@@ -89,7 +107,7 @@ app = create_app()
 
 def run() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
-    settings = Settings()
+    settings = Settings.from_app_config(load_config())
     uvicorn.run(
         "server.main:app",
         host=settings.host,

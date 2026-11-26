@@ -182,6 +182,7 @@ class AnswerResult:
     model: str = ""
     prompt_id: str = "answer"
     prompt_version: str = "v4"
+    prompt_hash: str = ""
     context: str = ""
     retrieved: int = 0
     context_chars: int = 0
@@ -196,6 +197,7 @@ class AnswerResult:
             "model": self.model,
             "prompt_id": self.prompt_id,
             "prompt_version": self.prompt_version,
+            "prompt_hash": self.prompt_hash,
             "retrieved": self.retrieved,
             "context_chars": self.context_chars,
         }

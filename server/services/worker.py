@@ -129,6 +129,7 @@ class Worker:
             "model": result.model,
             "prompt_id": result.prompt_id,
             "prompt_version": result.prompt_version,
+            "prompt_hash": result.prompt_hash,
             "retrieved": result.retrieved,
             "context_chars": result.context_chars,
         }

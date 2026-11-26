@@ -53,7 +53,7 @@ web/  Next.js + React + TypeScript
 `server/` 的 Python 后端。启动：
 
 ```bash
-# 终端 1：Python 后端（默认 echo，不需要 GPU）
+# 终端 1：Python 后端（默认 dev profile：echo，不需要 GPU）
 uvicorn server.main:app --host 127.0.0.1 --port 8000
 
 # 终端 2：前端
@@ -68,6 +68,15 @@ cd web
 source scripts/env.sh
 npm install
 ```
+
+后端配置优先读 `config/app.yaml`，用 profile 切换本地/API 模型：
+
+```bash
+ASSISTANT_PROFILE=local-gpu uvicorn server.main:app --host 127.0.0.1 --port 8000
+```
+
+旧的 `RAG_*` / `SERVER_*` 环境变量仍然兼容。详见
+[doc/configuration.md](doc/configuration.md)。
 
 `web/scripts/env.sh` 会把 npm/Next/Playwright 等缓存限制在 `web/` 内，
 `TMPDIR` 指向项目根目录 `.tmp/`。

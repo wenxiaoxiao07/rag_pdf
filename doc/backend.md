@@ -119,6 +119,9 @@ OpenAPI 文档：`http://127.0.0.1:8000/docs`。
 
 ## 启动
 
+配置来自 `config/app.yaml`，profile 用 `ASSISTANT_PROFILE` 选择；旧的
+`RAG_*` / `SERVER_*` 环境变量仍然兼容。详见 [configuration.md](configuration.md)。
+
 ```bash
 # 默认 LLM provider 是 echo（不接生成模型，验证链路）
 uvicorn server.main:app --host 127.0.0.1 --port 8000
@@ -156,6 +159,7 @@ uvicorn server.main:app --host 127.0.0.1 --port 8000
 
 ```bash
 python -m unittest discover -s server/tests -v
+python -m unittest discover -s assistant/tests -v
 ```
 
 测试使用 `FakeAnswerUnit`，不加载 embedding/LLM，覆盖：

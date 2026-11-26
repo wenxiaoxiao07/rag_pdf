@@ -58,9 +58,16 @@ class InvalidCommand(SchedulerError):
 
 
 class Scheduler:
-    def __init__(self, store: Store, queue: TaskQueue) -> None:
+    def __init__(
+        self,
+        store: Store,
+        queue: TaskQueue,
+        *,
+        config_snapshot: dict[str, Any] | None = None,
+    ) -> None:
         self.store = store
         self.queue = queue
+        self.config_snapshot = config_snapshot
 
     def create_session(self, user_id: str) -> Session:
         return self.store.create_session(user_id)
@@ -158,6 +165,7 @@ class Scheduler:
                 kind=RunKind.CHAT,
                 lane=RunLane.FOREGROUND,
                 user_message=query,
+                config_snapshot=self.config_snapshot,
             )
         except ActiveRunConflictError as exc:
             raise Conflict(f"会话已有运行中的任务：{exc}") from exc

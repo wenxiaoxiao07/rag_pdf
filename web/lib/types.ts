@@ -79,6 +79,7 @@ export interface AnswerResult {
   model: string;
   prompt_id?: string;
   prompt_version?: string;
+  prompt_hash?: string;
   retrieved: number;
   context_chars: number;
 }

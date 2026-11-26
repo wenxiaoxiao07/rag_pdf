@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from rag import config as rag_config
-from rag.answer_service import ANSWER_PROMPT_VERSION, answer_question
+from rag.answer_service import answer_question
 from rag.llm import build_llm_client
 from rag.retriever import Retriever
 
@@ -29,6 +29,11 @@ class RagAnswerUnit:
         device: str | None = None,
         max_tokens: int | None = None,
         enable_thinking: bool | None = None,
+        model_registry: Any | None = None,
+        prompt_registry: Any | None = None,
+        prompt_ref: str = "answer@v4",
+        retrieval_config: Any | None = None,
+        answer_config: Any | None = None,
     ) -> None:
         self.index_dir = Path(index_dir)
         self.provider = provider or rag_config.LLM_BACKEND
@@ -37,27 +42,58 @@ class RagAnswerUnit:
         self.base_url = base_url if base_url is not None else rag_config.LLM_BASE_URL
         self.api_key = api_key if api_key is not None else rag_config.LLM_API_KEY
         self.device = device or rag_config.DEVICE
-        self.max_tokens = max_tokens or rag_config.LLM_MAX_TOKENS
+        self.max_tokens = max_tokens or (
+            answer_config.max_tokens if answer_config is not None else rag_config.LLM_MAX_TOKENS
+        )
         self.enable_thinking = (
             rag_config.LLM_ENABLE_THINKING if enable_thinking is None else enable_thinking
         )
+        self.model_registry = model_registry
+        self.prompt_registry = prompt_registry
+        self.prompt_ref = prompt_ref
+        self.retrieval_config = retrieval_config
+        self.answer_config = answer_config
         self._retriever: Retriever | None = None
         self._llm = None
 
     def _ensure(self) -> None:
         if self._retriever is None:
-            self._retriever = Retriever(str(self.index_dir))
-        if self._llm is None:
-            self._llm = build_llm_client(
-                self.provider,
-                base_url=self.base_url,
-                api_key=self.api_key,
-                model=self.model,
-                model_path=self.model_path,
-                device=self.device,
-                max_tokens=self.max_tokens,
-                enable_thinking=self.enable_thinking,
+            embedder = (
+                self.model_registry.embedding()
+                if self.model_registry is not None
+                else None
             )
+            kwargs: dict[str, Any] = {"embedder": embedder}
+            if self.retrieval_config is not None:
+                cfg = self.retrieval_config
+                kwargs.update(
+                    retrieval_mode=cfg.mode,
+                    candidate_k=cfg.candidate_k,
+                    rrf_k=cfg.rrf_k,
+                    bm25_weight=cfg.bm25_weight,
+                    bm25_k1=cfg.bm25_k1,
+                    bm25_b=cfg.bm25_b,
+                    rerank=cfg.rerank,
+                    rerank_model=cfg.rerank_model,
+                    rerank_top_n=cfg.rerank_top_n,
+                    rerank_batch_size=cfg.rerank_batch_size,
+                    rerank_max_length=cfg.rerank_max_length,
+                )
+            self._retriever = Retriever(str(self.index_dir), **kwargs)
+        if self._llm is None:
+            if self.model_registry is not None:
+                self._llm = self.model_registry.chat()
+            else:
+                self._llm = build_llm_client(
+                    self.provider,
+                    base_url=self.base_url,
+                    api_key=self.api_key,
+                    model=self.model,
+                    model_path=self.model_path,
+                    device=self.device,
+                    max_tokens=self.max_tokens,
+                    enable_thinking=self.enable_thinking,
+                )
 
     def run(
         self,
@@ -76,6 +112,11 @@ class RagAnswerUnit:
         self._ensure()
         assert self._retriever is not None
         assert self._llm is not None
+        prompt = (
+            self.prompt_registry.get(self.prompt_ref)
+            if self.prompt_registry is not None
+            else None
+        )
         result = answer_question(
             self._retriever,
             self._llm,
@@ -87,9 +128,18 @@ class RagAnswerUnit:
             keyword=keyword,
             neighbors=neighbors,
             use_parents=use_parents,
-            max_context_chars=rag_config.ANSWER_MAX_CONTEXT_CHARS,
-            temperature=rag_config.LLM_TEMPERATURE,
+            max_context_chars=(
+                self.answer_config.max_context_chars
+                if self.answer_config is not None
+                else rag_config.ANSWER_MAX_CONTEXT_CHARS
+            ),
+            temperature=(
+                self.answer_config.temperature
+                if self.answer_config is not None
+                else rag_config.LLM_TEMPERATURE
+            ),
             max_tokens=self.max_tokens,
+            prompt=prompt,
             emit=emit,
             cancel_check=cancel_check,
         )
@@ -100,8 +150,9 @@ class RagAnswerUnit:
             sources=result.sources,
             provider=result.provider,
             model=result.model,
-            prompt_id="answer",
-            prompt_version=ANSWER_PROMPT_VERSION,
+            prompt_id=result.prompt_id,
+            prompt_version=result.prompt_version,
+            prompt_hash=result.prompt_hash,
             context=result.context,
             retrieved=result.retrieved,
             context_chars=result.context_chars,

@@ -36,6 +36,7 @@ class Store(Protocol):
         kind: RunKind,
         lane: RunLane,
         user_message: str,
+        config_snapshot: dict[str, Any] | None = None,
     ) -> tuple[dict[str, Any], Run, bool]: ...
     def create_run(
         self,

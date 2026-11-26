@@ -46,6 +46,10 @@ Thumbs.db
 .vscode/
 *.swp
 
+# 本地配置 / 密钥不提交；config/app.yaml 是公开的默认配置。
+config/app.local.yaml
+config/secrets.yaml
+
 # TypeScript / Next.js 前端：依赖、构建缓存和下载全部留在 web/ 内
 web/node_modules/
 web/.next/

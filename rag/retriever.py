@@ -82,6 +82,7 @@ class Retriever:
         rerank_device: str = RERANK_DEVICE,
         rerank_batch_size: int = RERANK_BATCH_SIZE,
         rerank_max_length: int = RERANK_MAX_LENGTH,
+        embedder=None,
     ) -> None:
         if retrieval_mode not in {"vector", "bm25", "hybrid"}:
             raise ValueError(f"未知 retrieval_mode：{retrieval_mode}")
@@ -106,15 +107,23 @@ class Retriever:
         self.backend = backend or self.manifest.get("backend", "qwen3")
         self.model_path = model or self.manifest.get("model_path") or ""
         self.query_instruction = query_instruction or self.manifest.get("query_instruction") or ""
-        self.embedder = build_embedder(
-            self.backend,
-            self.model_path,
-            device=device,
-            max_length=max_length,
-            batch_size=batch_size,
-            query_instruction=self.query_instruction,
-            hash_dim=int(self.embeddings.shape[1]),
-        )
+        if embedder is not None:
+            self.embedder = embedder
+            self.backend = getattr(embedder, "backend", self.backend)
+            self.model_path = getattr(embedder, "model_path", self.model_path)
+            self.query_instruction = getattr(
+                embedder, "query_instruction", self.query_instruction
+            )
+        else:
+            self.embedder = build_embedder(
+                self.backend,
+                self.model_path,
+                device=device,
+                max_length=max_length,
+                batch_size=batch_size,
+                query_instruction=self.query_instruction,
+                hash_dim=int(self.embeddings.shape[1]),
+            )
         if int(self.embedder.dim) != int(self.embeddings.shape[1]):
             raise ValueError(
                 f"维度不一致：索引 dim={self.embeddings.shape[1]}，当前 embedding dim={self.embedder.dim}"

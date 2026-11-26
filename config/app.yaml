@@ -1,0 +1,108 @@
+# RAG assistant configuration.
+# Precedence: defaults < selected profile < RAG_*/SERVER_* env < ASSISTANT__* env.
+# Secrets are referenced by api_key_env; never put plaintext keys here.
+
+defaults:
+  schema_version: 1
+  profile: dev
+
+  server:
+    host: 127.0.0.1
+    port: 8000
+    cors_origins: ["*"]
+    sse_poll_seconds: 0.5
+    worker_poll_seconds: 0.5
+    rate_limit_per_minute: 120
+    start_worker: true
+
+  storage:
+    db_path: data/server.sqlite3
+    index_dir: data/index
+    paper_cache_dir: data/paper_cache
+    workspace_root: data
+
+  models:
+    chat:
+      default: echo
+      definitions:
+        echo:
+          provider: echo
+        local-qwen:
+          provider: local
+          model_path: ${RAG_LLM_MODEL_PATH:-REPLACE_WITH_LOCAL_LLM_PATH}
+          device: ${RAG_DEVICE:-auto}
+          load_in_4bit: false
+          device_map: auto
+          max_tokens: 2048
+          enable_thinking: false
+        api-qwen:
+          provider: openai
+          base_url: ${RAG_LLM_BASE_URL:-http://127.0.0.1:8000/v1}
+          model: ${RAG_LLM_MODEL:-REPLACE_WITH_LLM_MODEL}
+          api_key_env: RAG_LLM_API_KEY
+          timeout: 180
+          max_tokens: 2048
+    embedding:
+      default: qwen3
+      definitions:
+        qwen3:
+          provider: qwen3
+          model_path: ${RAG_EMBEDDING_MODEL:-/home/user/data/2025/wen/Pre_Models/Qwen3-Embedding-0.6B}
+          device: ${RAG_DEVICE:-auto}
+          max_length: 2048
+          batch_size: 16
+          query_instruction: "Given a web search query, retrieve relevant passages that answer the query"
+        hash:
+          provider: hash
+          hash_dim: 512
+
+  prompts:
+    dir: config/prompts
+    defaults:
+      answer: answer@v4
+
+  retrieval:
+    mode: vector
+    candidate_k: 20
+    rrf_k: 60
+    bm25_weight: 0.05
+    bm25_k1: 1.5
+    bm25_b: 0.75
+    rerank: false
+    rerank_model: ${RAG_RERANK_MODEL:-/home/user/data/2025/wen/Pre_Models/bge-reranker-base}
+    rerank_top_n: 10
+    rerank_batch_size: 8
+    rerank_max_length: 512
+
+  answer:
+    top_k: 6
+    max_context_chars: 12000
+    temperature: 0.0
+    max_tokens: 2048
+    prompt: answer@v4
+
+profiles:
+  dev:
+    models:
+      chat:
+        default: echo
+
+  local-gpu:
+    models:
+      chat:
+        default: local-qwen
+        definitions:
+          local-qwen:
+            load_in_4bit: true
+
+  api:
+    models:
+      chat:
+        default: api-qwen
+
+  test:
+    models:
+      chat:
+        default: echo
+      embedding:
+        default: hash

@@ -14,6 +14,7 @@ from typing import Any, Callable
 
 from fastapi.testclient import TestClient
 
+from assistant.config import load_config
 from server.config import Settings
 from server.domain.models import AnswerResult
 from server.main import create_app
@@ -93,7 +94,11 @@ class ApiTestBase(unittest.TestCase):
             cors_origins=["*"],
         )
         self.answer = FakeAnswerUnit()
-        self.app = create_app(self.settings, answer_unit=self.answer)
+        self.app = create_app(
+            self.settings,
+            answer_unit=self.answer,
+            config=load_config(profile="test", env={}),
+        )
         self.client = TestClient(self.app)
         self.client.__enter__()
         self.headers = {"X-User-Id": "u1"}
@@ -146,6 +151,8 @@ class ApiFlowTest(ApiTestBase):
         self.assertEqual(run["kind"], "chat")
         self.assertEqual(run["lane"], "foreground")
         self.assertEqual(run["prompt_version"], "v4")
+        self.assertEqual(run["config"]["profile"], "test")
+        self.assertEqual(run["config"]["models"]["chat"]["default"], "echo")
         self.assertEqual(run["result"]["answer"], "答案：测试问题 [c1]")
         self.assertEqual(run["result"]["citations"], ["c1"])
         self.assertEqual(self.answer.calls, 1)
