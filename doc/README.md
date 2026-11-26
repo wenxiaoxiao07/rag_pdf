@@ -20,6 +20,7 @@
 | [rag_eval_baseline.md](rag_eval_baseline.md) | 当前检索/生成 baseline 报告（由评测脚本生成） |
 | [bad_cases_analysis_v10_8b_4bit.md](bad_cases_analysis_v10_8b_4bit.md) | 8B 4-bit baseline 的人工 bad-case 根因分析 |
 | [backend.md](backend.md) | 前后端分离后端：API、SSE、快照、分层与测试 |
+| [contracts.md](contracts.md) | Phase 0 契约：run 状态机、事件/seq、命令幂等、snapshot、双车道 |
 | [../web/README.md](../web/README.md) | TypeScript / Next.js 前端：启动、SSE、sources、数据本地化 |
 | [项目优化清单.md](项目优化清单.md) | 检索质量、分块、答案质量 backlog（P0–P5） |
 | [runbook.md](runbook.md) | 环境、全量重建、sidecar 更新、验证、评测、git |

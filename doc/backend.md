@@ -57,11 +57,13 @@ curl -s -X POST http://127.0.0.1:8000/api/v1/sessions/<sid>/commands \
   -d '{"command_id":"c2","type":"cancel_run","payload":{"run_id":"<run_id>"}}'
 ```
 
-- 提交返回 `202 + {command_id, run_id, status}`；
+- 提交返回 `202 + {command_id, run_id, status, kind, lane}`；
 - `payload` 可选 `keyword`（按论文关键词过滤）和 `use_parents`（默认 `true`，
   命中子块时回填父块上下文）；
 - `command_id` 幂等，重复提交返回同一 run（status 取当前 run 状态）；
-- 同一会话同时只允许一个 active run，冲突返回 409。
+- 同一会话同时只允许一个非终态 foreground run，冲突返回 409；background run
+  的数据模型已预留，Phase 2 接入 API。
+- 同一 `command_id` 复用不同 payload 返回 `409 command_id_conflict`。
 
 ### 快照
 
@@ -74,10 +76,14 @@ curl -s http://127.0.0.1:8000/api/v1/sessions/<sid>/snapshot -H 'X-User-Id: u1'
 ```json
 {
   "session": {"id": "...", "status": "idle", "active_run_id": null, "last_seq": 8},
-  "messages": [{"role": "user"}, {"role": "assistant"}],
+  "messages": [{"role": "user", "kind": "chat"}, {"role": "assistant", "kind": "chat"}],
   "active_run": null,
+  "active_foreground_run": null,
+  "active_background_runs": [],
   "runs": [],
-  "last_seq": 8
+  "last_seq": 8,
+  "has_more_messages": false,
+  "next_before": null
 }
 ```
 
@@ -93,10 +99,13 @@ curl -N 'http://127.0.0.1:8000/api/v1/sessions/<sid>/events?after=0&user_id=u1'
   - `run.queued`
   - `run.started`
   - `retrieval.completed`
-  - `answer.completed`
+  - `message.created`
+  - `run.completed`（canonical）
+  - `answer.completed`（chat 兼容别名，后续移除）
   - `run.cancelling`
   - `run.cancelled`
   - `run.failed`
+- 事件 envelope 带 `event_version` / `durable` / `seq`；`seq` 按 session 单调递增。
 - `EventSource` 不能自定义 header，MVP 用 `?user_id=` 作为开发期身份；真实部署应换成同站 Cookie 或短时效 stream token。
 
 ### Run / Health
@@ -153,9 +162,10 @@ python -m unittest discover -s server/tests -v
 
 - 提交 → worker → completed；
 - 快照一致性；
-- command_id 幂等；
+- command_id 幂等 / 同 ID 不同 payload 409；
 - 跨用户 403；
 - queued run 取消；
+- 终态幂等、seq 单调、SQLite 迁移、双车道唯一约束；
 - health。
 
 SSE 可以手工用 `curl -N` 验证，或用 `TestClient.stream`。
@@ -169,11 +179,11 @@ SSE 可以手工用 `curl -N` 验证，或用 `TestClient.stream`。
 
 ## 当前限制（MVP）
 
-- 一个会话同时只允许一个 active run（409），暂不支持排队多轮；
-- 还没有 token 级流式输出；SSE 先推 `retrieval.completed` + 最终 `answer.completed`；
+- 一个会话同时只允许一个 foreground run（409）；background run 的数据模型已预留，API/worker 双车道在 Phase 2 实现；
+- 还没有 token 级流式输出；SSE 先推 `retrieval.completed` + 最终 `run.completed`；
 - 运行中取消是协作式的：worker 在检索后/生成后检查；本地生成模型无法中途逐 token 中断；
 - 鉴权是开发期 `X-User-Id`，限流是进程内内存版；
-- 单 worker、单进程；多 worker 需要 Postgres/Redis 与任务租约；
+- 单 worker、单进程；多 worker 需要 Postgres/Redis 与任务租约（SQLite 字段已预留）；
 - 还没有多轮对话、答案忠实度评测、人工审批；检索/生成 baseline 已建（见
   [rag_eval_baseline.md](rag_eval_baseline.md)）。
 

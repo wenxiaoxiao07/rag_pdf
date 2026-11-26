@@ -9,7 +9,7 @@ import logging
 import threading
 from typing import Any, Callable
 
-from server.domain.models import AnswerResult, Run, RunStatus, Task
+from server.domain.models import AnswerResult, Run, RunKind, RunStatus, Task
 from server.domain.ports import AnswerUnit, Store, TaskQueue
 
 logger = logging.getLogger(__name__)
@@ -63,13 +63,13 @@ class Worker:
             self._finish_cancelled(run, "cancelled_before_start")
             return
 
-        self.store.update_run_status(run.id, RunStatus.RUNNING.value, started=True)
-        self.store.append_event(
-            run.session_id,
-            "run.started",
-            {"run_id": run.id, "type": run.type, "input": run.input},
-            run.id,
-        )
+        started = self.store.start_run(run.id)
+        if started is None:
+            return
+        run = started
+        if run.cancel_requested:
+            self._finish_cancelled(run, "cancelled_before_start")
+            return
 
         def emit(event_type: str, data: dict[str, Any]) -> None:
             self.store.append_event(run.session_id, event_type, data, run.id)
@@ -96,13 +96,19 @@ class Worker:
                 self._finish_cancelled(run, "cancelled_during_run")
                 return
             message = f"{type(exc).__name__}: {exc}"
-            self.store.update_run_status(run.id, RunStatus.FAILED.value, error=message, finished=True)
-            self.store.clear_session_active(run.session_id, run.id)
-            self.store.append_event(
-                run.session_id,
-                "run.failed",
-                {"run_id": run.id, "error": message},
+            self.store.finish_run(
                 run.id,
+                RunStatus.FAILED,
+                error=message,
+                error_code=type(exc).__name__,
+                event_type="run.failed",
+                event_data={
+                    "run_id": run.id,
+                    "kind": run.kind.value,
+                    "lane": run.lane.value,
+                    "error": message,
+                    "error_code": type(exc).__name__,
+                },
             )
             return
 
@@ -110,25 +116,47 @@ class Worker:
             self._finish_cancelled(run, "cancelled_during_run")
             return
 
-        payload = {"run_id": run.id, **result.to_dict()}
-        # 先把消息/事件/会话状态写完，再把 run 标记为 completed；否则轮询到
-        # completed 的客户端可能还看不到 answer.completed 事件。
-        self.store.append_message(run.session_id, "assistant", result.answer, run.id)
-        self.store.clear_session_active(run.session_id, run.id)
-        self.store.append_event(run.session_id, "answer.completed", payload, run.id)
-        self.store.update_run_status(
+        result_dict = result.to_dict()
+        message_kind = "task_result" if run.kind is RunKind.TASK else "chat"
+        dedupe_key = (
+            f"task_result:{run.id}" if run.kind is RunKind.TASK else f"assistant:{run.id}"
+        )
+        metadata = {
+            "citations": result.citations,
+            "invalid_citations": result.invalid_citations,
+            "sources": result.sources,
+            "provider": result.provider,
+            "model": result.model,
+            "prompt_id": result.prompt_id,
+            "prompt_version": result.prompt_version,
+            "retrieved": result.retrieved,
+            "context_chars": result.context_chars,
+        }
+        self.store.finish_run(
             run.id,
-            RunStatus.COMPLETED.value,
-            result=result.to_dict(),
-            finished=True,
+            RunStatus.COMPLETED,
+            result=result_dict,
+            message={
+                "role": "assistant",
+                "content": result.answer,
+                "kind": message_kind,
+                "metadata": metadata,
+                "dedupe_key": dedupe_key,
+            },
+            event_type="run.completed",
+            event_data=result_dict,
+            alias_event_type="answer.completed" if run.kind is RunKind.CHAT else None,
         )
 
     def _finish_cancelled(self, run: Run, reason: str) -> None:
-        self.store.update_run_status(run.id, RunStatus.CANCELLED.value, finished=True)
-        self.store.clear_session_active(run.session_id, run.id)
-        self.store.append_event(
-            run.session_id,
-            "run.cancelled",
-            {"run_id": run.id, "reason": reason},
+        self.store.finish_run(
             run.id,
+            RunStatus.CANCELLED,
+            event_type="run.cancelled",
+            event_data={
+                "run_id": run.id,
+                "kind": run.kind.value,
+                "lane": run.lane.value,
+                "reason": reason,
+            },
         )

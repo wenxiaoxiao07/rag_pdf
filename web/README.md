@@ -50,7 +50,8 @@ npm install
 - 提交问题；
 - snapshot 初始化；
 - SSE 事件流（`run.queued` / `run.started` / `retrieval.completed` /
-  `answer.completed` / `run.failed` / `run.cancelled`）；
+  `run.completed` / `answer.completed` 兼容别名 / `run.failed` / `run.cancelled`）；
+- snapshot 在重连后重新同步，旧 snapshot 不会覆盖已推进的事件游标；
 - sources 展示；
 - 取消运行；
 - 断线重连状态提示。

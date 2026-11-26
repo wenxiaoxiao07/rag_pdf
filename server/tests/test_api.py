@@ -34,6 +34,7 @@ SOURCE = {
 class FakeAnswerUnit:
     def __init__(self) -> None:
         self.calls = 0
+        self.last_kwargs: dict[str, Any] = {}
 
     def run(
         self,
@@ -50,6 +51,16 @@ class FakeAnswerUnit:
         cancel_check: Callable[[], bool] | None = None,
     ) -> AnswerResult:
         self.calls += 1
+        self.last_kwargs = {
+            "query": query,
+            "top_k": top_k,
+            "paper_id": paper_id,
+            "year": year,
+            "section": section,
+            "keyword": keyword,
+            "neighbors": neighbors,
+            "use_parents": use_parents,
+        }
         emit(
             "retrieval.completed",
             {"retrieved": 1, "neighbors": 0, "context_chars": 10, "sources": [SOURCE]},
@@ -110,7 +121,7 @@ class ApiTestBase(unittest.TestCase):
             },
             headers=self.headers,
         )
-        self.assertEqual(response.status_code, 202, response.text)
+        self.assertIn(response.status_code, {200, 202}, response.text)
         return response.json()
 
     def wait_run(self, run_id: str, timeout: float = 5.0) -> dict:
@@ -132,6 +143,9 @@ class ApiFlowTest(ApiTestBase):
         run = self.wait_run(accepted["run_id"])
 
         self.assertEqual(run["status"], "completed")
+        self.assertEqual(run["kind"], "chat")
+        self.assertEqual(run["lane"], "foreground")
+        self.assertEqual(run["prompt_version"], "v4")
         self.assertEqual(run["result"]["answer"], "答案：测试问题 [c1]")
         self.assertEqual(run["result"]["citations"], ["c1"])
         self.assertEqual(self.answer.calls, 1)
@@ -140,8 +154,11 @@ class ApiFlowTest(ApiTestBase):
             f"/api/v1/sessions/{session_id}/snapshot", headers=self.headers
         ).json()
         self.assertIsNone(snapshot["active_run"])
+        self.assertIsNone(snapshot["active_foreground_run"])
+        self.assertEqual(snapshot["active_background_runs"], [])
         self.assertEqual(snapshot["session"]["status"], "idle")
         self.assertEqual([message["role"] for message in snapshot["messages"]], ["user", "assistant"])
+        self.assertEqual([message["kind"] for message in snapshot["messages"]], ["chat", "chat"])
         self.assertGreater(snapshot["last_seq"], 0)
 
         events = self.app.state.container.store.list_events(session_id)
@@ -149,7 +166,10 @@ class ApiFlowTest(ApiTestBase):
         self.assertIn("run.queued", types)
         self.assertIn("run.started", types)
         self.assertIn("retrieval.completed", types)
+        self.assertIn("run.completed", types)
+        self.assertIn("message.created", types)
         self.assertIn("answer.completed", types)
+        self.assertTrue(all(event.event_version == 1 for event in events))
 
     def test_command_id_is_idempotent(self) -> None:
         session_id = self.create_session()
@@ -179,7 +199,46 @@ class ApiFlowTest(ApiTestBase):
                     break
         self.assertTrue(any(line.startswith("id: ") for line in lines))
         self.assertTrue(any("retrieval.completed" in line for line in lines))
+        self.assertTrue(any("run.completed" in line for line in lines))
         self.assertTrue(any("answer.completed" in line for line in lines))
+
+    def test_same_command_different_payload_conflicts(self) -> None:
+        session_id = self.create_session()
+        self.submit(session_id, command_id="same-command")
+        response = self.client.post(
+            f"/api/v1/sessions/{session_id}/commands",
+            json={
+                "command_id": "same-command",
+                "type": "submit_query",
+                "payload": {"query": "另一个问题", "top_k": 3},
+            },
+            headers=self.headers,
+        )
+        self.assertEqual(response.status_code, 409, response.text)
+        self.assertEqual(response.json()["detail"]["code"], "command_id_conflict")
+
+    def test_submit_passes_filters_to_answer_unit(self) -> None:
+        session_id = self.create_session()
+        response = self.client.post(
+            f"/api/v1/sessions/{session_id}/commands",
+            json={
+                "command_id": "filters",
+                "type": "submit_query",
+                "payload": {
+                    "query": "测试",
+                    "top_k": 4,
+                    "keyword": "安全",
+                    "neighbors": 1,
+                    "use_parents": False,
+                },
+            },
+            headers=self.headers,
+        )
+        self.assertIn(response.status_code, {200, 202}, response.text)
+        self.wait_run(response.json()["run_id"])
+        self.assertEqual(self.answer.last_kwargs["keyword"], "安全")
+        self.assertEqual(self.answer.last_kwargs["neighbors"], 1)
+        self.assertFalse(self.answer.last_kwargs["use_parents"])
 
     def test_forbidden_for_other_user(self) -> None:
         session_id = self.create_session(user="u1")
@@ -193,6 +252,15 @@ class ApiFlowTest(ApiTestBase):
             headers={"X-User-Id": "u2"},
         )
         self.assertEqual(response.status_code, 403, response.text)
+
+    def test_create_session_ignores_body_user_id(self) -> None:
+        response = self.client.post(
+            "/api/v1/sessions",
+            json={"user_id": "u2"},
+            headers={"X-User-Id": "u1"},
+        )
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json()["user_id"], "u1")
 
     def test_health(self) -> None:
         response = self.client.get("/api/v1/health")

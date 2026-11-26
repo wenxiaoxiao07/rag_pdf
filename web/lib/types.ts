@@ -7,6 +7,9 @@ export type RunStatus =
   | "failed"
   | "cancelled";
 
+export type RunKind = "chat" | "task";
+export type RunLane = "foreground" | "background";
+
 export interface Session {
   id: string;
   user_id: string;
@@ -19,9 +22,11 @@ export interface Session {
 
 export interface Message {
   id: string;
-  role: "user" | "assistant";
+  role: "user" | "assistant" | "system";
   content: string;
   run_id: string | null;
+  kind: "chat" | "task_result";
+  metadata?: Record<string, unknown>;
   created_at: string;
 }
 
@@ -44,10 +49,22 @@ export interface Run {
   command_id: string;
   type: string;
   status: RunStatus;
+  kind: RunKind;
+  lane: RunLane;
   input: Record<string, unknown>;
   result: AnswerResult | null;
   error: string | null;
+  error_code: string | null;
   cancel_requested: boolean;
+  attempt: number;
+  available_at: string | null;
+  lease_owner: string | null;
+  lease_expires_at: string | null;
+  heartbeat_at: string | null;
+  config: Record<string, unknown> | null;
+  prompt_id: string;
+  prompt_version: string;
+  index_snapshot_id: string;
   created_at: string;
   started_at: string | null;
   finished_at: string | null;
@@ -60,6 +77,8 @@ export interface AnswerResult {
   sources: Source[];
   provider: string;
   model: string;
+  prompt_id?: string;
+  prompt_version?: string;
   retrieved: number;
   context_chars: number;
 }
@@ -67,17 +86,23 @@ export interface AnswerResult {
 export interface Snapshot {
   session: Session;
   messages: Message[];
-  active_run: Run | null;
   runs: Run[];
+  active_run: Run | null;
+  active_foreground_run: Run | null;
+  active_background_runs: Run[];
   last_seq: number;
+  has_more_messages: boolean;
+  next_before: string | null;
 }
 
 export interface EventEnvelope {
   event_id: string;
+  event_version: number;
   session_id: string;
   seq: number;
   run_id: string | null;
   type: string;
+  durable: boolean;
   data: Record<string, unknown>;
   created_at: string;
 }
@@ -86,6 +111,8 @@ export interface CommandResponse {
   command_id: string;
   run_id: string;
   status: RunStatus | "cancelling";
+  kind?: RunKind;
+  lane?: RunLane;
 }
 
 export interface RetrievalEventData {
@@ -98,4 +125,12 @@ export interface RetrievalEventData {
 
 export interface AnswerEventData extends AnswerResult {
   run_id: string;
+  status?: RunStatus;
+  kind?: RunKind;
+  lane?: RunLane;
+  message_id?: string;
+}
+
+export interface MessageEventData {
+  message: Message;
 }

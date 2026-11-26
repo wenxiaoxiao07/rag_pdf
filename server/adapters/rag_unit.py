@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from rag import config as rag_config
-from rag.answer_service import answer_question
+from rag.answer_service import ANSWER_PROMPT_VERSION, answer_question
 from rag.llm import build_llm_client
 from rag.retriever import Retriever
 
@@ -100,6 +100,8 @@ class RagAnswerUnit:
             sources=result.sources,
             provider=result.provider,
             model=result.model,
+            prompt_id="answer",
+            prompt_version=ANSWER_PROMPT_VERSION,
             context=result.context,
             retrieved=result.retrieved,
             context_chars=result.context_chars,

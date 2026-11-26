@@ -56,8 +56,8 @@ def create_session(
     user_id: str = Depends(_user_id),
 ) -> dict:
     scheduler: Scheduler = _container(request).scheduler
-    owner = (body.user_id or user_id).strip() or user_id
-    return scheduler.create_session(owner).to_dict()
+    # 会话归属只认请求身份；body.user_id 仅为旧客户端兼容保留，不参与授权。
+    return scheduler.create_session(user_id.strip() or "anonymous").to_dict()
 
 
 @router.post("/sessions/{session_id}/commands")

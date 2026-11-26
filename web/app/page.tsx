@@ -5,7 +5,9 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 import { useChatSession } from "@/hooks/useChatSession";
 
 function roleLabel(role: string) {
-  return role === "assistant" ? "助手" : "你";
+  if (role === "assistant") return "助手";
+  if (role === "system") return "系统";
+  return "你";
 }
 
 export default function HomePage() {

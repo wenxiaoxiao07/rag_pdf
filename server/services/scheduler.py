@@ -5,9 +5,21 @@
 
 from __future__ import annotations
 
+import json
 from typing import Any
 
-from server.domain.models import Run, RunStatus, Session, Task
+from server.domain.models import (
+    ActiveRunConflictError,
+    CommandConflictError,
+    CommandOwnershipError,
+    Run,
+    RunKind,
+    RunLane,
+    RunStatus,
+    Session,
+    Task,
+    payload_fingerprint,
+)
 from server.domain.ports import Store, TaskQueue
 
 
@@ -35,6 +47,11 @@ class Conflict(SchedulerError):
     code = "active_run_exists"
 
 
+class CommandIdConflict(SchedulerError):
+    status_code = 409
+    code = "command_id_conflict"
+
+
 class InvalidCommand(SchedulerError):
     status_code = 400
     code = "invalid_command"
@@ -60,27 +77,54 @@ class Scheduler:
         if not command_id:
             raise InvalidCommand("command_id 不能为空")
 
-        existing = self.store.get_command(command_id)
-        if existing is not None:
-            # 幂等返回，但 status 用 run 的当前状态，避免永远是 queued。
-            run = self.store.get_run(str(existing.get("run_id") or ""))
-            if run is not None:
-                existing = {**existing, "status": run.status.value}
-            return existing
-
         session = self.store.get_session(session_id)
         if session is None:
             raise SessionNotFound("会话不存在")
         if session.user_id != user_id:
             raise Forbidden("无权访问该会话")
 
+        existing = self.store.get_command_record(command_id)
+        if existing is not None:
+            if existing.get("session_id") != session_id:
+                raise Forbidden("command_id 属于其他会话")
+            existing_user = str(existing.get("user_id") or "")
+            if existing_user and existing_user != user_id:
+                raise Forbidden("command_id 属于其他用户")
+            if command_type == "submit_query":
+                # accept_submit also verifies payload_hash and returns the existing run.
+                return self._submit(session, user_id, command_id, payload)
+            if command_type == "cancel_run":
+                resolved_run_id = str(
+                    payload.get("run_id") or session.active_run_id or ""
+                ).strip()
+                expected = payload_fingerprint("cancel_run", {"run_id": resolved_run_id})
+                existing_hash = str(existing.get("payload_hash") or "")
+                if existing_hash and existing_hash != expected:
+                    raise CommandIdConflict("同一 command_id 使用了不同 payload")
+            response = json.loads(str(existing.get("response_json") or "{}"))
+            run = self.store.get_run(str(existing.get("run_id") or ""))
+            if run is not None:
+                response.update(
+                    run_id=run.id,
+                    status=run.status.value,
+                    kind=run.kind.value,
+                    lane=run.lane.value,
+                )
+            return response
+
         if command_type == "submit_query":
-            return self._submit(session, command_id, payload)
+            return self._submit(session, user_id, command_id, payload)
         if command_type == "cancel_run":
-            return self._cancel(session, command_id, payload)
+            return self._cancel(session, user_id, command_id, payload)
         raise InvalidCommand(f"未知命令类型：{command_type}")
 
-    def _submit(self, session: Session, command_id: str, payload: dict[str, Any]) -> dict[str, Any]:
+    def _submit(
+        self,
+        session: Session,
+        user_id: str,
+        command_id: str,
+        payload: dict[str, Any],
+    ) -> dict[str, Any]:
         query = str(payload.get("query") or "").strip()
         if not query:
             raise InvalidCommand("query 不能为空")
@@ -92,40 +136,49 @@ class Scheduler:
         except (TypeError, ValueError) as exc:
             raise InvalidCommand(f"参数类型错误：{exc}") from exc
 
-        if session.active_run_id:
-            active = self.store.get_run(session.active_run_id)
-            if active is not None and not active.status.terminal:
-                raise Conflict(f"会话已有运行中的任务：{active.id}")
-            self.store.clear_session_active(session.id)
+        run_input = {
+            "query": query,
+            "top_k": top_k,
+            "paper_id": str(payload.get("paper_id") or ""),
+            "year": year,
+            "section": str(payload.get("section") or ""),
+            "keyword": str(payload.get("keyword") or ""),
+            "neighbors": neighbors,
+            "use_parents": bool(payload.get("use_parents", True)),
+        }
 
-        run = self.store.create_run(
-            session.id,
-            command_id,
-            "submit_query",
-            {
-                "query": query,
-                "top_k": top_k,
-                "paper_id": str(payload.get("paper_id") or ""),
-                "year": year,
-                "section": str(payload.get("section") or ""),
-                "neighbors": neighbors,
-            },
-        )
-        self.store.set_session_active(session.id, run.id)
-        self.store.append_message(session.id, "user", query, run.id)
-        self.store.append_event(
-            session.id,
-            "run.queued",
-            {"run_id": run.id, "type": run.type, "input": run.input},
-            run.id,
-        )
-        self.queue.put(Task(run_id=run.id, session_id=session.id, type=run.type, input=run.input))
+        try:
+            response, run, created = self.store.accept_submit(
+                session_id=session.id,
+                user_id=user_id,
+                command_id=command_id,
+                command_type="submit_query",
+                payload=run_input,
+                run_type="answer",
+                kind=RunKind.CHAT,
+                lane=RunLane.FOREGROUND,
+                user_message=query,
+            )
+        except ActiveRunConflictError as exc:
+            raise Conflict(f"会话已有运行中的任务：{exc}") from exc
+        except CommandConflictError as exc:
+            raise CommandIdConflict(str(exc)) from exc
+        except CommandOwnershipError as exc:
+            raise Forbidden(str(exc)) from exc
 
-        response = {"command_id": command_id, "run_id": run.id, "status": RunStatus.QUEUED.value}
-        self.store.record_command(command_id, session.id, run.id, "submit_query", response)
+        if created and run is not None:
+            self.queue.put(
+                Task(run_id=run.id, session_id=run.session_id, type=run.type, input=run.input)
+            )
         return response
 
-    def _cancel(self, session: Session, command_id: str, payload: dict[str, Any]) -> dict[str, Any]:
+    def _cancel(
+        self,
+        session: Session,
+        user_id: str,
+        command_id: str,
+        payload: dict[str, Any],
+    ) -> dict[str, Any]:
         run_id = str(payload.get("run_id") or session.active_run_id or "").strip()
         if not run_id:
             raise InvalidCommand("没有可取消的 run")
@@ -133,35 +186,57 @@ class Scheduler:
         if run is None or run.session_id != session.id:
             raise InvalidCommand("run 不存在或不属于该会话")
 
+        command_payload = {"run_id": run_id}
+        fingerprint = payload_fingerprint("cancel_run", command_payload)
+
+        if not run.status.terminal:
+            run = self.store.request_cancel(run.id) or run
+
         if run.status.terminal:
             response = {
                 "command_id": command_id,
                 "run_id": run.id,
                 "status": run.status.value,
+                "kind": run.kind.value,
+                "lane": run.lane.value,
             }
-            self.store.record_command(command_id, session.id, run.id, "cancel_run", response)
+            self.store.record_command(
+                command_id,
+                session.id,
+                run.id,
+                "cancel_run",
+                response,
+                user_id=user_id,
+                payload_hash=fingerprint,
+            )
             return response
 
-        self.store.request_cancel(run.id)
         if run.status is RunStatus.QUEUED:
-            self.store.update_run_status(run.id, RunStatus.CANCELLED.value, finished=True)
-            self.store.clear_session_active(session.id, run.id)
-            self.store.append_event(
-                session.id,
-                "run.cancelled",
-                {"run_id": run.id, "reason": "cancelled_before_start"},
+            self.store.finish_run(
                 run.id,
+                RunStatus.CANCELLED,
+                event_type="run.cancelled",
+                event_data={"run_id": run.id, "reason": "cancelled_before_start"},
             )
             status = RunStatus.CANCELLED.value
         else:
-            self.store.append_event(
-                session.id,
-                "run.cancelling",
-                {"run_id": run.id},
-                run.id,
-            )
+            # request_cancel 已在同一事务里写入 run.cancelling。
             status = "cancelling"
 
-        response = {"command_id": command_id, "run_id": run.id, "status": status}
-        self.store.record_command(command_id, session.id, run.id, "cancel_run", response)
+        response = {
+            "command_id": command_id,
+            "run_id": run.id,
+            "status": status,
+            "kind": run.kind.value,
+            "lane": run.lane.value,
+        }
+        self.store.record_command(
+            command_id,
+            session.id,
+            run.id,
+            "cancel_run",
+            response,
+            user_id=user_id,
+            payload_hash=fingerprint,
+        )
         return response

@@ -155,5 +155,5 @@ UV_CACHE_DIR=.uvcache
 - `eval/run_eval.py` 每次都重新解析，且会 `rmtree` 对应 `eval/work/<slug>`；不适合大规模重复评测。
 - Docling 转换器在每个文档解析时重新构造，模型会重复加载；千级数据需要按 worker 复用。
 - 结构化抽取/核查模块已归档到 `archive/read_utils_extraction/`，主链路不依赖 LLM 抽取。
-- 后端尚无 token 级流式输出；SSE 目前推 `retrieval.completed` + 最终 `answer.completed`。
+- 后端尚无 token 级流式输出；SSE 目前推 `retrieval.completed` + 最终 `run.completed`（chat 保留 `answer.completed` 兼容别名）。
 - 检索仍会把首页元数据/引用格式当作正文（见 [项目优化清单.md](项目优化清单.md) P0）。

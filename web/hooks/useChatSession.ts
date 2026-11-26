@@ -49,6 +49,7 @@ export function useChatSession() {
   const userIdRef = useRef("");
   const sessionIdRef = useRef<string | null>(null);
   const lastSeqRef = useRef(0);
+  const refreshSeqRef = useRef(0);
 
   const refresh = useCallback(async () => {
     const sid = sessionIdRef.current;
@@ -56,8 +57,16 @@ export function useChatSession() {
     if (!sid || !uid) {
       return;
     }
+    const requestId = ++refreshSeqRef.current;
     const next = await getSnapshot(sid, uid);
-    lastSeqRef.current = Math.max(lastSeqRef.current, next.last_seq);
+    if (requestId !== refreshSeqRef.current) {
+      return;
+    }
+    // 事件可能已经推进 cursor；旧 snapshot 不能覆盖更新的内存状态。
+    if (next.last_seq < lastSeqRef.current) {
+      return;
+    }
+    lastSeqRef.current = next.last_seq;
     setSnapshot(next);
   }, []);
 
@@ -135,6 +144,10 @@ export function useChatSession() {
 
     source.onopen = () => {
       setConnection("open");
+      // 重连后补一次 snapshot，避免断线期间只收到部分事件。
+      void refresh().catch((err) => {
+        setError(err instanceof Error ? err.message : "刷新会话失败");
+      });
     };
 
     source.onerror = () => {
@@ -160,30 +173,37 @@ export function useChatSession() {
         }
       }
 
-      if (envelope.type === "answer.completed") {
+      if (
+        envelope.type === "answer.completed" ||
+        envelope.type === "run.completed"
+      ) {
         const data = envelope.data as unknown as AnswerEventData;
         if (Array.isArray(data.sources)) {
           setSources(data.sources);
         }
-        void refresh();
+        void refresh().catch((err) => {
+          setError(err instanceof Error ? err.message : "刷新会话失败");
+        });
       }
 
       if (envelope.type === "run.failed") {
         const message = String(envelope.data.error ?? "生成失败");
         setError(message);
-        void refresh();
+        void refresh().catch(() => undefined);
       }
 
       if (envelope.type === "run.cancelled") {
-        void refresh();
+        void refresh().catch(() => undefined);
       }
 
       if (envelope.type === "run.queued" || envelope.type === "run.started") {
         setPending(true);
+        setSources([]);
       }
 
       if (
         envelope.type === "answer.completed" ||
+        envelope.type === "run.completed" ||
         envelope.type === "run.failed" ||
         envelope.type === "run.cancelled"
       ) {
@@ -227,9 +247,14 @@ export function useChatSession() {
       return;
     }
     const activeRun =
+      snapshot?.active_foreground_run ??
       snapshot?.active_run ??
-      snapshot?.runs.find((run) => run.status === "running") ??
-      snapshot?.runs.find((run) => run.status === "queued");
+      snapshot?.runs.find(
+        (run) => run.lane === "foreground" && run.status === "running",
+      ) ??
+      snapshot?.runs.find(
+        (run) => run.lane === "foreground" && run.status === "queued",
+      );
     if (!activeRun) {
       return;
     }
@@ -267,9 +292,14 @@ export function useChatSession() {
   }, []);
 
   const activeRun =
+    snapshot?.active_foreground_run ??
     snapshot?.active_run ??
-    snapshot?.runs.find((run) => run.status === "running") ??
-    snapshot?.runs.find((run) => run.status === "queued") ??
+    snapshot?.runs.find(
+      (run) => run.lane === "foreground" && run.status === "running",
+    ) ??
+    snapshot?.runs.find(
+      (run) => run.lane === "foreground" && run.status === "queued",
+    ) ??
     null;
   const busy = pending || Boolean(activeRun);
 
