@@ -66,6 +66,7 @@ class ConfigTest(unittest.TestCase):
         self.assertEqual(config.profile, "dev")
         self.assertEqual(config.models.chat.default, "echo")
         self.assertEqual(config.models.embedding.default, "qwen3")
+        self.assertEqual(config.runtime.queue_backend, "sqlite")
         self.assertTrue(config.config_hash)
         self.assertTrue(config.storage.db_path.is_absolute())
 
@@ -86,6 +87,7 @@ class ConfigTest(unittest.TestCase):
                 "RAG_DEVICE": "cpu",
                 "RAG_EMBEDDING_BACKEND": "hash",
                 "RAG_RERANK": "1",
+                "SERVER_QUEUE_BACKEND": "memory",
             }
         )
         self.assertEqual(config.models.chat.default, "local-qwen")
@@ -94,6 +96,7 @@ class ConfigTest(unittest.TestCase):
         self.assertEqual(local.device, "cpu")
         self.assertEqual(config.models.embedding.default, "hash")
         self.assertTrue(config.retrieval.rerank)
+        self.assertEqual(config.runtime.queue_backend, "memory")
 
     def test_secret_is_only_an_env_reference(self) -> None:
         config = load_config(env={"RAG_LLM_API_KEY": "super-secret"})

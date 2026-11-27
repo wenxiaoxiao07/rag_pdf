@@ -151,6 +151,22 @@ class SQLiteStore:
                     turn_count INTEGER NOT NULL DEFAULT 0,
                     updated_at TEXT NOT NULL
                 );
+                CREATE TABLE IF NOT EXISTS tasks (
+                    run_id TEXT PRIMARY KEY,
+                    session_id TEXT NOT NULL,
+                    type TEXT NOT NULL,
+                    input_json TEXT NOT NULL,
+                    state TEXT NOT NULL,
+                    attempts INTEGER NOT NULL DEFAULT 0,
+                    available_at TEXT NOT NULL,
+                    lease_owner TEXT,
+                    lease_expires_at TEXT,
+                    last_error TEXT,
+                    created_at TEXT NOT NULL,
+                    updated_at TEXT NOT NULL
+                );
+                CREATE INDEX IF NOT EXISTS idx_tasks_claim
+                    ON tasks(state, available_at, lease_expires_at);
                 CREATE TABLE IF NOT EXISTS schema_migrations (
                     version INTEGER PRIMARY KEY,
                     applied_at TEXT NOT NULL
@@ -262,8 +278,20 @@ class SQLiteStore:
                     "entities_json TEXT, last_citations_json TEXT, "
                     "turn_count INTEGER NOT NULL DEFAULT 0, updated_at TEXT NOT NULL)"
                 )
+                connection.execute(
+                    "CREATE TABLE IF NOT EXISTS tasks ("
+                    "run_id TEXT PRIMARY KEY, session_id TEXT NOT NULL, "
+                    "type TEXT NOT NULL, input_json TEXT NOT NULL, state TEXT NOT NULL, "
+                    "attempts INTEGER NOT NULL DEFAULT 0, available_at TEXT NOT NULL, "
+                    "lease_owner TEXT, lease_expires_at TEXT, last_error TEXT, "
+                    "created_at TEXT NOT NULL, updated_at TEXT NOT NULL)"
+                )
+                connection.execute(
+                    "CREATE INDEX IF NOT EXISTS idx_tasks_claim "
+                    "ON tasks(state, available_at, lease_expires_at)"
+                )
 
-                connection.execute("PRAGMA user_version = 4")
+                connection.execute("PRAGMA user_version = 5")
                 connection.execute(
                     "INSERT OR IGNORE INTO schema_migrations(version, applied_at) VALUES (?, ?)",
                     (2, _now()),
@@ -275,6 +303,10 @@ class SQLiteStore:
                 connection.execute(
                     "INSERT OR IGNORE INTO schema_migrations(version, applied_at) VALUES (?, ?)",
                     (4, _now()),
+                )
+                connection.execute(
+                    "INSERT OR IGNORE INTO schema_migrations(version, applied_at) VALUES (?, ?)",
+                    (5, _now()),
                 )
                 connection.commit()
             except Exception:
@@ -344,6 +376,15 @@ class SQLiteStore:
             )
             items.append(item)
         return items
+
+    def count_active_background(self, session_id: str) -> int:
+        with self._connect() as connection:
+            row = connection.execute(
+                "SELECT COUNT(*) AS count FROM runs WHERE session_id = ? "
+                "AND lane = 'background' AND status IN ('queued', 'running')",
+                (session_id,),
+            ).fetchone()
+        return int(row["count"] if row else 0)
 
     def get_session_context(self, session_id: str) -> dict[str, Any] | None:
         with self._connect() as connection:

@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from server.adapters.sqlite_queue import SQLiteTaskQueue
 from server.adapters.sqlite_store import SQLiteStore
 from server.domain.models import (
     ActiveRunConflictError,
@@ -14,6 +15,7 @@ from server.domain.models import (
     RunKind,
     RunLane,
     RunStatus,
+    Task,
     payload_fingerprint,
 )
 
@@ -349,7 +351,7 @@ class MigrationContractTest(unittest.TestCase):
             connection = sqlite3.connect(db_path)
             version = connection.execute("PRAGMA user_version").fetchone()[0]
             connection.close()
-            self.assertEqual(version, 4)
+            self.assertEqual(version, 5)
 
     def test_fingerprint_is_stable(self) -> None:
         first = payload_fingerprint("submit_query", {"query": "a", "top_k": 3})
@@ -357,6 +359,64 @@ class MigrationContractTest(unittest.TestCase):
         third = payload_fingerprint("submit_query", {"query": "b", "top_k": 3})
         self.assertEqual(first, second)
         self.assertNotEqual(first, third)
+
+
+class TaskQueueContractTest(unittest.TestCase):
+    def test_claim_ack_and_reconcile(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            db_path = Path(tmp) / "queue.sqlite3"
+            store = SQLiteStore(db_path)
+            queue = SQLiteTaskQueue(db_path, max_attempts=2)
+            session = store.create_session("u1")
+            _, run, _ = store.accept_submit(
+                session_id=session.id,
+                user_id="u1",
+                command_id="task-1",
+                command_type="submit_task",
+                payload={"query": "任务"},
+                run_type="compare",
+                kind=RunKind.TASK,
+                lane=RunLane.BACKGROUND,
+                user_message="任务",
+            )
+            # Simulate a crash between the run commit and task insert.
+            self.assertEqual(queue.reconcile(), 1)
+            task = queue.claim("w1", 60)
+            assert task is not None
+            self.assertEqual(task.run_id, run.id)
+            self.assertIsNone(queue.claim("w2", 60))
+            queue.ack(run.id)
+            self.assertEqual(queue.size(), 0)
+
+    def test_nack_requeues_until_max_attempts(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            db_path = Path(tmp) / "queue.sqlite3"
+            store = SQLiteStore(db_path)
+            queue = SQLiteTaskQueue(db_path, max_attempts=2)
+            session = store.create_session("u1")
+            _, run, _ = store.accept_submit(
+                session_id=session.id,
+                user_id="u1",
+                command_id="task-2",
+                command_type="submit_task",
+                payload={"query": "任务"},
+                run_type="summarize",
+                kind=RunKind.TASK,
+                lane=RunLane.BACKGROUND,
+                user_message="任务",
+            )
+            queue.put(
+                Task(
+                    run_id=run.id,
+                    session_id=run.session_id,
+                    type=run.type,
+                    input=run.input,
+                )
+            )
+            self.assertIsNotNone(queue.claim("w1", 60))
+            self.assertEqual(queue.nack(run.id, "boom", retry_after=0), "queued")
+            self.assertIsNotNone(queue.claim("w2", 60))
+            self.assertEqual(queue.nack(run.id, "boom", retry_after=0), "dead")
 
 
 if __name__ == "__main__":

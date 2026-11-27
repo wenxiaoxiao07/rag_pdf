@@ -52,6 +52,11 @@ class CommandIdConflict(SchedulerError):
     code = "command_id_conflict"
 
 
+class BackgroundLimit(SchedulerError):
+    status_code = 409
+    code = "background_limit"
+
+
 class InvalidCommand(SchedulerError):
     status_code = 400
     code = "invalid_command"
@@ -64,10 +69,12 @@ class Scheduler:
         queue: TaskQueue,
         *,
         config_snapshot: dict[str, Any] | None = None,
+        max_background_runs: int = 2,
     ) -> None:
         self.store = store
         self.queue = queue
         self.config_snapshot = config_snapshot
+        self.max_background_runs = max(1, int(max_background_runs))
 
     def create_session(self, user_id: str) -> Session:
         return self.store.create_session(user_id)
@@ -100,6 +107,10 @@ class Scheduler:
             if command_type == "submit_query":
                 # accept_submit also verifies payload_hash and returns the existing run.
                 return self._submit(session, user_id, command_id, payload)
+            if command_type == "submit_task":
+                return self._submit_task(
+                    session, user_id, command_id, payload, check_limit=False
+                )
             if command_type == "cancel_run":
                 resolved_run_id = str(
                     payload.get("run_id") or session.active_run_id or ""
@@ -121,6 +132,8 @@ class Scheduler:
 
         if command_type == "submit_query":
             return self._submit(session, user_id, command_id, payload)
+        if command_type == "submit_task":
+            return self._submit_task(session, user_id, command_id, payload)
         if command_type == "cancel_run":
             return self._cancel(session, user_id, command_id, payload)
         raise InvalidCommand(f"未知命令类型：{command_type}")
@@ -180,6 +193,66 @@ class Scheduler:
             )
         return response
 
+    def _submit_task(
+        self,
+        session: Session,
+        user_id: str,
+        command_id: str,
+        payload: dict[str, Any],
+        *,
+        check_limit: bool = True,
+    ) -> dict[str, Any]:
+        query = str(payload.get("query") or "").strip()
+        if not query:
+            raise InvalidCommand("query 不能为空")
+        task_type = str(payload.get("task_type") or "compare").strip()
+        if task_type not in {"compare", "summarize", "deep_analysis"}:
+            raise InvalidCommand(f"未知 task_type：{task_type}")
+        if (
+            check_limit
+            and self.store.count_active_background(session.id) >= self.max_background_runs
+        ):
+            raise BackgroundLimit("后台任务数量已达上限")
+
+        try:
+            top_k = max(1, min(20, int(payload.get("top_k", 6))))
+        except (TypeError, ValueError) as exc:
+            raise InvalidCommand(f"参数类型错误：{exc}") from exc
+
+        paper_ids = payload.get("paper_ids") or []
+        if not isinstance(paper_ids, list):
+            paper_ids = []
+        run_input = {
+            "query": query,
+            "top_k": top_k,
+            "task_type": task_type,
+            "paper_ids": [str(item) for item in paper_ids],
+            "paper_id": str(paper_ids[0]) if paper_ids else "",
+        }
+        try:
+            response, run, created = self.store.accept_submit(
+                session_id=session.id,
+                user_id=user_id,
+                command_id=command_id,
+                command_type="submit_task",
+                payload=run_input,
+                run_type=task_type,
+                kind=RunKind.TASK,
+                lane=RunLane.BACKGROUND,
+                user_message=query,
+                config_snapshot=self.config_snapshot,
+            )
+        except CommandConflictError as exc:
+            raise CommandIdConflict(str(exc)) from exc
+        except CommandOwnershipError as exc:
+            raise Forbidden(str(exc)) from exc
+
+        if created and run is not None:
+            self.queue.put(
+                Task(run_id=run.id, session_id=run.session_id, type=run.type, input=run.input)
+            )
+        return response
+
     def _cancel(
         self,
         session: Session,
@@ -226,6 +299,9 @@ class Scheduler:
                 event_type="run.cancelled",
                 event_data={"run_id": run.id, "reason": "cancelled_before_start"},
             )
+            ack = getattr(self.queue, "ack", None)
+            if ack is not None:
+                ack(run.id)
             status = RunStatus.CANCELLED.value
         else:
             # request_cancel 已在同一事务里写入 run.cancelling。

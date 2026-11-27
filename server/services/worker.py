@@ -7,6 +7,8 @@ from __future__ import annotations
 
 import logging
 import threading
+import time
+import uuid
 from typing import Any, Callable
 
 from assistant.context import (
@@ -30,11 +32,15 @@ class Worker:
         answer_unit: AnswerUnit,
         *,
         poll_seconds: float = 0.5,
+        lease_seconds: int = 60,
+        worker_id: str | None = None,
     ) -> None:
         self.store = store
         self.queue = queue
         self.answer_unit = answer_unit
         self.poll_seconds = poll_seconds
+        self.lease_seconds = max(1, int(lease_seconds))
+        self.worker_id = worker_id or f"worker-{uuid.uuid4().hex[:8]}"
         self._stop = threading.Event()
         self._thread: threading.Thread | None = None
 
@@ -53,13 +59,29 @@ class Worker:
 
     def _loop(self) -> None:
         while not self._stop.is_set():
-            task = self.queue.get(timeout=self.poll_seconds)
+            try:
+                task = self.queue.claim(self.worker_id, self.lease_seconds)
+            except Exception:  # noqa: BLE001
+                logger.exception("worker claim failed")
+                time.sleep(self.poll_seconds)
+                continue
             if task is None:
+                time.sleep(self.poll_seconds)
                 continue
             try:
                 self.process(task)
-            except Exception:  # noqa: BLE001
+            except Exception as exc:  # noqa: BLE001
                 logger.exception("worker task failed: %s", task.run_id)
+                try:
+                    self.queue.nack(
+                        task.run_id,
+                        f"{type(exc).__name__}: {exc}",
+                        retry_after=self.poll_seconds,
+                    )
+                except Exception:  # noqa: BLE001
+                    logger.exception("worker nack failed: %s", task.run_id)
+            else:
+                self.queue.ack(task.run_id)
 
     def process(self, task: Task) -> None:
         run = self.store.get_run(task.run_id)

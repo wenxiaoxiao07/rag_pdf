@@ -55,6 +55,11 @@ curl -s -X POST http://127.0.0.1:8000/api/v1/sessions/<sid>/commands \
 curl -s -X POST http://127.0.0.1:8000/api/v1/sessions/<sid>/commands \
   -H 'Content-Type: application/json' -H 'X-User-Id: u1' \
   -d '{"command_id":"c2","type":"cancel_run","payload":{"run_id":"<run_id>"}}'
+
+# 后台任务
+curl -s -X POST http://127.0.0.1:8000/api/v1/sessions/<sid>/commands \
+  -H 'Content-Type: application/json' -H 'X-User-Id: u1' \
+  -d '{"command_id":"c3","type":"submit_task","payload":{"task_type":"compare","query":"比较两篇论文","paper_ids":["p1","p2"]}}'
 ```
 
 - 提交返回 `202 + {command_id, run_id, status, kind, lane}`；
@@ -181,6 +186,16 @@ uvicorn server.main:app --host 127.0.0.1 --port 8000
 
 也可以用 `python -m server`。注意：`uvicorn` 和 RAG 的 LLM 服务不要占用同一个端口（示例里 RAG 服务用 8001）。
 
+单机 API/worker 分进程：
+
+```bash
+# API 进程只接 HTTP/SSE
+SERVER_START_WORKER=0 uvicorn server.main:app --host 127.0.0.1 --port 8000
+
+# worker 进程消费同一个 SQLite tasks 表
+python -m server.worker_main
+```
+
 8B bf16 在 16GB 卡上会与 embedding 一起 OOM；启动时加
 `RAG_LLM_LOAD_IN_4BIT=1`（依赖 `bitsandbytes`），权重约 5.7GB。
 
@@ -205,10 +220,13 @@ SSE 可以手工用 `curl -N` 验证，或用 `TestClient.stream`。
 
 ## 存储与队列
 
-- `data/server.sqlite3`：会话/run/事件/命令幂等/run_progress/session_context
-  （已加入 `.gitignore`，schema 当前为 v4）；
-- `MemoryTaskQueue`：进程内 `queue.Queue`；
-- `Worker`：daemon 线程，启动时恢复未完成的 run；
+- `data/server.sqlite3`：会话/run/事件/命令幂等/run_progress/session_context/tasks
+  （已加入 `.gitignore`，schema 当前为 v5）；
+- `SQLiteTaskQueue`：`tasks` 表 + claim/lease/ack/nack，支持单机多进程；
+- `MemoryTaskQueue`：进程内模式，适合测试或 `SERVER_QUEUE_BACKEND=memory`；
+- `Worker`：claim 任务后执行；成功 ack，异常 nack/重试；
+- `python -m server.worker_main`：只启动 worker；API 进程用
+  `SERVER_START_WORKER=0` 启动；
 - 后续水平扩展：实现 `Store` 的 Postgres 版本 + `TaskQueue` 的 Redis/Celery 版本，services 不用改。
 
 ## 当前限制（MVP）

@@ -22,6 +22,7 @@ from assistant.models import ModelRegistry
 from assistant.prompts import PromptRegistry
 from server.adapters.memory_queue import MemoryTaskQueue
 from server.adapters.rag_unit import RagAnswerUnit
+from server.adapters.sqlite_queue import SQLiteTaskQueue
 from server.adapters.sqlite_store import SQLiteStore
 from server.api.routes import router
 from server.api.security import InMemoryRateLimiter
@@ -53,7 +54,15 @@ def create_app(
         index_dir=settings.index_dir,
         db_health=getattr(store, "health", None),
     )
-    queue = queue or MemoryTaskQueue()
+    if queue is None:
+        if settings.queue_backend == "memory":
+            queue = MemoryTaskQueue()
+        else:
+            queue = SQLiteTaskQueue(
+                settings.db_path,
+                max_attempts=settings.max_attempts,
+                default_lease_seconds=settings.lease_seconds,
+            )
     answer_unit = answer_unit or RagAnswerUnit(
         settings.index_dir,
         model_registry=model_registry,
@@ -62,8 +71,19 @@ def create_app(
         retrieval_config=app_config.retrieval,
         answer_config=app_config.answer,
     )
-    scheduler = Scheduler(store, queue, config_snapshot=app_config.to_snapshot())
-    worker = Worker(store, queue, answer_unit, poll_seconds=settings.worker_poll_seconds)
+    scheduler = Scheduler(
+        store,
+        queue,
+        config_snapshot=app_config.to_snapshot(),
+        max_background_runs=settings.max_background_runs,
+    )
+    worker = Worker(
+        store,
+        queue,
+        answer_unit,
+        poll_seconds=settings.worker_poll_seconds,
+        lease_seconds=settings.lease_seconds,
+    )
 
     container = SimpleNamespace(
         settings=settings,
@@ -87,6 +107,11 @@ def create_app(
                 logger.warning("recovered %s incomplete runs", len(recovered))
             for task in recovered:
                 queue.put(task)
+            reconcile = getattr(queue, "reconcile", None)
+            if reconcile is not None:
+                inserted = reconcile()
+                if inserted:
+                    logger.warning("reconciled %s queued runs into tasks", inserted)
             worker.start()
         try:
             yield

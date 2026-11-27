@@ -90,7 +90,12 @@ def create_command(
         )
     except SchedulerError as exc:
         _raise_scheduler(exc)
-    status_code = 202 if body.type == "submit_query" and response.get("status") == "queued" else 200
+    status_code = (
+        202
+        if body.type in {"submit_query", "submit_task"}
+        and response.get("status") == "queued"
+        else 200
+    )
     return JSONResponse(response, status_code=status_code)
 
 

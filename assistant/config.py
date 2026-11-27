@@ -127,6 +127,13 @@ class StorageConfig(_BaseModel):
     workspace_root: Path = PROJECT_ROOT / "data"
 
 
+class RuntimeConfig(_BaseModel):
+    queue_backend: str = "sqlite"  # sqlite | memory
+    lease_seconds: int = 60
+    max_attempts: int = 2
+    max_background_runs: int = 2
+
+
 class AppConfig(_BaseModel):
     schema_version: int = 1
     profile: str = "dev"
@@ -136,6 +143,7 @@ class AppConfig(_BaseModel):
     prompts: PromptConfig = Field(default_factory=PromptConfig)
     retrieval: RetrievalConfig = Field(default_factory=RetrievalConfig)
     answer: AnswerConfig = Field(default_factory=AnswerConfig)
+    runtime: RuntimeConfig = Field(default_factory=RuntimeConfig)
     source_path: Path | None = None
     config_hash: str = ""
 
@@ -212,6 +220,7 @@ def _apply_legacy_env(data: dict[str, Any], env: dict[str, str]) -> None:
     retrieval = data.setdefault("retrieval", {})
     answer = data.setdefault("answer", {})
     server = data.setdefault("server", {})
+    runtime = data.setdefault("runtime", {})
 
     backend = env.get("RAG_LLM_BACKEND")
     if backend:
@@ -304,6 +313,14 @@ def _apply_legacy_env(data: dict[str, Any], env: dict[str, str]) -> None:
         server["rate_limit_per_minute"] = int(env["SERVER_RATE_LIMIT_PER_MINUTE"])
     if env.get("SERVER_START_WORKER"):
         server["start_worker"] = env["SERVER_START_WORKER"] == "1"
+    if env.get("SERVER_QUEUE_BACKEND"):
+        runtime["queue_backend"] = env["SERVER_QUEUE_BACKEND"]
+    if env.get("SERVER_LEASE_SECONDS"):
+        runtime["lease_seconds"] = int(env["SERVER_LEASE_SECONDS"])
+    if env.get("SERVER_MAX_ATTEMPTS"):
+        runtime["max_attempts"] = int(env["SERVER_MAX_ATTEMPTS"])
+    if env.get("SERVER_MAX_BACKGROUND_RUNS"):
+        runtime["max_background_runs"] = int(env["SERVER_MAX_BACKGROUND_RUNS"])
 
 
 def _resolve_path(value: Path) -> Path:

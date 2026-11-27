@@ -81,6 +81,12 @@ defaults:
     max_tokens: 2048
     prompt: answer@v4
 
+  runtime:
+    queue_backend: sqlite
+    lease_seconds: 60
+    max_attempts: 2
+    max_background_runs: 2
+
 profiles:
   dev:
     models:

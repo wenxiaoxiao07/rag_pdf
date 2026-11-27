@@ -250,6 +250,36 @@ class ApiFlowTest(ApiTestBase):
         self.assertEqual(response.status_code, 409, response.text)
         self.assertEqual(response.json()["detail"]["code"], "command_id_conflict")
 
+    def test_submit_task_runs_in_background(self) -> None:
+        session_id = self.create_session()
+        response = self.client.post(
+            f"/api/v1/sessions/{session_id}/commands",
+            json={
+                "command_id": "task-1",
+                "type": "submit_task",
+                "payload": {
+                    "task_type": "compare",
+                    "query": "比较两篇论文",
+                    "paper_ids": ["p1", "p2"],
+                },
+            },
+            headers=self.headers,
+        )
+        self.assertEqual(response.status_code, 202, response.text)
+        run_id = response.json()["run_id"]
+        run = self.wait_run(run_id)
+        self.assertEqual(run["kind"], "task")
+        self.assertEqual(run["lane"], "background")
+        self.assertEqual(run["type"], "compare")
+
+        snapshot = self.client.get(
+            f"/api/v1/sessions/{session_id}/snapshot", headers=self.headers
+        ).json()
+        task_messages = [
+            message for message in snapshot["messages"] if message["kind"] == "task_result"
+        ]
+        self.assertEqual(len(task_messages), 1)
+
     def test_session_context_after_turn(self) -> None:
         session_id = self.create_session()
         accepted = self.submit(session_id, query="上下文问题")

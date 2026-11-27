@@ -27,6 +27,10 @@ class Settings:
     start_worker: bool = os.environ.get("SERVER_START_WORKER", "1") == "1"
     host: str = os.environ.get("SERVER_HOST", "127.0.0.1")
     port: int = int(os.environ.get("SERVER_PORT", "8000"))
+    queue_backend: str = os.environ.get("SERVER_QUEUE_BACKEND", "sqlite")
+    lease_seconds: int = int(os.environ.get("SERVER_LEASE_SECONDS", "60"))
+    max_attempts: int = int(os.environ.get("SERVER_MAX_ATTEMPTS", "2"))
+    max_background_runs: int = int(os.environ.get("SERVER_MAX_BACKGROUND_RUNS", "2"))
 
     @classmethod
     def from_app_config(cls, config: Any) -> "Settings":
@@ -42,4 +46,8 @@ class Settings:
             start_worker=bool(config.server.start_worker),
             host=str(config.server.host),
             port=int(config.server.port),
+            queue_backend=str(config.runtime.queue_backend),
+            lease_seconds=int(config.runtime.lease_seconds),
+            max_attempts=int(config.runtime.max_attempts),
+            max_background_runs=int(config.runtime.max_background_runs),
         )

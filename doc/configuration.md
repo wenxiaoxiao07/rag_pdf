@@ -52,6 +52,19 @@ api_key_env: RAG_LLM_API_KEY
 snapshot 和 `config_hash` 写入 `runs.config_json`，后续配置变化不会改变已入队
 run 的行为。
 
+## 运行时
+
+```yaml
+runtime:
+  queue_backend: sqlite   # sqlite | memory
+  lease_seconds: 60
+  max_attempts: 2
+  max_background_runs: 2
+```
+
+`sqlite` 使用 `data/server.sqlite3` 的 `tasks` 表，支持 API/worker 分进程；
+`memory` 只适合测试或单进程。`python -m server.worker_main` 启动独立 worker。
+
 ## 模型
 
 ```yaml
