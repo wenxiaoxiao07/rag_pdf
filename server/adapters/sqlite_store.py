@@ -141,6 +141,16 @@ class SQLiteStore:
                 );
                 CREATE INDEX IF NOT EXISTS idx_run_progress_session
                     ON run_progress(session_id);
+                CREATE TABLE IF NOT EXISTS session_context (
+                    session_id TEXT PRIMARY KEY,
+                    summary TEXT,
+                    summary_upto_message_id TEXT,
+                    active_paper_id TEXT,
+                    entities_json TEXT,
+                    last_citations_json TEXT,
+                    turn_count INTEGER NOT NULL DEFAULT 0,
+                    updated_at TEXT NOT NULL
+                );
                 CREATE TABLE IF NOT EXISTS schema_migrations (
                     version INTEGER PRIMARY KEY,
                     applied_at TEXT NOT NULL
@@ -245,8 +255,15 @@ class SQLiteStore:
                     "CREATE INDEX IF NOT EXISTS idx_run_progress_session "
                     "ON run_progress(session_id)"
                 )
+                connection.execute(
+                    "CREATE TABLE IF NOT EXISTS session_context ("
+                    "session_id TEXT PRIMARY KEY, summary TEXT, "
+                    "summary_upto_message_id TEXT, active_paper_id TEXT, "
+                    "entities_json TEXT, last_citations_json TEXT, "
+                    "turn_count INTEGER NOT NULL DEFAULT 0, updated_at TEXT NOT NULL)"
+                )
 
-                connection.execute("PRAGMA user_version = 3")
+                connection.execute("PRAGMA user_version = 4")
                 connection.execute(
                     "INSERT OR IGNORE INTO schema_migrations(version, applied_at) VALUES (?, ?)",
                     (2, _now()),
@@ -254,6 +271,10 @@ class SQLiteStore:
                 connection.execute(
                     "INSERT OR IGNORE INTO schema_migrations(version, applied_at) VALUES (?, ?)",
                     (3, _now()),
+                )
+                connection.execute(
+                    "INSERT OR IGNORE INTO schema_migrations(version, applied_at) VALUES (?, ?)",
+                    (4, _now()),
                 )
                 connection.commit()
             except Exception:
@@ -323,6 +344,85 @@ class SQLiteStore:
             )
             items.append(item)
         return items
+
+    def get_session_context(self, session_id: str) -> dict[str, Any] | None:
+        with self._connect() as connection:
+            row = connection.execute(
+                "SELECT * FROM session_context WHERE session_id = ?", (session_id,)
+            ).fetchone()
+        if not row:
+            return None
+        return {
+            "session_id": row["session_id"],
+            "summary": row["summary"] or "",
+            "summary_upto_message_id": row["summary_upto_message_id"],
+            "active_paper_id": row["active_paper_id"] or "",
+            "entities": json.loads(row["entities_json"] or "[]"),
+            "last_citations": json.loads(row["last_citations_json"] or "[]"),
+            "turn_count": int(row["turn_count"] or 0),
+            "updated_at": row["updated_at"],
+        }
+
+    @staticmethod
+    def _upsert_session_context_conn(
+        connection: sqlite3.Connection,
+        session_id: str,
+        *,
+        summary: str = "",
+        summary_upto_message_id: str | None = None,
+        active_paper_id: str = "",
+        entities: list[Any] | None = None,
+        last_citations: list[str] | None = None,
+        turn_count: int = 0,
+        now: str | None = None,
+    ) -> None:
+        connection.execute(
+            "INSERT INTO session_context "
+            "(session_id, summary, summary_upto_message_id, active_paper_id, "
+            "entities_json, last_citations_json, turn_count, updated_at) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?) "
+            "ON CONFLICT(session_id) DO UPDATE SET "
+            "summary = excluded.summary, "
+            "summary_upto_message_id = excluded.summary_upto_message_id, "
+            "active_paper_id = excluded.active_paper_id, "
+            "entities_json = excluded.entities_json, "
+            "last_citations_json = excluded.last_citations_json, "
+            "turn_count = excluded.turn_count, "
+            "updated_at = excluded.updated_at",
+            (
+                session_id,
+                summary,
+                summary_upto_message_id,
+                active_paper_id,
+                json.dumps(entities or [], ensure_ascii=False),
+                json.dumps(last_citations or [], ensure_ascii=False),
+                max(0, int(turn_count)),
+                now or _now(),
+            ),
+        )
+
+    def upsert_session_context(
+        self,
+        session_id: str,
+        *,
+        summary: str = "",
+        summary_upto_message_id: str | None = None,
+        active_paper_id: str = "",
+        entities: list[Any] | None = None,
+        last_citations: list[str] | None = None,
+        turn_count: int = 0,
+    ) -> None:
+        with self._connect() as connection:
+            self._upsert_session_context_conn(
+                connection,
+                session_id,
+                summary=summary,
+                summary_upto_message_id=summary_upto_message_id,
+                active_paper_id=active_paper_id,
+                entities=entities,
+                last_citations=last_citations,
+                turn_count=turn_count,
+            )
 
     def set_session_active(self, session_id: str, run_id: str) -> None:
         with self._connect() as connection:
@@ -866,6 +966,7 @@ class SQLiteStore:
         event_type: str = "run.completed",
         event_data: dict[str, Any] | None = None,
         alias_event_type: str | None = None,
+        context_update: dict[str, Any] | None = None,
     ) -> bool:
         """Finalize a run exactly once, atomically with message and terminal event."""
 
@@ -911,6 +1012,22 @@ class SQLiteStore:
                         run.id,
                         now=now,
                     )
+
+            if context_update:
+                context_payload = dict(context_update)
+                if message_id is not None:
+                    context_payload["summary_upto_message_id"] = message_id
+                self._upsert_session_context_conn(
+                    connection,
+                    run.session_id,
+                    summary=str(context_payload.get("summary") or ""),
+                    summary_upto_message_id=context_payload.get("summary_upto_message_id"),
+                    active_paper_id=str(context_update.get("active_paper_id") or ""),
+                    entities=context_update.get("entities") or [],
+                    last_citations=context_update.get("last_citations") or [],
+                    turn_count=int(context_update.get("turn_count") or 0),
+                    now=now,
+                )
 
             payload: dict[str, Any] = {
                 "run_id": run.id,
@@ -1093,6 +1210,9 @@ class SQLiteStore:
             progress_rows = connection.execute(
                 "SELECT * FROM run_progress WHERE session_id = ?", (session_id,)
             ).fetchall()
+            context_row = connection.execute(
+                "SELECT * FROM session_context WHERE session_id = ?", (session_id,)
+            ).fetchone()
 
             active_run = None
             if session.active_run_id:
@@ -1114,6 +1234,22 @@ class SQLiteStore:
                 "run_progress": {
                     str(row["run_id"]): dict(row) for row in progress_rows
                 },
+                "context": (
+                    {
+                        "session_id": context_row["session_id"],
+                        "summary": context_row["summary"] or "",
+                        "summary_upto_message_id": context_row["summary_upto_message_id"],
+                        "active_paper_id": context_row["active_paper_id"] or "",
+                        "entities": json.loads(context_row["entities_json"] or "[]"),
+                        "last_citations": json.loads(
+                            context_row["last_citations_json"] or "[]"
+                        ),
+                        "turn_count": int(context_row["turn_count"] or 0),
+                        "updated_at": context_row["updated_at"],
+                    }
+                    if context_row
+                    else None
+                ),
                 "last_seq": session.last_seq,
                 "has_more_messages": False,
                 "next_before": None,

@@ -3,11 +3,57 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
 
 import { useChatSession } from "@/hooks/useChatSession";
+import type { Source } from "@/lib/types";
 
 function roleLabel(role: string) {
   if (role === "assistant") return "助手";
   if (role === "system") return "系统";
   return "你";
+}
+
+function MessageContent({
+  content,
+  sources,
+}: {
+  content: string;
+  sources: Source[];
+}) {
+  const parts = content.split(/(\[[^\[\]]+\])/g);
+  return (
+    <>
+      {parts.map((part, index) => {
+        const match = part.match(/^\[([^\[\]]+)\]$/);
+        if (!match) {
+          return <span key={index}>{part}</span>;
+        }
+        const chunkId = match[1];
+        const sourceIndex = sources.findIndex(
+          (source) => source.chunkId === chunkId,
+        );
+        if (sourceIndex < 0) {
+          return (
+            <span className="citation invalid" key={index}>
+              [{chunkId}]
+            </span>
+          );
+        }
+        return (
+          <button
+            type="button"
+            className="citation"
+            key={index}
+            onClick={() => {
+              document
+                .getElementById(`source-${sourceIndex}`)
+                ?.scrollIntoView({ behavior: "smooth", block: "center" });
+            }}
+          >
+            [{chunkId}]
+          </button>
+        );
+      })}
+    </>
+  );
 }
 
 export default function HomePage() {
@@ -103,7 +149,9 @@ export default function HomePage() {
                 className={`message ${message.role}`}
               >
                 <div className="message-role">{roleLabel(message.role)}</div>
-                <div className="message-content">{message.content}</div>
+                <div className="message-content">
+                  <MessageContent content={message.content} sources={sources} />
+                </div>
               </article>
             ))}
 
@@ -166,7 +214,11 @@ export default function HomePage() {
           ) : (
             <div className="source-list">
               {sources.map((source, index) => (
-                <article className="source-card" key={`${source.chunkId}-${index}`}>
+                <article
+                  className="source-card"
+                  id={`source-${index}`}
+                  key={`${source.chunkId}-${index}`}
+                >
                   <div className="source-title">
                     <span className="rank">{index + 1}</span>
                     <span>{source.title || source.chunkId}</span>

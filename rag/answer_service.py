@@ -70,6 +70,7 @@ class AnswerResult:
     prompt_id: str = "answer"
     prompt_version: str = ANSWER_PROMPT_VERSION
     prompt_hash: str = ""
+    retrieval_query: str = ""
     context: str = ""
     retrieved: int = 0
     context_chars: int = 0
@@ -163,6 +164,7 @@ def _build_messages(
     context: str,
     prompt: Any | None = None,
     history: list[dict] | None = None,
+    summary: str | None = None,
 ) -> list[dict]:
     if prompt is not None and hasattr(prompt, "render_messages"):
         messages = prompt.render_messages(question=question, context=context)
@@ -175,6 +177,18 @@ def _build_messages(
         messages = [
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": user},
+        ]
+    if summary and summary.strip():
+        messages = [
+            {
+                "role": "system",
+                "content": (
+                    messages[0]["content"]
+                    + "\n\n会话摘要（仅用于理解指代，不得作为事实来源）：\n"
+                    + summary.strip()
+                ),
+            },
+            *messages[1:],
         ]
     if history:
         turns = [
@@ -237,6 +251,7 @@ def _sources(items: list[dict]) -> list[dict]:
         {
             "chunkId": item.get("chunkId"),
             "parent_chunk_id": item.get("parent_chunk_id"),
+            "paperId": item.get("paperId"),
             "title": item.get("title"),
             "year": item.get("year"),
             "section": item.get("section"),
@@ -267,15 +282,18 @@ def answer_question(
     max_tokens: int = 2048,
     prompt: Any | None = None,
     history: list[dict] | None = None,
+    summary: str | None = None,
+    retrieval_query: str | None = None,
     emit: Callable[[str, dict], None] | None = None,
     cancel_check: Callable[[], bool] | None = None,
 ) -> AnswerResult:
     """检索 → 上下文 → LLM → 引用校验，返回结构化结果。"""
 
     steps = StepRecorder(emit)
+    search_query = (retrieval_query or question).strip() or question
     with steps.step("retrieve", kind="retrieval"):
         results = retriever.search(
-            question,
+            search_query,
             top_k=top_k,
             paper_id=paper_id,
             year=year,
@@ -305,7 +323,7 @@ def answer_question(
         raise AnswerCancelled("用户取消了本次运行")
 
     with steps.step("generate", kind="llm"):
-        messages = _build_messages(question, context, prompt, history)
+        messages = _build_messages(question, context, prompt, history, summary)
         answer = llm.chat(messages, temperature=temperature, max_tokens=max_tokens)
     if cancel_check is not None and cancel_check():
         raise AnswerCancelled("用户取消了本次运行")
@@ -334,6 +352,7 @@ def answer_question(
         prompt_id=str(getattr(prompt, "id", "answer")),
         prompt_version=str(getattr(prompt, "version", ANSWER_PROMPT_VERSION)),
         prompt_hash=str(getattr(prompt, "sha256", "")),
+        retrieval_query=search_query,
         context=context,
         retrieved=len(results),
         context_chars=len(context),

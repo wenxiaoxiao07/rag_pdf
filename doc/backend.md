@@ -74,6 +74,16 @@ curl -s 'http://127.0.0.1:8000/api/v1/sessions?limit=30' -H 'X-User-Id: u1'
 返回 `{items: [...]}`，包含 `title`（首条用户消息）、`last_message` 和
 `last_message_at`。
 
+### 会话上下文
+
+```bash
+curl -s http://127.0.0.1:8000/api/v1/sessions/<sid>/context -H 'X-User-Id: u1'
+```
+
+返回 `summary`、`active_paper_id`、`last_citations`、`turn_count`。
+worker 每轮完成后更新摘要和 active paper；追问中的“它/该文/这篇”会用上一轮
+用户问题做保守改写，并在指代明确时优先使用 active paper 过滤。
+
 ### 快照
 
 ```bash
@@ -91,6 +101,7 @@ curl -s http://127.0.0.1:8000/api/v1/sessions/<sid>/snapshot -H 'X-User-Id: u1'
   "active_background_runs": [],
   "runs": [],
   "run_progress": {},
+  "context": null,
   "last_seq": 8,
   "has_more_messages": false,
   "next_before": null
@@ -194,7 +205,8 @@ SSE 可以手工用 `curl -N` 验证，或用 `TestClient.stream`。
 
 ## 存储与队列
 
-- `data/server.sqlite3`：会话/run/事件/命令幂等（已加入 `.gitignore`）；
+- `data/server.sqlite3`：会话/run/事件/命令幂等/run_progress/session_context
+  （已加入 `.gitignore`，schema 当前为 v4）；
 - `MemoryTaskQueue`：进程内 `queue.Queue`；
 - `Worker`：daemon 线程，启动时恢复未完成的 run；
 - 后续水平扩展：实现 `Store` 的 Postgres 版本 + `TaskQueue` 的 Redis/Celery 版本，services 不用改。

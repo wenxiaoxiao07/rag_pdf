@@ -39,6 +39,7 @@ export interface Message {
 export interface Source {
   chunkId: string;
   parent_chunk_id?: string | null;
+  paperId?: string | null;
   title?: string | null;
   year?: number | null;
   section?: string | null;
@@ -86,8 +87,20 @@ export interface AnswerResult {
   prompt_id?: string;
   prompt_version?: string;
   prompt_hash?: string;
+  retrieval_query?: string;
   retrieved: number;
   context_chars: number;
+}
+
+export interface SessionContext {
+  session_id: string;
+  summary: string;
+  summary_upto_message_id: string | null;
+  active_paper_id: string;
+  entities: string[];
+  last_citations: string[];
+  turn_count: number;
+  updated_at: string;
 }
 
 export interface RunProgress {
@@ -109,6 +122,7 @@ export interface Snapshot {
   active_foreground_run: Run | null;
   active_background_runs: Run[];
   run_progress: Record<string, RunProgress>;
+  context: SessionContext | null;
   last_seq: number;
   has_more_messages: boolean;
   next_before: string | null;

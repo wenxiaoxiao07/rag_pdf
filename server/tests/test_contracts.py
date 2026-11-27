@@ -126,6 +126,26 @@ class FinishContractTest(ContractTestBase):
         events = self.store.list_events(self.session.id)
         self.assertEqual(sum(1 for event in events if event.type == "run.started"), 1)
 
+    def test_session_context_roundtrip(self) -> None:
+        self.store.upsert_session_context(
+            self.session.id,
+            summary="前文摘要",
+            summary_upto_message_id="m1",
+            active_paper_id="p1",
+            entities=["p1"],
+            last_citations=["p1:c1"],
+            turn_count=2,
+        )
+        context = self.store.get_session_context(self.session.id)
+        assert context is not None
+        self.assertEqual(context["summary"], "前文摘要")
+        self.assertEqual(context["active_paper_id"], "p1")
+        self.assertEqual(context["last_citations"], ["p1:c1"])
+        self.assertEqual(context["turn_count"], 2)
+        snapshot = self.store.snapshot(self.session.id)
+        assert snapshot is not None
+        self.assertEqual(snapshot["context"]["summary"], "前文摘要")
+
     def test_run_progress_upsert(self) -> None:
         _, run, _ = self.submit()
         self.store.start_run(run.id)
@@ -329,7 +349,7 @@ class MigrationContractTest(unittest.TestCase):
             connection = sqlite3.connect(db_path)
             version = connection.execute("PRAGMA user_version").fetchone()[0]
             connection.close()
-            self.assertEqual(version, 3)
+            self.assertEqual(version, 4)
 
     def test_fingerprint_is_stable(self) -> None:
         first = payload_fingerprint("submit_query", {"query": "a", "top_k": 3})

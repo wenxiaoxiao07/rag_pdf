@@ -94,6 +94,16 @@ def create_command(
     return JSONResponse(response, status_code=status_code)
 
 
+@router.get("/sessions/{session_id}/context")
+def get_session_context(
+    session_id: str,
+    request: Request,
+    user_id: str = Depends(_user_id),
+) -> dict:
+    _owned_session(request, session_id, user_id)
+    return _container(request).store.get_session_context(session_id) or {}
+
+
 @router.get("/sessions/{session_id}/snapshot")
 def get_snapshot(session_id: str, request: Request, user_id: str = Depends(_user_id)):
     _owned_session(request, session_id, user_id)

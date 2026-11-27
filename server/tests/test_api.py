@@ -49,6 +49,8 @@ class FakeAnswerUnit:
         neighbors: int = 0,
         use_parents: bool = True,
         history: list[dict[str, Any]] | None = None,
+        summary: str | None = None,
+        retrieval_query: str | None = None,
         emit: Callable[[str, dict[str, Any]], None] | None = None,
         cancel_check: Callable[[], bool] | None = None,
     ) -> AnswerResult:
@@ -78,6 +80,8 @@ class FakeAnswerUnit:
             "neighbors": neighbors,
             "use_parents": use_parents,
             "history": history,
+            "summary": summary,
+            "retrieval_query": retrieval_query,
         }
         emit(
             "retrieval.completed",
@@ -246,17 +250,33 @@ class ApiFlowTest(ApiTestBase):
         self.assertEqual(response.status_code, 409, response.text)
         self.assertEqual(response.json()["detail"]["code"], "command_id_conflict")
 
+    def test_session_context_after_turn(self) -> None:
+        session_id = self.create_session()
+        accepted = self.submit(session_id, query="上下文问题")
+        self.wait_run(accepted["run_id"])
+        response = self.client.get(
+            f"/api/v1/sessions/{session_id}/context", headers=self.headers
+        )
+        self.assertEqual(response.status_code, 200, response.text)
+        context = response.json()
+        self.assertEqual(context["turn_count"], 1)
+        self.assertIn("上下文问题", context["summary"])
+
     def test_second_turn_receives_bounded_history(self) -> None:
         session_id = self.create_session()
         first = self.submit(session_id, command_id="turn-1", query="第一问")
         self.wait_run(first["run_id"])
-        second = self.submit(session_id, command_id="turn-2", query="第二问")
+        second = self.submit(session_id, command_id="turn-2", query="它的方法是什么？")
         self.wait_run(second["run_id"])
 
         history = self.answer.last_kwargs["history"]
         self.assertEqual([item["role"] for item in history], ["user", "assistant"])
         self.assertEqual(history[0]["content"], "第一问")
         self.assertIn("答案：第一问", history[1]["content"])
+        self.assertIn("第一问", self.answer.last_kwargs["summary"])
+        self.assertTrue(
+            self.answer.last_kwargs["retrieval_query"].startswith("第一问")
+        )
 
     def test_submit_passes_filters_to_answer_unit(self) -> None:
         session_id = self.create_session()

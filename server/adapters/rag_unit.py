@@ -107,6 +107,8 @@ class RagAnswerUnit:
         neighbors: int = 0,
         use_parents: bool = True,
         history: list[dict[str, Any]] | None = None,
+        summary: str | None = None,
+        retrieval_query: str | None = None,
         emit: Callable[[str, dict[str, Any]], None] | None = None,
         cancel_check: Callable[[], bool] | None = None,
     ) -> AnswerResult:
@@ -142,6 +144,8 @@ class RagAnswerUnit:
             max_tokens=self.max_tokens,
             prompt=prompt,
             history=history,
+            summary=summary,
+            retrieval_query=retrieval_query,
             emit=emit,
             cancel_check=cancel_check,
         )
@@ -155,6 +159,7 @@ class RagAnswerUnit:
             prompt_id=result.prompt_id,
             prompt_version=result.prompt_version,
             prompt_hash=result.prompt_hash,
+            retrieval_query=result.retrieval_query,
             context=result.context,
             retrieved=result.retrieved,
             context_chars=result.context_chars,

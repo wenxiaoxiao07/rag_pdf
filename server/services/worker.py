@@ -9,7 +9,13 @@ import logging
 import threading
 from typing import Any, Callable
 
-from assistant.context import build_history
+from assistant.context import (
+    build_history,
+    build_summary,
+    has_self_reference,
+    infer_active_paper,
+    rewrite_query,
+)
 from server.domain.models import AnswerResult, Run, RunKind, RunStatus, Task
 from server.domain.ports import AnswerUnit, Store, TaskQueue
 
@@ -88,21 +94,27 @@ class Worker:
             current = self.store.get_run(run.id)
             return bool(current and current.cancel_requested)
 
-        history = build_history(
-            self.store.list_messages(run.session_id),
-            exclude_run_id=run.id,
-        )
+        messages = self.store.list_messages(run.session_id)
+        history = build_history(messages, exclude_run_id=run.id)
+        context = self.store.get_session_context(run.session_id) or {}
+        query = str(run.input.get("query") or "")
+        retrieval_query = rewrite_query(query, history)
+        paper_id = str(run.input.get("paper_id") or "")
+        if not paper_id and has_self_reference(query):
+            paper_id = str(context.get("active_paper_id") or "")
         try:
             result: AnswerResult = self.answer_unit.run(
-                str(run.input.get("query") or ""),
+                query,
                 top_k=int(run.input.get("top_k", 6)),
-                paper_id=str(run.input.get("paper_id") or ""),
+                paper_id=paper_id,
                 year=int(run.input.get("year", 0) or 0),
                 section=str(run.input.get("section") or ""),
                 keyword=str(run.input.get("keyword") or ""),
                 neighbors=int(run.input.get("neighbors", 0) or 0),
                 use_parents=bool(run.input.get("use_parents", True)),
                 history=history,
+                summary=str(context.get("summary") or ""),
+                retrieval_query=retrieval_query,
                 emit=emit,
                 cancel_check=cancel_check,
             )
@@ -145,9 +157,11 @@ class Worker:
             "prompt_id": result.prompt_id,
             "prompt_version": result.prompt_version,
             "prompt_hash": result.prompt_hash,
+            "retrieval_query": result.retrieval_query,
             "retrieved": result.retrieved,
             "context_chars": result.context_chars,
         }
+        context_update = self._build_context_update(run, result)
         self.store.finish_run(
             run.id,
             RunStatus.COMPLETED,
@@ -162,7 +176,32 @@ class Worker:
             event_type="run.completed",
             event_data=result_dict,
             alias_event_type="answer.completed" if run.kind is RunKind.CHAT else None,
+            context_update=context_update,
         )
+
+    def _build_context_update(self, run: Run, result: AnswerResult) -> dict[str, Any]:
+        previous = self.store.get_session_context(run.session_id) or {}
+        messages = self.store.list_messages(run.session_id)
+        summary_messages = [
+            *messages,
+            {"role": "assistant", "content": result.answer},
+        ]
+        summary = build_summary(summary_messages)
+        active_paper = infer_active_paper(
+            result.sources,
+            previous=str(previous.get("active_paper_id") or ""),
+        )
+        entities = list(previous.get("entities") or [])
+        if active_paper and active_paper not in entities:
+            entities.append(active_paper)
+        return {
+            "summary": summary,
+            "summary_upto_message_id": str(messages[-1]["id"]) if messages else None,
+            "active_paper_id": active_paper,
+            "entities": entities,
+            "last_citations": list(result.citations),
+            "turn_count": int(previous.get("turn_count") or 0) + 1,
+        }
 
     def _finish_cancelled(self, run: Run, reason: str) -> None:
         self.store.finish_run(

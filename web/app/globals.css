@@ -212,6 +212,29 @@ button.danger {
   word-break: break-word;
 }
 
+.citation {
+  display: inline;
+  padding: 0 0.15rem;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #93c5fd;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.citation:hover {
+  background: rgba(147, 197, 253, 0.12);
+}
+
+.citation.invalid {
+  color: #fca5a5;
+  text-decoration: wavy underline;
+  cursor: default;
+}
+
 .thinking {
   display: flex;
   align-items: center;

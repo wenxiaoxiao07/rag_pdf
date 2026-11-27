@@ -11,6 +11,18 @@ class Store(Protocol):
     def create_session(self, user_id: str) -> Session: ...
     def get_session(self, session_id: str) -> Session | None: ...
     def list_sessions(self, user_id: str, limit: int = 30) -> list[dict[str, Any]]: ...
+    def get_session_context(self, session_id: str) -> dict[str, Any] | None: ...
+    def upsert_session_context(
+        self,
+        session_id: str,
+        *,
+        summary: str = "",
+        summary_upto_message_id: str | None = None,
+        active_paper_id: str = "",
+        entities: list[Any] | None = None,
+        last_citations: list[str] | None = None,
+        turn_count: int = 0,
+    ) -> None: ...
     def set_session_active(self, session_id: str, run_id: str) -> None: ...
     def clear_session_active(self, session_id: str, run_id: str | None = None) -> None: ...
     def append_message(
@@ -99,6 +111,7 @@ class Store(Protocol):
         event_type: str = "run.completed",
         event_data: dict[str, Any] | None = None,
         alias_event_type: str | None = None,
+        context_update: dict[str, Any] | None = None,
     ) -> bool: ...
     def append_event(
         self,
@@ -131,6 +144,8 @@ class AnswerUnit(Protocol):
         neighbors: int = 0,
         use_parents: bool = True,
         history: list[dict[str, Any]] | None = None,
+        summary: str | None = None,
+        retrieval_query: str | None = None,
         emit: Callable[[str, dict[str, Any]], None] | None = None,
         cancel_check: Callable[[], bool] | None = None,
     ) -> AnswerResult: ...

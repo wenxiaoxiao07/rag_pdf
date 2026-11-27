@@ -10,7 +10,13 @@ from jinja2 import UndefinedError
 from pydantic import ValidationError
 
 from assistant.config import ConfigError, load_config
-from assistant.context import build_history
+from assistant.context import (
+    build_history,
+    build_summary,
+    has_self_reference,
+    infer_active_paper,
+    rewrite_query,
+)
 from assistant.models import ModelError, ModelRegistry
 from assistant.prompts import PromptError, PromptRegistry
 from rag.answer_service import _build_messages, answer_question
@@ -224,6 +230,32 @@ class ContextTest(unittest.TestCase):
                 {"role": "assistant", "content": "旧答案"},
             ],
         )
+
+    def test_rewrite_and_summary(self) -> None:
+        history = [{"role": "user", "content": "这篇论文的方法是什么？"}]
+        self.assertTrue(has_self_reference("它的实验结果如何？"))
+        self.assertEqual(
+            rewrite_query("它的实验结果如何？", history),
+            "这篇论文的方法是什么？ 它的实验结果如何？",
+        )
+        summary = build_summary(
+            [
+                {"role": "user", "content": "第一问"},
+                {"role": "assistant", "content": "第一答"},
+            ]
+        )
+        self.assertIn("用户：第一问", summary)
+        self.assertIn("助手：第一答", summary)
+
+    def test_infer_active_paper(self) -> None:
+        self.assertEqual(
+            infer_active_paper(
+                [{"paperId": "p1"}, {"paperId": "p1"}, {"paperId": "p2"}],
+                previous="p0",
+            ),
+            "p1",
+        )
+        self.assertEqual(infer_active_paper([], previous="p0"), "p0")
 
 
 class ModelRegistryTest(unittest.TestCase):

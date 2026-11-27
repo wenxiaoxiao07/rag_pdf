@@ -183,6 +183,7 @@ class AnswerResult:
     prompt_id: str = "answer"
     prompt_version: str = "v4"
     prompt_hash: str = ""
+    retrieval_query: str = ""
     context: str = ""
     retrieved: int = 0
     context_chars: int = 0
@@ -198,6 +199,7 @@ class AnswerResult:
             "prompt_id": self.prompt_id,
             "prompt_version": self.prompt_version,
             "prompt_hash": self.prompt_hash,
+            "retrieval_query": self.retrieval_query,
             "retrieved": self.retrieved,
             "context_chars": self.context_chars,
         }
