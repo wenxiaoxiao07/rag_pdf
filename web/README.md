@@ -54,10 +54,11 @@ npm install
   `run.completed` / `answer.completed` 兼容别名 / `run.failed` / `run.cancelled`）；
 - snapshot 在重连后重新同步，旧 snapshot 不会覆盖已推进的事件游标；
 - sources 展示；
-- 引用 `[chunkId]` 可点击定位到 source；
+- Markdown 渲染，引用 `[chunkId]` 可点击定位到 source；
 - step 时间线（`retrieve` / `generate` / `cite.validate`）；
-- 后台任务提交、状态和取消；
-- PDF 上传并查看 ingest 任务状态；
+- 后台任务提交、状态、追加要求/打断和取消；
+- 诊断面板（`/health/ready` + `/diagnostics`）；
+- PDF 上传进度和 ingest 任务状态；
 - 取消前台运行；
 - 断线重连状态提示。
 

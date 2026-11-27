@@ -151,6 +151,22 @@ export interface EventEnvelope {
   created_at: string;
 }
 
+export interface Diagnostic {
+  id: string;
+  severity: "ok" | "info" | "warn" | "error" | "fatal";
+  component: string;
+  title: string;
+  message: string;
+  remediation: string;
+  evidence: Record<string, unknown>;
+}
+
+export interface DiagnosticSummary {
+  ready: boolean;
+  counts: Record<string, number>;
+  items: Diagnostic[];
+}
+
 export interface UploadResponse {
   upload_id: string;
   run_id?: string;

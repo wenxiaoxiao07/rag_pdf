@@ -7,14 +7,17 @@ import {
   cancelRun,
   createSession,
   eventsUrl,
+  getDiagnostics,
   getSnapshot,
   listSessions,
+  steerRun,
   submitQuery,
   submitTask,
   uploadPdf,
 } from "@/lib/api";
 import type {
   AnswerEventData,
+  DiagnosticSummary,
   EventEnvelope,
   RetrievalEventData,
   SessionSummary,
@@ -53,6 +56,8 @@ export function useChatSession() {
   const [pending, setPending] = useState(false);
   const [taskSubmitting, setTaskSubmitting] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState<number | null>(null);
+  const [diagnostics, setDiagnostics] = useState<DiagnosticSummary | null>(null);
   const [loading, setLoading] = useState(true);
 
   const userIdRef = useRef("");
@@ -88,11 +93,27 @@ export function useChatSession() {
     setSessions(items);
   }, []);
 
+  const refreshDiagnostics = useCallback(async () => {
+    const uid = userIdRef.current;
+    if (!uid) {
+      return;
+    }
+    const summary = await getDiagnostics(uid);
+    setDiagnostics(summary);
+  }, []);
+
   useEffect(() => {
     const id = ensureUserId();
     userIdRef.current = id;
     setUserId(id);
   }, []);
+
+  useEffect(() => {
+    if (!userId) {
+      return;
+    }
+    void refreshDiagnostics().catch(() => undefined);
+  }, [userId, refreshDiagnostics]);
 
   useEffect(() => {
     if (!userId) {
@@ -263,12 +284,16 @@ export function useChatSession() {
       ) {
         setPending(false);
       }
+
+      if (envelope.type === "run.completed" && lane === "background") {
+        void refreshDiagnostics().catch(() => undefined);
+      }
     };
 
     return () => {
       source.close();
     };
-  }, [sessionId, userId, refresh]);
+  }, [sessionId, userId, refresh, refreshDiagnostics]);
 
   const send = useCallback(
     async (question: string) => {
@@ -319,6 +344,24 @@ export function useChatSession() {
     [refresh, taskSubmitting],
   );
 
+  const steerTask = useCallback(
+    async (runId: string, message: string, mode: "queue" | "interrupt" = "queue") => {
+      const sid = sessionIdRef.current;
+      const uid = userIdRef.current;
+      if (!sid || !uid || !message.trim()) {
+        return;
+      }
+      setError("");
+      try {
+        await steerRun(sid, uid, runId, message.trim(), mode);
+        await refresh();
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "追加指令失败");
+      }
+    },
+    [refresh],
+  );
+
   const uploadFile = useCallback(
     async (file: File) => {
       const sid = sessionIdRef.current;
@@ -327,17 +370,21 @@ export function useChatSession() {
         return;
       }
       setUploading(true);
+      setUploadProgress(0);
       setError("");
       try {
-        await uploadPdf(sid, uid, file);
+        await uploadPdf(sid, uid, file, setUploadProgress);
+        setUploadProgress(100);
         await refresh();
+        void refreshDiagnostics().catch(() => undefined);
       } catch (err) {
         setError(err instanceof Error ? err.message : "上传失败");
       } finally {
         setUploading(false);
+        window.setTimeout(() => setUploadProgress(null), 1200);
       }
     },
-    [refresh, uploading],
+    [refresh, refreshDiagnostics, uploading],
   );
 
   const cancelRunById = useCallback(
@@ -465,12 +512,15 @@ export function useChatSession() {
     pending,
     taskSubmitting,
     uploading,
+    uploadProgress,
+    diagnostics,
     busy,
     activeRun,
     backgroundRuns,
     send,
     sendTask,
     uploadFile,
+    steerTask,
     cancel,
     cancelRunById,
     newSession,

@@ -212,6 +212,56 @@ button.danger {
   word-break: break-word;
 }
 
+.message-content > :first-child {
+  margin-top: 0;
+}
+
+.message-content > :last-child {
+  margin-bottom: 0;
+}
+
+.message-content p {
+  margin: 0.35rem 0;
+}
+
+.message-content ul,
+.message-content ol {
+  margin: 0.4rem 0;
+  padding-left: 1.25rem;
+}
+
+.message-content code {
+  padding: 0.1rem 0.25rem;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.22);
+  font-size: 0.88em;
+}
+
+.message-content pre {
+  margin: 0.5rem 0;
+  padding: 0.65rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.message-content pre code {
+  padding: 0;
+  background: transparent;
+}
+
+.message-content table {
+  border-collapse: collapse;
+  margin: 0.5rem 0;
+  font-size: 0.85em;
+}
+
+.message-content th,
+.message-content td {
+  border: 1px solid var(--border);
+  padding: 0.25rem 0.4rem;
+}
+
 .citation {
   display: inline;
   padding: 0 0.15rem;
@@ -567,6 +617,83 @@ button.danger {
   font-size: 0.7rem;
   padding: 0;
   cursor: pointer;
+}
+
+.task-steer {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) auto;
+  gap: 0.35rem;
+  margin-top: 0.45rem;
+}
+
+.task-steer select,
+.task-steer input {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: rgba(14, 21, 41, 0.9);
+  color: var(--text);
+  padding: 0.35rem 0.4rem;
+  font-size: 0.7rem;
+}
+
+.task-steer button {
+  border-radius: 7px;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.7rem;
+}
+
+.health-badge {
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.health-badge.ok {
+  color: #86efac;
+}
+
+.health-badge.bad {
+  color: #fca5a5;
+}
+
+.diagnostic-list {
+  padding: 0 0.8rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.diagnostic-card {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 0.5rem 0.6rem;
+  background: rgba(14, 21, 41, 0.85);
+}
+
+.diagnostic-card.warn {
+  border-color: rgba(250, 204, 21, 0.35);
+}
+
+.diagnostic-card.error,
+.diagnostic-card.fatal {
+  border-color: rgba(248, 113, 113, 0.5);
+}
+
+.diagnostic-title {
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.diagnostic-message,
+.diagnostic-remediation {
+  color: var(--muted);
+  font-size: 0.68rem;
+  margin-top: 0.2rem;
+  overflow-wrap: anywhere;
+}
+
+.diagnostic-remediation {
+  color: #93c5fd;
 }
 
 @keyframes rise {

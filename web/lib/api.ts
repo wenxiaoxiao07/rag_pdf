@@ -1,5 +1,6 @@
 import type {
   CommandResponse,
+  DiagnosticSummary,
   Run,
   Session,
   SessionSummary,
@@ -102,36 +103,71 @@ export function submitQuery(
   );
 }
 
-export async function uploadPdf(
+export function uploadPdf(
   sessionId: string,
   userId: string,
   file: File,
+  onProgress?: (percent: number) => void,
 ): Promise<UploadResponse> {
-  const form = new FormData();
-  form.append("session_id", sessionId);
-  form.append("file", file);
-  const response = await fetch(`${API_BASE_URL}/api/v1/uploads`, {
-    method: "POST",
-    headers: { "X-User-Id": userId },
-    body: form,
-  });
-  if (!response.ok) {
-    let message = `上传失败（${response.status}）`;
-    try {
-      const payload = (await response.json()) as {
-        detail?: string | { message?: string };
-      };
-      if (typeof payload.detail === "string") {
-        message = payload.detail;
-      } else if (payload.detail?.message) {
-        message = payload.detail.message;
+  return new Promise((resolve, reject) => {
+    const form = new FormData();
+    form.append("session_id", sessionId);
+    form.append("file", file);
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", `${API_BASE_URL}/api/v1/uploads`);
+    xhr.setRequestHeader("X-User-Id", userId);
+    xhr.upload.onprogress = (event) => {
+      if (event.lengthComputable && onProgress) {
+        onProgress(Math.round((event.loaded / event.total) * 100));
       }
-    } catch {
-      // 保持默认错误信息。
-    }
-    throw new ApiError(response.status, message);
-  }
-  return (await response.json()) as UploadResponse;
+    };
+    xhr.onerror = () => reject(new ApiError(0, "网络错误，上传失败"));
+    xhr.onload = () => {
+      let payload: unknown = null;
+      try {
+        payload = JSON.parse(xhr.responseText || "{}");
+      } catch {
+        payload = null;
+      }
+      if (xhr.status < 200 || xhr.status >= 300) {
+        const detail = (payload as { detail?: string | { message?: string } })
+          ?.detail;
+        const message =
+          typeof detail === "string"
+            ? detail
+            : detail?.message || `上传失败（${xhr.status}）`;
+        reject(new ApiError(xhr.status, message));
+        return;
+      }
+      resolve(payload as UploadResponse);
+    };
+    xhr.send(form);
+  });
+}
+
+export function getDiagnostics(userId: string): Promise<DiagnosticSummary> {
+  return request<DiagnosticSummary>("/api/v1/diagnostics", { method: "GET" }, userId);
+}
+
+export function steerRun(
+  sessionId: string,
+  userId: string,
+  runId: string,
+  message: string,
+  mode: "queue" | "interrupt" = "queue",
+): Promise<CommandResponse> {
+  return request<CommandResponse>(
+    `/api/v1/sessions/${encodeURIComponent(sessionId)}/commands`,
+    {
+      method: "POST",
+      body: JSON.stringify({
+        command_id: crypto.randomUUID(),
+        type: "steer_run",
+        payload: { run_id: runId, message, mode },
+      }),
+    },
+    userId,
+  );
 }
 
 export function submitTask(

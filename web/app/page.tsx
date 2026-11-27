@@ -1,14 +1,35 @@
 "use client";
 
 import { FormEvent, useEffect, useRef, useState } from "react";
+import ReactMarkdown from "react-markdown";
+import rehypeSanitize from "rehype-sanitize";
+import remarkGfm from "remark-gfm";
 
 import { useChatSession } from "@/hooks/useChatSession";
-import type { Source } from "@/lib/types";
+import type {
+  DiagnosticSummary,
+  Run,
+  RunProgress,
+  Source,
+  Step,
+} from "@/lib/types";
 
 function roleLabel(role: string) {
   if (role === "assistant") return "助手";
   if (role === "system") return "系统";
   return "你";
+}
+
+function prepareMarkdown(content: string, sources: Source[]): string {
+  return content.replace(/\[([^\[\]]+)\]/g, (match, chunkId: string) => {
+    const sourceIndex = sources.findIndex(
+      (source) => source.chunkId === chunkId,
+    );
+    if (sourceIndex < 0) {
+      return match;
+    }
+    return `[${chunkId}](#source-${sourceIndex})`;
+  });
 }
 
 function MessageContent({
@@ -18,40 +39,152 @@ function MessageContent({
   content: string;
   sources: Source[];
 }) {
-  const parts = content.split(/(\[[^\[\]]+\])/g);
   return (
-    <>
-      {parts.map((part, index) => {
-        const match = part.match(/^\[([^\[\]]+)\]$/);
-        if (!match) {
-          return <span key={index}>{part}</span>;
-        }
-        const chunkId = match[1];
-        const sourceIndex = sources.findIndex(
-          (source) => source.chunkId === chunkId,
-        );
-        if (sourceIndex < 0) {
+    <ReactMarkdown
+      remarkPlugins={[remarkGfm]}
+      rehypePlugins={[rehypeSanitize]}
+      components={{
+        a: ({ href, children }) => {
+          if (href?.startsWith("#source-")) {
+            const sourceIndex = Number(href.replace("#source-", ""));
+            return (
+              <button
+                type="button"
+                className="citation"
+                onClick={() => {
+                  document
+                    .getElementById(`source-${sourceIndex}`)
+                    ?.scrollIntoView({ behavior: "smooth", block: "center" });
+                }}
+              >
+                [{children}]
+              </button>
+            );
+          }
           return (
-            <span className="citation invalid" key={index}>
-              [{chunkId}]
-            </span>
+            <a href={href} target="_blank" rel="noreferrer">
+              {children}
+            </a>
           );
-        }
-        return (
+        },
+      }}
+    >
+      {prepareMarkdown(content, sources)}
+    </ReactMarkdown>
+  );
+}
+
+function TaskCard({
+  run,
+  progress,
+  steps,
+  onCancel,
+  onSteer,
+}: {
+  run: Run;
+  progress?: RunProgress;
+  steps: Step[];
+  onCancel: (runId: string) => void;
+  onSteer: (
+    runId: string,
+    message: string,
+    mode: "queue" | "interrupt",
+  ) => void;
+}) {
+  const [message, setMessage] = useState("");
+  const [mode, setMode] = useState<"queue" | "interrupt">("queue");
+  const latestStep = steps[steps.length - 1];
+  const active = run.status === "queued" || run.status === "running";
+
+  return (
+    <article className={`task-card ${run.status}`}>
+      <div className="task-title">
+        <span>{run.type}</span>
+        <span className={`task-status ${run.status}`}>{run.status}</span>
+      </div>
+      <div className="task-meta">
+        {progress?.current_step || latestStep?.name || "queued"}
+      </div>
+      {run.error ? <div className="step-error">{run.error}</div> : null}
+      {active ? (
+        <div className="task-steer">
+          <select
+            value={mode}
+            onChange={(event) =>
+              setMode(event.target.value as "queue" | "interrupt")
+            }
+            aria-label="追加方式"
+          >
+            <option value="queue">追加要求</option>
+            <option value="interrupt">打断</option>
+          </select>
+          <input
+            value={message}
+            onChange={(event) => setMessage(event.target.value)}
+            placeholder="给后台任务追加要求"
+          />
           <button
             type="button"
-            className="citation"
-            key={index}
+            disabled={!message.trim()}
             onClick={() => {
-              document
-                .getElementById(`source-${sourceIndex}`)
-                ?.scrollIntoView({ behavior: "smooth", block: "center" });
+              onSteer(run.id, message, mode);
+              setMessage("");
             }}
           >
-            [{chunkId}]
+            发送
           </button>
-        );
-      })}
+        </div>
+      ) : null}
+      {active ? (
+        <button
+          type="button"
+          className="task-cancel"
+          onClick={() => onCancel(run.id)}
+        >
+          取消
+        </button>
+      ) : null}
+    </article>
+  );
+}
+
+function DiagnosticsPanel({ summary }: { summary: DiagnosticSummary | null }) {
+  const items = summary?.items ?? [];
+  const visible = items.filter((item) =>
+    ["error", "fatal", "warn"].includes(item.severity),
+  );
+  return (
+    <>
+      <div className="panel-header steps-header">
+        <h2>诊断</h2>
+        <span
+          className={`health-badge ${
+            summary?.ready ? "ok" : summary ? "bad" : ""
+          }`}
+        >
+          {summary ? (summary.ready ? "ready" : "degraded") : "未知"}
+        </span>
+      </div>
+      {visible.length === 0 ? (
+        <p className="muted">没有发现需要处理的异常。</p>
+      ) : (
+        <div className="diagnostic-list">
+          {visible.slice(0, 4).map((item) => (
+            <article
+              className={`diagnostic-card ${item.severity}`}
+              key={item.id}
+            >
+              <div className="diagnostic-title">{item.title}</div>
+              <div className="diagnostic-message">{item.message}</div>
+              {item.remediation ? (
+                <div className="diagnostic-remediation">
+                  {item.remediation}
+                </div>
+              ) : null}
+            </article>
+          ))}
+        </div>
+      )}
     </>
   );
 }
@@ -68,12 +201,15 @@ export default function HomePage() {
     loading,
     taskSubmitting,
     uploading,
+    uploadProgress,
+    diagnostics,
     busy,
     activeRun,
     backgroundRuns,
     send,
     sendTask,
     uploadFile,
+    steerTask,
     cancel,
     cancelRunById,
     newSession,
@@ -311,7 +447,11 @@ export default function HomePage() {
                 }
               }}
             />
-            <span>{uploading ? "上传中…" : "选择 PDF 入库"}</span>
+            <span>
+              {uploading
+                ? `上传中${uploadProgress === null ? "" : ` ${uploadProgress}%`}…`
+                : "选择 PDF 入库"}
+            </span>
           </label>
 
           <div className="panel-header steps-header">
@@ -341,40 +481,22 @@ export default function HomePage() {
             <p className="muted">后台任务不会阻塞当前对话。</p>
           ) : (
             <div className="task-list">
-              {backgroundRuns.map((run) => {
-                const progress = snapshot?.run_progress?.[run.id];
-                const runSteps = steps.filter(
-                  (step) => step.run_id === run.id,
-                );
-                const latestStep = runSteps[runSteps.length - 1];
-                return (
-                  <article className={`task-card ${run.status}`} key={run.id}>
-                    <div className="task-title">
-                      <span>{run.type}</span>
-                      <span className={`task-status ${run.status}`}>
-                        {run.status}
-                      </span>
-                    </div>
-                    <div className="task-meta">
-                      {progress?.current_step || latestStep?.name || "queued"}
-                    </div>
-                    {run.error ? (
-                      <div className="step-error">{run.error}</div>
-                    ) : null}
-                    {run.status === "queued" || run.status === "running" ? (
-                      <button
-                        type="button"
-                        className="task-cancel"
-                        onClick={() => void cancelRunById(run.id)}
-                      >
-                        取消
-                      </button>
-                    ) : null}
-                  </article>
-                );
-              })}
+              {backgroundRuns.map((run) => (
+                <TaskCard
+                  key={run.id}
+                  run={run}
+                  progress={snapshot?.run_progress?.[run.id]}
+                  steps={steps.filter((step) => step.run_id === run.id)}
+                  onCancel={(runId) => void cancelRunById(runId)}
+                  onSteer={(runId, message, mode) =>
+                    void steerTask(runId, message, mode)
+                  }
+                />
+              ))}
             </div>
           )}
+
+          <DiagnosticsPanel summary={diagnostics} />
         </aside>
       </div>
     </main>
