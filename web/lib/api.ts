@@ -4,6 +4,7 @@ import type {
   Session,
   SessionSummary,
   Snapshot,
+  UploadResponse,
 } from "./types";
 
 const API_BASE_URL = (
@@ -99,6 +100,38 @@ export function submitQuery(
     },
     userId,
   );
+}
+
+export async function uploadPdf(
+  sessionId: string,
+  userId: string,
+  file: File,
+): Promise<UploadResponse> {
+  const form = new FormData();
+  form.append("session_id", sessionId);
+  form.append("file", file);
+  const response = await fetch(`${API_BASE_URL}/api/v1/uploads`, {
+    method: "POST",
+    headers: { "X-User-Id": userId },
+    body: form,
+  });
+  if (!response.ok) {
+    let message = `上传失败（${response.status}）`;
+    try {
+      const payload = (await response.json()) as {
+        detail?: string | { message?: string };
+      };
+      if (typeof payload.detail === "string") {
+        message = payload.detail;
+      } else if (payload.detail?.message) {
+        message = payload.detail.message;
+      }
+    } catch {
+      // 保持默认错误信息。
+    }
+    throw new ApiError(response.status, message);
+  }
+  return (await response.json()) as UploadResponse;
 }
 
 export function submitTask(

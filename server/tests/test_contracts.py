@@ -362,7 +362,7 @@ class MigrationContractTest(unittest.TestCase):
             connection = sqlite3.connect(db_path)
             version = connection.execute("PRAGMA user_version").fetchone()[0]
             connection.close()
-            self.assertEqual(version, 6)
+            self.assertEqual(version, 7)
 
     def test_fingerprint_is_stable(self) -> None:
         first = payload_fingerprint("submit_query", {"query": "a", "top_k": 3})

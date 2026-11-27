@@ -11,6 +11,7 @@ import {
   listSessions,
   submitQuery,
   submitTask,
+  uploadPdf,
 } from "@/lib/api";
 import type {
   AnswerEventData,
@@ -51,6 +52,7 @@ export function useChatSession() {
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
   const [taskSubmitting, setTaskSubmitting] = useState(false);
+  const [uploading, setUploading] = useState(false);
   const [loading, setLoading] = useState(true);
 
   const userIdRef = useRef("");
@@ -317,6 +319,27 @@ export function useChatSession() {
     [refresh, taskSubmitting],
   );
 
+  const uploadFile = useCallback(
+    async (file: File) => {
+      const sid = sessionIdRef.current;
+      const uid = userIdRef.current;
+      if (!sid || !uid || uploading) {
+        return;
+      }
+      setUploading(true);
+      setError("");
+      try {
+        await uploadPdf(sid, uid, file);
+        await refresh();
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "上传失败");
+      } finally {
+        setUploading(false);
+      }
+    },
+    [refresh, uploading],
+  );
+
   const cancelRunById = useCallback(
     async (runId: string) => {
       const sid = sessionIdRef.current;
@@ -441,11 +464,13 @@ export function useChatSession() {
     loading,
     pending,
     taskSubmitting,
+    uploading,
     busy,
     activeRun,
     backgroundRuns,
     send,
     sendTask,
+    uploadFile,
     cancel,
     cancelRunById,
     newSession,

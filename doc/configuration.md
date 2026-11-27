@@ -65,6 +65,20 @@ runtime:
 `sqlite` 使用 `data/server.sqlite3` 的 `tasks` 表，支持 API/worker 分进程；
 `memory` 只适合测试或单进程。`python -m server.worker_main` 启动独立 worker。
 
+## 上传
+
+```yaml
+uploads:
+  max_bytes: 52428800
+  max_pages: 300
+  allowed_extensions: [".pdf"]
+  max_uploads_per_user: 200
+  staging_ttl_hours: 24
+```
+
+上传需要 FastAPI 的 `python-multipart` 依赖；文件先进入
+`data/uploads` staging，再由 ingest task 写入 `paper_cache`。
+
 ## 模型
 
 ```yaml

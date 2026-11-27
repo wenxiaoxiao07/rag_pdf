@@ -179,6 +179,25 @@ class SQLiteStore:
                 );
                 CREATE INDEX IF NOT EXISTS idx_run_inbox_pending
                     ON run_inbox(run_id, state);
+                CREATE TABLE IF NOT EXISTS uploads (
+                    upload_id TEXT PRIMARY KEY,
+                    user_id TEXT NOT NULL,
+                    session_id TEXT NOT NULL,
+                    original_name TEXT NOT NULL,
+                    bytes INTEGER NOT NULL,
+                    sha256 TEXT NOT NULL,
+                    status TEXT NOT NULL,
+                    paper_id TEXT,
+                    run_id TEXT,
+                    error_code TEXT,
+                    error_message TEXT,
+                    created_at TEXT NOT NULL,
+                    updated_at TEXT NOT NULL
+                );
+                CREATE INDEX IF NOT EXISTS idx_uploads_sha
+                    ON uploads(sha256);
+                CREATE INDEX IF NOT EXISTS idx_uploads_user
+                    ON uploads(user_id, created_at);
                 CREATE TABLE IF NOT EXISTS schema_migrations (
                     version INTEGER PRIMARY KEY,
                     applied_at TEXT NOT NULL
@@ -312,8 +331,23 @@ class SQLiteStore:
                     "CREATE INDEX IF NOT EXISTS idx_run_inbox_pending "
                     "ON run_inbox(run_id, state)"
                 )
+                connection.execute(
+                    "CREATE TABLE IF NOT EXISTS uploads ("
+                    "upload_id TEXT PRIMARY KEY, user_id TEXT NOT NULL, "
+                    "session_id TEXT NOT NULL, original_name TEXT NOT NULL, "
+                    "bytes INTEGER NOT NULL, sha256 TEXT NOT NULL, status TEXT NOT NULL, "
+                    "paper_id TEXT, run_id TEXT, error_code TEXT, error_message TEXT, "
+                    "created_at TEXT NOT NULL, updated_at TEXT NOT NULL)"
+                )
+                connection.execute(
+                    "CREATE INDEX IF NOT EXISTS idx_uploads_sha ON uploads(sha256)"
+                )
+                connection.execute(
+                    "CREATE INDEX IF NOT EXISTS idx_uploads_user "
+                    "ON uploads(user_id, created_at)"
+                )
 
-                connection.execute("PRAGMA user_version = 6")
+                connection.execute("PRAGMA user_version = 7")
                 connection.execute(
                     "INSERT OR IGNORE INTO schema_migrations(version, applied_at) VALUES (?, ?)",
                     (2, _now()),
@@ -333,6 +367,10 @@ class SQLiteStore:
                 connection.execute(
                     "INSERT OR IGNORE INTO schema_migrations(version, applied_at) VALUES (?, ?)",
                     (6, _now()),
+                )
+                connection.execute(
+                    "INSERT OR IGNORE INTO schema_migrations(version, applied_at) VALUES (?, ?)",
+                    (7, _now()),
                 )
                 connection.commit()
             except Exception:
@@ -455,6 +493,100 @@ class SQLiteStore:
             raise
         finally:
             connection.close()
+
+    def create_upload(
+        self,
+        *,
+        upload_id: str,
+        user_id: str,
+        session_id: str,
+        original_name: str,
+        size: int,
+        sha256: str,
+        status: str = "stored",
+    ) -> dict[str, Any]:
+        now = _now()
+        with self._connect() as connection:
+            connection.execute(
+                "INSERT INTO uploads "
+                "(upload_id, user_id, session_id, original_name, bytes, sha256, "
+                "status, created_at, updated_at) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                (
+                    upload_id,
+                    user_id,
+                    session_id,
+                    original_name,
+                    int(size),
+                    sha256,
+                    status,
+                    now,
+                    now,
+                ),
+            )
+        return self.get_upload(upload_id) or {}
+
+    def get_upload(self, upload_id: str) -> dict[str, Any] | None:
+        with self._connect() as connection:
+            row = connection.execute(
+                "SELECT * FROM uploads WHERE upload_id = ?", (upload_id,)
+            ).fetchone()
+        return dict(row) if row else None
+
+    def find_upload_by_sha(
+        self, sha256: str, user_id: str | None = None
+    ) -> dict[str, Any] | None:
+        with self._connect() as connection:
+            if user_id is None:
+                row = connection.execute(
+                    "SELECT * FROM uploads WHERE sha256 = ? AND status = 'indexed' "
+                    "ORDER BY created_at DESC LIMIT 1",
+                    (sha256,),
+                ).fetchone()
+            else:
+                row = connection.execute(
+                    "SELECT * FROM uploads WHERE sha256 = ? AND user_id = ? "
+                    "AND status = 'indexed' ORDER BY created_at DESC LIMIT 1",
+                    (sha256, user_id),
+                ).fetchone()
+        return dict(row) if row else None
+
+    def count_uploads(self, user_id: str) -> int:
+        with self._connect() as connection:
+            row = connection.execute(
+                "SELECT COUNT(*) AS count FROM uploads WHERE user_id = ?",
+                (user_id,),
+            ).fetchone()
+        return int(row["count"] if row else 0)
+
+    def update_upload(
+        self,
+        upload_id: str,
+        *,
+        status: str | None = None,
+        paper_id: str | None = None,
+        run_id: str | None = None,
+        error_code: str | None = None,
+        error_message: str | None = None,
+    ) -> None:
+        fields = ["updated_at = ?"]
+        values: list[Any] = [_now()]
+        for name, value in (
+            ("status", status),
+            ("paper_id", paper_id),
+            ("run_id", run_id),
+            ("error_code", error_code),
+            ("error_message", error_message),
+        ):
+            if value is not None:
+                fields.append(f"{name} = ?")
+                values.append(value)
+        values.append(upload_id)
+        with self._connect() as connection:
+            connection.execute(
+                f"UPDATE uploads SET {', '.join(fields)} WHERE upload_id = ?",
+                values,
+            )
 
     def count_active_background(self, session_id: str) -> int:
         with self._connect() as connection:

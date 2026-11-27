@@ -16,6 +16,8 @@ import threading
 from assistant.config import load_config
 from assistant.models import ModelRegistry
 from assistant.prompts import PromptRegistry
+from server.adapters.composite_unit import CompositeAnswerUnit
+from server.adapters.ingest_unit import IngestRunner
 from server.adapters.rag_unit import RagAnswerUnit
 from server.adapters.sqlite_queue import SQLiteTaskQueue
 from server.adapters.sqlite_store import SQLiteStore
@@ -52,13 +54,16 @@ def main() -> None:
 
     models = ModelRegistry(config)
     prompts = PromptRegistry(config.prompts.dir)
-    answer_unit = RagAnswerUnit(
-        settings.index_dir,
-        model_registry=models,
-        prompt_registry=prompts,
-        prompt_ref=config.answer.prompt,
-        retrieval_config=config.retrieval,
-        answer_config=config.answer,
+    answer_unit = CompositeAnswerUnit(
+        RagAnswerUnit(
+            settings.index_dir,
+            model_registry=models,
+            prompt_registry=prompts,
+            prompt_ref=config.answer.prompt,
+            retrieval_config=config.retrieval,
+            answer_config=config.answer,
+        ),
+        IngestRunner(store, config),
     )
     worker = Worker(
         store,

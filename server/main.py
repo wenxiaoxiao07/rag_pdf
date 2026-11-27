@@ -20,6 +20,8 @@ from assistant.config import AppConfig, load_config
 from assistant.diagnostics import DiagnosticService
 from assistant.models import ModelRegistry
 from assistant.prompts import PromptRegistry
+from server.adapters.composite_unit import CompositeAnswerUnit
+from server.adapters.ingest_unit import IngestRunner
 from server.adapters.memory_queue import MemoryTaskQueue
 from server.adapters.rag_unit import RagAnswerUnit
 from server.adapters.sqlite_queue import SQLiteTaskQueue
@@ -28,6 +30,7 @@ from server.api.routes import router
 from server.api.security import InMemoryRateLimiter
 from server.config import Settings
 from server.services.scheduler import Scheduler
+from server.services.uploads import UploadService
 from server.services.worker import Worker
 
 logger = logging.getLogger(__name__)
@@ -63,14 +66,18 @@ def create_app(
                 max_attempts=settings.max_attempts,
                 default_lease_seconds=settings.lease_seconds,
             )
-    answer_unit = answer_unit or RagAnswerUnit(
-        settings.index_dir,
-        model_registry=model_registry,
-        prompt_registry=prompt_registry,
-        prompt_ref=app_config.answer.prompt,
-        retrieval_config=app_config.retrieval,
-        answer_config=app_config.answer,
-    )
+    if answer_unit is None:
+        answer_unit = CompositeAnswerUnit(
+            RagAnswerUnit(
+                settings.index_dir,
+                model_registry=model_registry,
+                prompt_registry=prompt_registry,
+                prompt_ref=app_config.answer.prompt,
+                retrieval_config=app_config.retrieval,
+                answer_config=app_config.answer,
+            ),
+            IngestRunner(store, app_config),
+        )
     scheduler = Scheduler(
         store,
         queue,
@@ -93,6 +100,7 @@ def create_app(
         diagnostics=diagnostics,
         store=store,
         queue=queue,
+        uploads=UploadService(store, app_config),
         answer_unit=answer_unit,
         scheduler=scheduler,
         worker=worker,

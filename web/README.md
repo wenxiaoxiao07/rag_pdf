@@ -57,6 +57,7 @@ npm install
 - 引用 `[chunkId]` 可点击定位到 source；
 - step 时间线（`retrieve` / `generate` / `cite.validate`）；
 - 后台任务提交、状态和取消；
+- PDF 上传并查看 ingest 任务状态；
 - 取消前台运行；
 - 断线重连状态提示。
 

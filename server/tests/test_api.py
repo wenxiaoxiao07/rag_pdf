@@ -53,6 +53,7 @@ class FakeAnswerUnit:
         retrieval_query: str | None = None,
         task_type: str = "",
         paper_ids: list[str] | None = None,
+        upload_id: str = "",
         poll_inbox: Callable[[], list[dict[str, Any]]] | None = None,
         emit: Callable[[str, dict[str, Any]], None] | None = None,
         cancel_check: Callable[[], bool] | None = None,

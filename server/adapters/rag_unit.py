@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from assistant.runtime.agent_loop import AgentRunner
+from assistant.workspace import current_snapshot_id
 from rag import config as rag_config
 from rag.answer_service import answer_question
 from rag.llm import build_llm_client
@@ -57,9 +58,11 @@ class RagAnswerUnit:
         self._retriever: Retriever | None = None
         self._llm = None
         self._agent: AgentRunner | None = None
+        self._index_snapshot_id: str | None = None
 
     def _ensure(self) -> None:
-        if self._retriever is None:
+        snapshot = current_snapshot_id(self.index_dir)
+        if self._retriever is None or snapshot != self._index_snapshot_id:
             embedder = (
                 self.model_registry.embedding()
                 if self.model_registry is not None
@@ -82,6 +85,8 @@ class RagAnswerUnit:
                     rerank_max_length=cfg.rerank_max_length,
                 )
             self._retriever = Retriever(str(self.index_dir), **kwargs)
+            self._index_snapshot_id = snapshot
+            self._agent = None
         if self._llm is None:
             if self.model_registry is not None:
                 self._llm = self.model_registry.chat()
@@ -130,6 +135,7 @@ class RagAnswerUnit:
         retrieval_query: str | None = None,
         task_type: str = "",
         paper_ids: list[str] | None = None,
+        upload_id: str = "",
         poll_inbox: Callable[[], list[dict[str, Any]]] | None = None,
         emit: Callable[[str, dict[str, Any]], None] | None = None,
         cancel_check: Callable[[], bool] | None = None,

@@ -67,11 +67,13 @@ export default function HomePage() {
     error,
     loading,
     taskSubmitting,
+    uploading,
     busy,
     activeRun,
     backgroundRuns,
     send,
     sendTask,
+    uploadFile,
     cancel,
     cancelRunById,
     newSession,
@@ -291,6 +293,26 @@ export default function HomePage() {
               ))}
             </div>
           )}
+
+          <div className="panel-header steps-header">
+            <h2>上传论文</h2>
+            <span className="muted">PDF</span>
+          </div>
+          <label className={`upload-row ${uploading ? "disabled" : ""}`}>
+            <input
+              type="file"
+              accept=".pdf,application/pdf"
+              disabled={uploading}
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+                event.target.value = "";
+                if (file) {
+                  void uploadFile(file);
+                }
+              }}
+            />
+            <span>{uploading ? "上传中…" : "选择 PDF 入库"}</span>
+          </label>
 
           <div className="panel-header steps-header">
             <h2>后台任务</h2>

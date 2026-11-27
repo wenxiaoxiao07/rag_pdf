@@ -257,6 +257,43 @@ class Scheduler:
             )
         return response
 
+    def submit_ingest(
+        self,
+        session_id: str,
+        user_id: str,
+        upload_id: str,
+        original_name: str,
+    ) -> tuple[dict[str, Any], Run]:
+        session = self.store.get_session(session_id)
+        if session is None:
+            raise SessionNotFound("会话不存在")
+        if session.user_id != user_id:
+            raise Forbidden("无权访问该会话")
+        payload = {
+            "upload_id": upload_id,
+            "original_name": original_name,
+            "query": f"入库论文：{original_name}",
+        }
+        response, run, created = self.store.accept_submit(
+            session_id=session.id,
+            user_id=user_id,
+            command_id=f"upload:{upload_id}",
+            command_type="ingest_upload",
+            payload=payload,
+            run_type="ingest",
+            kind=RunKind.TASK,
+            lane=RunLane.BACKGROUND,
+            user_message=f"上传论文：{original_name}",
+            config_snapshot=self.config_snapshot,
+        )
+        if run is None:
+            raise InvalidCommand("ingest run 创建失败")
+        if created:
+            self.queue.put(
+                Task(run_id=run.id, session_id=run.session_id, type=run.type, input=run.input)
+            )
+        return response, run
+
     def _steer(
         self,
         session: Session,

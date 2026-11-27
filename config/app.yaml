@@ -89,6 +89,13 @@ defaults:
     max_attempts: 2
     max_background_runs: 2
 
+  uploads:
+    max_bytes: 52428800
+    max_pages: 300
+    allowed_extensions: [".pdf"]
+    max_uploads_per_user: 200
+    staging_ttl_hours: 24
+
 profiles:
   dev:
     models:

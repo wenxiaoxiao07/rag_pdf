@@ -134,6 +134,14 @@ class RuntimeConfig(_BaseModel):
     max_background_runs: int = 2
 
 
+class UploadsConfig(_BaseModel):
+    max_bytes: int = 50 * 1024 * 1024
+    max_pages: int = 300
+    allowed_extensions: list[str] = Field(default_factory=lambda: [".pdf"])
+    max_uploads_per_user: int = 200
+    staging_ttl_hours: int = 24
+
+
 class AppConfig(_BaseModel):
     schema_version: int = 1
     profile: str = "dev"
@@ -144,6 +152,7 @@ class AppConfig(_BaseModel):
     retrieval: RetrievalConfig = Field(default_factory=RetrievalConfig)
     answer: AnswerConfig = Field(default_factory=AnswerConfig)
     runtime: RuntimeConfig = Field(default_factory=RuntimeConfig)
+    uploads: UploadsConfig = Field(default_factory=UploadsConfig)
     source_path: Path | None = None
     config_hash: str = ""
 

@@ -182,7 +182,7 @@ foreground 终态清理 `sessions.active_run_id`；background 终态不能清理
 session/message/run/event 必须可读。部分唯一索引创建失败时，迁移报错，
 不静默修复数据。
 
-当前 schema 为 v6：
+当前 schema 为 v7：
 
 ```text
 tasks(run_id, session_id, type, input_json, state,
@@ -191,8 +191,15 @@ tasks(run_id, session_id, type, input_json, state,
 
 run_inbox(id, run_id, session_id, mode, content, state,
           created_at, consumed_at)
+
+uploads(upload_id, user_id, session_id, original_name, bytes, sha256,
+        status, paper_id, run_id, error_code, error_message,
+        created_at, updated_at)
 ```
 
 `tasks.state = queued | leased | done | dead`；
 `run_inbox.state = pending | consumed`。`steer_run` 写 inbox，agent 在安全点消费；
 `interrupt_run` 写 cancel 意图，不直接杀进程。
+
+上传文件先进入 `data/uploads` staging，解析产物进入 `paper_cache`，
+索引写入 `index_versions`，通过原子符号链接切换。

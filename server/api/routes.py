@@ -7,12 +7,13 @@ import json
 import time
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request
+from fastapi import APIRouter, Depends, File, Form, Header, HTTPException, Query, Request, UploadFile
 from fastapi.responses import JSONResponse, StreamingResponse
 
 from server.api.schemas import CommandRequest, CreateSessionRequest
 from server.domain.models import Session
 from server.services.scheduler import Scheduler, SchedulerError
+from server.services.uploads import UploadError, UploadService
 
 
 router = APIRouter(prefix="/api/v1")
@@ -69,6 +70,95 @@ def create_session(
     scheduler: Scheduler = _container(request).scheduler
     # 会话归属只认请求身份；body.user_id 仅为旧客户端兼容保留，不参与授权。
     return scheduler.create_session(user_id.strip() or "anonymous").to_dict()
+
+
+@router.post("/uploads")
+def create_upload(
+    request: Request,
+    file: UploadFile = File(...),
+    session_id: str = Form(...),
+    user_id: str = Depends(_user_id),
+    _: None = Depends(_rate_limit),
+):
+    container = _container(request)
+    session = _owned_session(request, session_id, user_id)
+    service: UploadService = container.uploads
+    try:
+        record = service.save(
+            user_id=user_id,
+            session_id=session.id,
+            filename=file.filename or "upload.pdf",
+            fileobj=file.file,
+        )
+    except UploadError as exc:
+        raise HTTPException(
+            status_code=exc.status_code,
+            detail={"code": exc.code, "message": exc.message},
+        ) from exc
+
+    if record.get("duplicate"):
+        return JSONResponse(
+            {
+                "upload_id": record["upload_id"],
+                "status": "duplicate",
+                "paper_id": record.get("paper_id"),
+                "run_id": record.get("run_id"),
+            },
+            status_code=200,
+        )
+
+    try:
+        response, run = container.scheduler.submit_ingest(
+            session.id,
+            user_id,
+            str(record["upload_id"]),
+            str(record["original_name"]),
+        )
+    except SchedulerError as exc:
+        container.store.update_upload(
+            str(record["upload_id"]),
+            status="failed",
+            error_code=exc.code,
+            error_message=exc.message,
+        )
+        _raise_scheduler(exc)
+
+    container.store.update_upload(
+        str(record["upload_id"]),
+        status="queued",
+        run_id=run.id,
+    )
+    return JSONResponse(
+        {
+            "upload_id": record["upload_id"],
+            "run_id": run.id,
+            "status": "queued",
+            "sha256": record["sha256"],
+            "bytes": record["bytes"],
+        },
+        status_code=202,
+    )
+
+
+@router.get("/uploads/{upload_id}")
+def get_upload(
+    upload_id: str,
+    request: Request,
+    user_id: str = Depends(_user_id),
+):
+    container = _container(request)
+    record = container.store.get_upload(upload_id)
+    if record is None:
+        raise HTTPException(
+            status_code=404,
+            detail={"code": "upload_not_found", "message": "上传不存在"},
+        )
+    if record["user_id"] != user_id:
+        raise HTTPException(
+            status_code=403,
+            detail={"code": "forbidden", "message": "无权访问该上传"},
+        )
+    return record
 
 
 @router.post("/sessions/{session_id}/commands")

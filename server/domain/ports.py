@@ -12,6 +12,32 @@ class Store(Protocol):
     def get_session(self, session_id: str) -> Session | None: ...
     def list_sessions(self, user_id: str, limit: int = 30) -> list[dict[str, Any]]: ...
     def count_active_background(self, session_id: str) -> int: ...
+    def create_upload(
+        self,
+        *,
+        upload_id: str,
+        user_id: str,
+        session_id: str,
+        original_name: str,
+        size: int,
+        sha256: str,
+        status: str = "stored",
+    ) -> dict[str, Any]: ...
+    def get_upload(self, upload_id: str) -> dict[str, Any] | None: ...
+    def find_upload_by_sha(
+        self, sha256: str, user_id: str | None = None
+    ) -> dict[str, Any] | None: ...
+    def count_uploads(self, user_id: str) -> int: ...
+    def update_upload(
+        self,
+        upload_id: str,
+        *,
+        status: str | None = None,
+        paper_id: str | None = None,
+        run_id: str | None = None,
+        error_code: str | None = None,
+        error_message: str | None = None,
+    ) -> None: ...
     def append_inbox(
         self,
         run_id: str,
@@ -170,6 +196,7 @@ class AnswerUnit(Protocol):
         retrieval_query: str | None = None,
         task_type: str = "",
         paper_ids: list[str] | None = None,
+        upload_id: str = "",
         poll_inbox: Callable[[], list[dict[str, Any]]] | None = None,
         emit: Callable[[str, dict[str, Any]], None] | None = None,
         cancel_check: Callable[[], bool] | None = None,

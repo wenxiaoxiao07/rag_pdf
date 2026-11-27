@@ -22,6 +22,7 @@
 | [backend.md](backend.md) | 前后端分离后端：API、SSE、快照、分层与测试 |
 | [contracts.md](contracts.md) | Phase 0 契约：run 状态机、事件/seq、命令幂等、snapshot、双车道 |
 | [configuration.md](configuration.md) | Phase 1A：YAML 配置、profiles、模型 registry、提示词 registry |
+| [upload.md](upload.md) | 上传 staging、ingest 任务、索引快照与热加载 |
 | [../web/README.md](../web/README.md) | TypeScript / Next.js 前端：启动、SSE、sources、数据本地化 |
 | [项目优化清单.md](项目优化清单.md) | 检索质量、分块、答案质量 backlog（P0–P5） |
 | [runbook.md](runbook.md) | 环境、全量重建、sidecar 更新、验证、评测、git |

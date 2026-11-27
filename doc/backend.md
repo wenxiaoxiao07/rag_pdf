@@ -90,6 +90,19 @@ retrieve -> summarize / compare -> cite.validate
 `interrupt_run` 设置 cancel 意图，worker 在安全点结束任务。不执行任意代码、
 不访问外部网络、不做多 Agent 规划。
 
+### 上传
+
+```bash
+curl -s -X POST http://127.0.0.1:8000/api/v1/uploads \
+  -H 'X-User-Id: u1' \
+  -F 'session_id=<sid>' \
+  -F 'file=@paper.pdf'
+```
+
+上传返回 `202 {upload_id, run_id, status:queued}`；文件进入 staging，
+自动创建 ingest run，由 worker 解析、切块、构建 `index_versions/<snapshot>`
+并原子切换 `data/index`。详见 [upload.md](upload.md)。
+
 ### 会话列表
 
 ```bash
@@ -242,8 +255,8 @@ SSE 可以手工用 `curl -N` 验证，或用 `TestClient.stream`。
 
 ## 存储与队列
 
-- `data/server.sqlite3`：会话/run/事件/命令幂等/run_progress/session_context/tasks/run_inbox
-  （已加入 `.gitignore`，schema 当前为 v6）；
+- `data/server.sqlite3`：会话/run/事件/命令幂等/run_progress/session_context/tasks/run_inbox/uploads
+  （已加入 `.gitignore`，schema 当前为 v7）；
 - `SQLiteTaskQueue`：`tasks` 表 + claim/lease/extend/ack/nack，支持单机多进程；
 - `MemoryTaskQueue`：进程内模式，适合测试或 `SERVER_QUEUE_BACKEND=memory`；
 - `Worker`：claim 任务后执行；heartbeat 延长 lease；成功 ack，异常 nack/重试；

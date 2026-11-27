@@ -151,6 +151,15 @@ export interface EventEnvelope {
   created_at: string;
 }
 
+export interface UploadResponse {
+  upload_id: string;
+  run_id?: string;
+  status: string;
+  sha256?: string;
+  bytes?: number;
+  paper_id?: string | null;
+}
+
 export interface CommandResponse {
   command_id: string;
   run_id: string;

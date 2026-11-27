@@ -180,6 +180,7 @@ class Worker:
                     for item in (run.input.get("paper_ids") or [])
                     if str(item)
                 ],
+                upload_id=str(run.input.get("upload_id") or ""),
                 poll_inbox=poll_inbox,
                 emit=emit,
                 cancel_check=cancel_check,

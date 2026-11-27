@@ -459,6 +459,28 @@ button.danger {
   overflow-wrap: anywhere;
 }
 
+.upload-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0.8rem 0.7rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px dashed var(--border);
+  border-radius: 9px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.upload-row input {
+  display: none;
+}
+
+.upload-row.disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 .task-composer {
   display: grid;
   grid-template-columns: 86px minmax(0, 1fr) auto;
