@@ -128,6 +128,17 @@ class FinishContractTest(ContractTestBase):
         events = self.store.list_events(self.session.id)
         self.assertEqual(sum(1 for event in events if event.type == "run.started"), 1)
 
+    def test_inbox_consume_once(self) -> None:
+        _, run, _ = self.submit()
+        item = self.store.append_inbox(
+            run.id, self.session.id, "queue", "请补充对比实验结果"
+        )
+        self.assertEqual(item["state"], "pending")
+        consumed = self.store.consume_inbox(run.id)
+        self.assertEqual(len(consumed), 1)
+        self.assertEqual(consumed[0]["content"], "请补充对比实验结果")
+        self.assertEqual(self.store.consume_inbox(run.id), [])
+
     def test_session_context_roundtrip(self) -> None:
         self.store.upsert_session_context(
             self.session.id,
@@ -351,7 +362,7 @@ class MigrationContractTest(unittest.TestCase):
             connection = sqlite3.connect(db_path)
             version = connection.execute("PRAGMA user_version").fetchone()[0]
             connection.close()
-            self.assertEqual(version, 5)
+            self.assertEqual(version, 6)
 
     def test_fingerprint_is_stable(self) -> None:
         first = payload_fingerprint("submit_query", {"query": "a", "top_k": 3})

@@ -14,5 +14,11 @@ class CreateSessionRequest(BaseModel):
 
 class CommandRequest(BaseModel):
     command_id: str = Field(default_factory=lambda: uuid.uuid4().hex)
-    type: Literal["submit_query", "submit_task", "cancel_run"]
+    type: Literal[
+        "submit_query",
+        "submit_task",
+        "steer_run",
+        "interrupt_run",
+        "cancel_run",
+    ]
     payload: dict[str, Any] = Field(default_factory=dict)

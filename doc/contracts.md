@@ -106,6 +106,8 @@ run.cancelling
 run.completed
 run.failed
 run.cancelled
+run.interrupting
+message.injected
 step.started
 step.completed
 step.failed
@@ -180,12 +182,17 @@ foreground 终态清理 `sessions.active_run_id`；background 终态不能清理
 session/message/run/event 必须可读。部分唯一索引创建失败时，迁移报错，
 不静默修复数据。
 
-Phase 2A 当前 schema 为 v5，新增 `tasks` 表用于 durable queue：
+当前 schema 为 v6：
 
 ```text
 tasks(run_id, session_id, type, input_json, state,
       attempts, available_at, lease_owner, lease_expires_at,
       last_error, created_at, updated_at)
+
+run_inbox(id, run_id, session_id, mode, content, state,
+          created_at, consumed_at)
 ```
 
-`state = queued | leased | done | dead`。
+`tasks.state = queued | leased | done | dead`；
+`run_inbox.state = pending | consumed`。`steer_run` 写 inbox，agent 在安全点消费；
+`interrupt_run` 写 cancel 意图，不直接杀进程。

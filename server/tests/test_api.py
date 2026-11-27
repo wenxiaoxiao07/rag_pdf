@@ -51,6 +51,9 @@ class FakeAnswerUnit:
         history: list[dict[str, Any]] | None = None,
         summary: str | None = None,
         retrieval_query: str | None = None,
+        task_type: str = "",
+        paper_ids: list[str] | None = None,
+        poll_inbox: Callable[[], list[dict[str, Any]]] | None = None,
         emit: Callable[[str, dict[str, Any]], None] | None = None,
         cancel_check: Callable[[], bool] | None = None,
     ) -> AnswerResult:
@@ -82,6 +85,8 @@ class FakeAnswerUnit:
             "history": history,
             "summary": summary,
             "retrieval_query": retrieval_query,
+            "task_type": task_type,
+            "paper_ids": paper_ids,
         }
         emit(
             "retrieval.completed",
@@ -271,6 +276,8 @@ class ApiFlowTest(ApiTestBase):
         self.assertEqual(run["kind"], "task")
         self.assertEqual(run["lane"], "background")
         self.assertEqual(run["type"], "compare")
+        self.assertEqual(self.answer.last_kwargs["task_type"], "compare")
+        self.assertEqual(self.answer.last_kwargs["paper_ids"], ["p1", "p2"])
 
         snapshot = self.client.get(
             f"/api/v1/sessions/{session_id}/snapshot", headers=self.headers
@@ -381,6 +388,37 @@ class ApiFlowTest(ApiTestBase):
 
 class QueuedCancelTest(ApiTestBase):
     start_worker = False
+
+    def test_steer_queued_task(self) -> None:
+        session_id = self.create_session()
+        response = self.client.post(
+            f"/api/v1/sessions/{session_id}/commands",
+            json={
+                "command_id": "task-steer",
+                "type": "submit_task",
+                "payload": {"task_type": "compare", "query": "比较"},
+            },
+            headers=self.headers,
+        )
+        self.assertEqual(response.status_code, 202, response.text)
+        run_id = response.json()["run_id"]
+
+        steered = self.client.post(
+            f"/api/v1/sessions/{session_id}/commands",
+            json={
+                "command_id": "steer-1",
+                "type": "steer_run",
+                "payload": {
+                    "run_id": run_id,
+                    "message": "补充实验结果",
+                    "mode": "queue",
+                },
+            },
+            headers=self.headers,
+        )
+        self.assertEqual(steered.status_code, 200, steered.text)
+        inbox = self.app.state.container.store.consume_inbox(run_id)
+        self.assertEqual(inbox[0]["content"], "补充实验结果")
 
     def test_cancel_queued_run(self) -> None:
         session_id = self.create_session()

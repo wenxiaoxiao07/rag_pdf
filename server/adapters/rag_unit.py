@@ -8,6 +8,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, Callable
 
+from assistant.runtime.agent_loop import AgentRunner
 from rag import config as rag_config
 from rag.answer_service import answer_question
 from rag.llm import build_llm_client
@@ -55,6 +56,7 @@ class RagAnswerUnit:
         self.answer_config = answer_config
         self._retriever: Retriever | None = None
         self._llm = None
+        self._agent: AgentRunner | None = None
 
     def _ensure(self) -> None:
         if self._retriever is None:
@@ -94,6 +96,23 @@ class RagAnswerUnit:
                     max_tokens=self.max_tokens,
                     enable_thinking=self.enable_thinking,
                 )
+        if self._agent is None and self._retriever is not None and self._llm is not None:
+            self._agent = AgentRunner(
+                self._retriever,
+                self._llm,
+                prompts=self.prompt_registry,
+                max_context_chars=(
+                    self.answer_config.max_context_chars
+                    if self.answer_config is not None
+                    else rag_config.ANSWER_MAX_CONTEXT_CHARS
+                ),
+                temperature=(
+                    self.answer_config.temperature
+                    if self.answer_config is not None
+                    else rag_config.LLM_TEMPERATURE
+                ),
+                max_tokens=self.max_tokens,
+            )
 
     def run(
         self,
@@ -109,12 +128,27 @@ class RagAnswerUnit:
         history: list[dict[str, Any]] | None = None,
         summary: str | None = None,
         retrieval_query: str | None = None,
+        task_type: str = "",
+        paper_ids: list[str] | None = None,
+        poll_inbox: Callable[[], list[dict[str, Any]]] | None = None,
         emit: Callable[[str, dict[str, Any]], None] | None = None,
         cancel_check: Callable[[], bool] | None = None,
     ) -> AnswerResult:
         self._ensure()
         assert self._retriever is not None
         assert self._llm is not None
+        if task_type in {"compare", "summarize", "deep_analysis"}:
+            assert self._agent is not None
+            result = self._agent.run(
+                query,
+                task_type=task_type,
+                paper_ids=paper_ids or ([paper_id] if paper_id else []),
+                top_k=top_k,
+                emit=emit,
+                cancel_check=cancel_check,
+                poll_inbox=poll_inbox,
+            )
+            return self._to_answer_result(result)
         prompt = (
             self.prompt_registry.get(self.prompt_ref)
             if self.prompt_registry is not None
@@ -149,6 +183,10 @@ class RagAnswerUnit:
             emit=emit,
             cancel_check=cancel_check,
         )
+        return self._to_answer_result(result)
+
+    @staticmethod
+    def _to_answer_result(result: Any) -> AnswerResult:
         return AnswerResult(
             answer=result.answer,
             citations=result.citations,

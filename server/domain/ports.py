@@ -12,6 +12,14 @@ class Store(Protocol):
     def get_session(self, session_id: str) -> Session | None: ...
     def list_sessions(self, user_id: str, limit: int = 30) -> list[dict[str, Any]]: ...
     def count_active_background(self, session_id: str) -> int: ...
+    def append_inbox(
+        self,
+        run_id: str,
+        session_id: str,
+        mode: str,
+        content: str,
+    ) -> dict[str, Any]: ...
+    def consume_inbox(self, run_id: str) -> list[dict[str, Any]]: ...
     def get_session_context(self, session_id: str) -> dict[str, Any] | None: ...
     def upsert_session_context(
         self,
@@ -160,6 +168,9 @@ class AnswerUnit(Protocol):
         history: list[dict[str, Any]] | None = None,
         summary: str | None = None,
         retrieval_query: str | None = None,
+        task_type: str = "",
+        paper_ids: list[str] | None = None,
+        poll_inbox: Callable[[], list[dict[str, Any]]] | None = None,
         emit: Callable[[str, dict[str, Any]], None] | None = None,
         cancel_check: Callable[[], bool] | None = None,
     ) -> AnswerResult: ...

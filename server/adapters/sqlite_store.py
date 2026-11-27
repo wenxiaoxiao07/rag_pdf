@@ -167,6 +167,18 @@ class SQLiteStore:
                 );
                 CREATE INDEX IF NOT EXISTS idx_tasks_claim
                     ON tasks(state, available_at, lease_expires_at);
+                CREATE TABLE IF NOT EXISTS run_inbox (
+                    id TEXT PRIMARY KEY,
+                    run_id TEXT NOT NULL,
+                    session_id TEXT NOT NULL,
+                    mode TEXT NOT NULL,
+                    content TEXT NOT NULL,
+                    state TEXT NOT NULL DEFAULT 'pending',
+                    created_at TEXT NOT NULL,
+                    consumed_at TEXT
+                );
+                CREATE INDEX IF NOT EXISTS idx_run_inbox_pending
+                    ON run_inbox(run_id, state);
                 CREATE TABLE IF NOT EXISTS schema_migrations (
                     version INTEGER PRIMARY KEY,
                     applied_at TEXT NOT NULL
@@ -290,8 +302,18 @@ class SQLiteStore:
                     "CREATE INDEX IF NOT EXISTS idx_tasks_claim "
                     "ON tasks(state, available_at, lease_expires_at)"
                 )
+                connection.execute(
+                    "CREATE TABLE IF NOT EXISTS run_inbox ("
+                    "id TEXT PRIMARY KEY, run_id TEXT NOT NULL, session_id TEXT NOT NULL, "
+                    "mode TEXT NOT NULL, content TEXT NOT NULL, state TEXT NOT NULL DEFAULT 'pending', "
+                    "created_at TEXT NOT NULL, consumed_at TEXT)"
+                )
+                connection.execute(
+                    "CREATE INDEX IF NOT EXISTS idx_run_inbox_pending "
+                    "ON run_inbox(run_id, state)"
+                )
 
-                connection.execute("PRAGMA user_version = 5")
+                connection.execute("PRAGMA user_version = 6")
                 connection.execute(
                     "INSERT OR IGNORE INTO schema_migrations(version, applied_at) VALUES (?, ?)",
                     (2, _now()),
@@ -307,6 +329,10 @@ class SQLiteStore:
                 connection.execute(
                     "INSERT OR IGNORE INTO schema_migrations(version, applied_at) VALUES (?, ?)",
                     (5, _now()),
+                )
+                connection.execute(
+                    "INSERT OR IGNORE INTO schema_migrations(version, applied_at) VALUES (?, ?)",
+                    (6, _now()),
                 )
                 connection.commit()
             except Exception:
@@ -376,6 +402,59 @@ class SQLiteStore:
             )
             items.append(item)
         return items
+
+    def append_inbox(
+        self,
+        run_id: str,
+        session_id: str,
+        mode: str,
+        content: str,
+    ) -> dict[str, Any]:
+        now = _now()
+        item = {
+            "id": uuid.uuid4().hex,
+            "run_id": run_id,
+            "session_id": session_id,
+            "mode": mode,
+            "content": content,
+            "state": "pending",
+            "created_at": now,
+            "consumed_at": None,
+        }
+        with self._connect() as connection:
+            connection.execute(
+                "INSERT INTO run_inbox "
+                "(id, run_id, session_id, mode, content, state, created_at, consumed_at) "
+                "VALUES (?, ?, ?, ?, ?, 'pending', ?, NULL)",
+                (item["id"], run_id, session_id, mode, content, now),
+            )
+        return item
+
+    def consume_inbox(self, run_id: str) -> list[dict[str, Any]]:
+        now = _now()
+        connection = self._connect()
+        try:
+            connection.execute("BEGIN IMMEDIATE")
+            rows = connection.execute(
+                "SELECT * FROM run_inbox WHERE run_id = ? AND state = 'pending' "
+                "ORDER BY created_at ASC",
+                (run_id,),
+            ).fetchall()
+            if rows:
+                ids = [str(row["id"]) for row in rows]
+                placeholders = ",".join("?" for _ in ids)
+                connection.execute(
+                    f"UPDATE run_inbox SET state = 'consumed', consumed_at = ? "
+                    f"WHERE id IN ({placeholders})",
+                    [now, *ids],
+                )
+            connection.commit()
+            return [dict(row) for row in rows]
+        except Exception:
+            connection.rollback()
+            raise
+        finally:
+            connection.close()
 
     def count_active_background(self, session_id: str) -> int:
         with self._connect() as connection:

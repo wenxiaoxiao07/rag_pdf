@@ -60,6 +60,16 @@ curl -s -X POST http://127.0.0.1:8000/api/v1/sessions/<sid>/commands \
 curl -s -X POST http://127.0.0.1:8000/api/v1/sessions/<sid>/commands \
   -H 'Content-Type: application/json' -H 'X-User-Id: u1' \
   -d '{"command_id":"c3","type":"submit_task","payload":{"task_type":"compare","query":"比较两篇论文","paper_ids":["p1","p2"]}}'
+
+# 给运行中的后台任务追加要求
+curl -s -X POST http://127.0.0.1:8000/api/v1/sessions/<sid>/commands \
+  -H 'Content-Type: application/json' -H 'X-User-Id: u1' \
+  -d '{"command_id":"c4","type":"steer_run","payload":{"run_id":"<run_id>","message":"补充实验结果","mode":"queue"}}'
+
+# 打断后台任务
+curl -s -X POST http://127.0.0.1:8000/api/v1/sessions/<sid>/commands \
+  -H 'Content-Type: application/json' -H 'X-User-Id: u1' \
+  -d '{"command_id":"c5","type":"interrupt_run","payload":{"run_id":"<run_id>"}}'
 ```
 
 - 提交返回 `202 + {command_id, run_id, status, kind, lane}`；
@@ -69,6 +79,16 @@ curl -s -X POST http://127.0.0.1:8000/api/v1/sessions/<sid>/commands \
 - 同一会话同时只允许一个非终态 foreground run，冲突返回 409；background run
   的数据模型已预留，Phase 2 接入 API。
 - 同一 `command_id` 复用不同 payload 返回 `409 command_id_conflict`。
+
+后台任务由 `assistant/runtime/agent_loop.py` 执行，是一个有界流水线：
+
+```text
+retrieve -> summarize / compare -> cite.validate
+```
+
+`steer_run` 写入 `run_inbox`，agent 在 retrieval 前后读取并加入下一轮 prompt；
+`interrupt_run` 设置 cancel 意图，worker 在安全点结束任务。不执行任意代码、
+不访问外部网络、不做多 Agent 规划。
 
 ### 会话列表
 
@@ -132,6 +152,8 @@ curl -N 'http://127.0.0.1:8000/api/v1/sessions/<sid>/events?after=0&user_id=u1'
   - `run.cancelling`
   - `run.cancelled`
   - `run.failed`
+  - `run.interrupting`
+  - `message.injected`
 - 事件 envelope 带 `event_version` / `durable` / `seq`；`seq` 按 session 单调递增。
 - step 事件同时更新 `run_progress`，用于刷新页面后恢复当前阶段。
 - `EventSource` 不能自定义 header，MVP 用 `?user_id=` 作为开发期身份；真实部署应换成同站 Cookie 或短时效 stream token。
@@ -220,8 +242,8 @@ SSE 可以手工用 `curl -N` 验证，或用 `TestClient.stream`。
 
 ## 存储与队列
 
-- `data/server.sqlite3`：会话/run/事件/命令幂等/run_progress/session_context/tasks
-  （已加入 `.gitignore`，schema 当前为 v5）；
+- `data/server.sqlite3`：会话/run/事件/命令幂等/run_progress/session_context/tasks/run_inbox
+  （已加入 `.gitignore`，schema 当前为 v6）；
 - `SQLiteTaskQueue`：`tasks` 表 + claim/lease/extend/ack/nack，支持单机多进程；
 - `MemoryTaskQueue`：进程内模式，适合测试或 `SERVER_QUEUE_BACKEND=memory`；
 - `Worker`：claim 任务后执行；heartbeat 延长 lease；成功 ack，异常 nack/重试；

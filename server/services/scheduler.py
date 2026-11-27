@@ -134,6 +134,10 @@ class Scheduler:
             return self._submit(session, user_id, command_id, payload)
         if command_type == "submit_task":
             return self._submit_task(session, user_id, command_id, payload)
+        if command_type == "steer_run":
+            return self._steer(session, user_id, command_id, payload)
+        if command_type == "interrupt_run":
+            return self._interrupt(session, user_id, command_id, payload)
         if command_type == "cancel_run":
             return self._cancel(session, user_id, command_id, payload)
         raise InvalidCommand(f"未知命令类型：{command_type}")
@@ -251,6 +255,133 @@ class Scheduler:
             self.queue.put(
                 Task(run_id=run.id, session_id=run.session_id, type=run.type, input=run.input)
             )
+        return response
+
+    def _steer(
+        self,
+        session: Session,
+        user_id: str,
+        command_id: str,
+        payload: dict[str, Any],
+    ) -> dict[str, Any]:
+        run_id = str(payload.get("run_id") or "").strip()
+        message = str(payload.get("message") or "").strip()
+        mode = str(payload.get("mode") or "queue").strip()
+        if not run_id or not message:
+            raise InvalidCommand("run_id 和 message 不能为空")
+        if mode not in {"queue", "interrupt"}:
+            raise InvalidCommand(f"未知 steer mode：{mode}")
+        run = self.store.get_run(run_id)
+        if run is None or run.session_id != session.id:
+            raise InvalidCommand("run 不存在或不属于该会话")
+        if run.kind is not RunKind.TASK:
+            raise InvalidCommand("steer_run 仅支持后台任务")
+        if run.status.terminal:
+            raise InvalidCommand("run 已结束，不能注入消息")
+
+        item = self.store.append_inbox(run.id, session.id, mode, message)
+        self.store.append_event(
+            session.id,
+            "message.injected",
+            {
+                "run_id": run.id,
+                "inbox_id": item["id"],
+                "mode": mode,
+                "content": message,
+            },
+            run.id,
+        )
+        status = run.status.value
+        if mode == "interrupt":
+            if run.status is RunStatus.QUEUED:
+                self.store.finish_run(
+                    run.id,
+                    RunStatus.CANCELLED,
+                    event_type="run.cancelled",
+                    event_data={"run_id": run.id, "reason": "interrupted_before_start"},
+                )
+                status = RunStatus.CANCELLED.value
+            else:
+                self.store.request_cancel(run.id)
+                self.store.append_event(
+                    session.id,
+                    "run.interrupting",
+                    {"run_id": run.id},
+                    run.id,
+                )
+                status = "cancelling"
+
+        response = {
+            "command_id": command_id,
+            "run_id": run.id,
+            "status": status,
+            "kind": run.kind.value,
+            "lane": run.lane.value,
+        }
+        fingerprint = payload_fingerprint(
+            "steer_run", {"run_id": run.id, "message": message, "mode": mode}
+        )
+        self.store.record_command(
+            command_id,
+            session.id,
+            run.id,
+            "steer_run",
+            response,
+            user_id=user_id,
+            payload_hash=fingerprint,
+        )
+        return response
+
+    def _interrupt(
+        self,
+        session: Session,
+        user_id: str,
+        command_id: str,
+        payload: dict[str, Any],
+    ) -> dict[str, Any]:
+        run_id = str(payload.get("run_id") or "").strip()
+        if not run_id:
+            raise InvalidCommand("run_id 不能为空")
+        run = self.store.get_run(run_id)
+        if run is None or run.session_id != session.id:
+            raise InvalidCommand("run 不存在或不属于该会话")
+        if run.status.terminal:
+            status = run.status.value
+        elif run.status is RunStatus.QUEUED:
+            self.store.finish_run(
+                run.id,
+                RunStatus.CANCELLED,
+                event_type="run.cancelled",
+                event_data={"run_id": run.id, "reason": "interrupted_before_start"},
+            )
+            status = RunStatus.CANCELLED.value
+        else:
+            self.store.request_cancel(run.id)
+            self.store.append_event(
+                session.id,
+                "run.interrupting",
+                {"run_id": run.id},
+                run.id,
+            )
+            status = "cancelling"
+        response = {
+            "command_id": command_id,
+            "run_id": run.id,
+            "status": status,
+            "kind": run.kind.value,
+            "lane": run.lane.value,
+        }
+        self.store.record_command(
+            command_id,
+            session.id,
+            run.id,
+            "interrupt_run",
+            response,
+            user_id=user_id,
+            payload_hash=payload_fingerprint(
+                "interrupt_run", {"run_id": run.id}
+            ),
+        )
         return response
 
     def _cancel(

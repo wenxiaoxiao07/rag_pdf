@@ -60,6 +60,8 @@ defaults:
     dir: config/prompts
     defaults:
       answer: answer@v4
+      summarize: summarize@v1
+      compare: compare@v1
 
   retrieval:
     mode: vector

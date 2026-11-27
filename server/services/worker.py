@@ -149,6 +149,10 @@ class Worker:
             current = self.store.get_run(run.id)
             return bool(current and current.cancel_requested)
 
+        def poll_inbox() -> list[dict[str, Any]]:
+            consume = getattr(self.store, "consume_inbox", None)
+            return consume(run.id) if consume is not None else []
+
         messages = self.store.list_messages(run.session_id)
         history = build_history(messages, exclude_run_id=run.id)
         context = self.store.get_session_context(run.session_id) or {}
@@ -170,6 +174,13 @@ class Worker:
                 history=history,
                 summary=str(context.get("summary") or ""),
                 retrieval_query=retrieval_query,
+                task_type=run.type if run.kind is RunKind.TASK else "",
+                paper_ids=[
+                    str(item)
+                    for item in (run.input.get("paper_ids") or [])
+                    if str(item)
+                ],
+                poll_inbox=poll_inbox,
                 emit=emit,
                 cancel_check=cancel_check,
             )
