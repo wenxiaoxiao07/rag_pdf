@@ -29,6 +29,14 @@ class MemoryTaskQueue:
     ) -> Task | None:
         return self.get(timeout=0)
 
+    def extend(
+        self,
+        run_id: str,
+        lease_seconds: int | None = None,
+        worker_id: str | None = None,
+    ) -> bool:
+        return run_id in self._tasks
+
     def ack(self, run_id: str) -> None:
         self._tasks.pop(run_id, None)
 

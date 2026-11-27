@@ -43,6 +43,9 @@ class Worker:
         self.worker_id = worker_id or f"worker-{uuid.uuid4().hex[:8]}"
         self._stop = threading.Event()
         self._thread: threading.Thread | None = None
+        self._heartbeat_thread: threading.Thread | None = None
+        self._active_lock = threading.Lock()
+        self._active_run_id: str | None = None
 
     def start(self) -> None:
         if self._thread and self._thread.is_alive():
@@ -50,12 +53,33 @@ class Worker:
         self._stop.clear()
         self._thread = threading.Thread(target=self._loop, name="rag-worker", daemon=True)
         self._thread.start()
+        self._heartbeat_thread = threading.Thread(
+            target=self._heartbeat_loop,
+            name="rag-worker-heartbeat",
+            daemon=True,
+        )
+        self._heartbeat_thread.start()
 
     def stop(self, timeout: float = 5.0) -> None:
         self._stop.set()
         if self._thread:
             self._thread.join(timeout=timeout)
             self._thread = None
+        if self._heartbeat_thread:
+            self._heartbeat_thread.join(timeout=timeout)
+            self._heartbeat_thread = None
+
+    def _heartbeat_loop(self) -> None:
+        interval = max(2.0, self.lease_seconds / 3.0)
+        while not self._stop.wait(interval):
+            with self._active_lock:
+                run_id = self._active_run_id
+            if not run_id:
+                continue
+            try:
+                self.queue.extend(run_id, self.lease_seconds, self.worker_id)
+            except Exception:  # noqa: BLE001
+                logger.exception("worker lease extend failed: %s", run_id)
 
     def _loop(self) -> None:
         while not self._stop.is_set():
@@ -84,6 +108,15 @@ class Worker:
                 self.queue.ack(task.run_id)
 
     def process(self, task: Task) -> None:
+        with self._active_lock:
+            self._active_run_id = task.run_id
+        try:
+            self._process(task)
+        finally:
+            with self._active_lock:
+                self._active_run_id = None
+
+    def _process(self, task: Task) -> None:
         run = self.store.get_run(task.run_id)
         if run is None or run.status.terminal:
             return

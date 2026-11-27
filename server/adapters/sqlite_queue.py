@@ -167,6 +167,22 @@ class SQLiteTaskQueue:
         finally:
             connection.close()
 
+    def extend(
+        self,
+        run_id: str,
+        lease_seconds: int | None = None,
+        worker_id: str | None = None,
+    ) -> bool:
+        lease = max(1, int(lease_seconds or self.default_lease_seconds))
+        owner = worker_id or self.worker_id
+        with self._connect() as connection:
+            cursor = connection.execute(
+                "UPDATE tasks SET lease_expires_at = ?, updated_at = ? "
+                "WHERE run_id = ? AND state = 'leased' AND lease_owner = ?",
+                (_after(lease), _now(), run_id, owner),
+            )
+            return bool(cursor.rowcount)
+
     def ack(self, run_id: str) -> None:
         with self._connect() as connection:
             connection.execute(

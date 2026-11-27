@@ -222,9 +222,9 @@ SSE 可以手工用 `curl -N` 验证，或用 `TestClient.stream`。
 
 - `data/server.sqlite3`：会话/run/事件/命令幂等/run_progress/session_context/tasks
   （已加入 `.gitignore`，schema 当前为 v5）；
-- `SQLiteTaskQueue`：`tasks` 表 + claim/lease/ack/nack，支持单机多进程；
+- `SQLiteTaskQueue`：`tasks` 表 + claim/lease/extend/ack/nack，支持单机多进程；
 - `MemoryTaskQueue`：进程内模式，适合测试或 `SERVER_QUEUE_BACKEND=memory`；
-- `Worker`：claim 任务后执行；成功 ack，异常 nack/重试；
+- `Worker`：claim 任务后执行；heartbeat 延长 lease；成功 ack，异常 nack/重试；
 - `python -m server.worker_main`：只启动 worker；API 进程用
   `SERVER_START_WORKER=0` 启动；
 - 后续水平扩展：实现 `Store` 的 Postgres 版本 + `TaskQueue` 的 Redis/Celery 版本，services 不用改。

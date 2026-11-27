@@ -384,6 +384,8 @@ class TaskQueueContractTest(unittest.TestCase):
             task = queue.claim("w1", 60)
             assert task is not None
             self.assertEqual(task.run_id, run.id)
+            self.assertTrue(queue.extend(run.id, 60, "w1"))
+            self.assertFalse(queue.extend(run.id, 60, "w2"))
             self.assertIsNone(queue.claim("w2", 60))
             queue.ack(run.id)
             self.assertEqual(queue.size(), 0)
