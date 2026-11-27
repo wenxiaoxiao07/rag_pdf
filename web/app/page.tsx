@@ -66,14 +66,20 @@ export default function HomePage() {
     connection,
     error,
     loading,
+    taskSubmitting,
     busy,
     activeRun,
+    backgroundRuns,
     send,
+    sendTask,
     cancel,
+    cancelRunById,
     newSession,
     selectSession,
   } = useChatSession();
   const [question, setQuestion] = useState("");
+  const [taskType, setTaskType] = useState("compare");
+  const [taskQuery, setTaskQuery] = useState("");
   const bottomRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -88,6 +94,16 @@ export default function HomePage() {
     }
     setQuestion("");
     await send(value);
+  }
+
+  async function onSubmitTask(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const value = taskQuery.trim();
+    if (!value || taskSubmitting) {
+      return;
+    }
+    setTaskQuery("");
+    await sendTask(taskType, value);
   }
 
   return (
@@ -273,6 +289,68 @@ export default function HomePage() {
                   ) : null}
                 </article>
               ))}
+            </div>
+          )}
+
+          <div className="panel-header steps-header">
+            <h2>后台任务</h2>
+            <span className="muted">{backgroundRuns.length} 个</span>
+          </div>
+          <form className="task-composer" onSubmit={onSubmitTask}>
+            <select
+              value={taskType}
+              onChange={(event) => setTaskType(event.target.value)}
+              aria-label="任务类型"
+            >
+              <option value="compare">比较</option>
+              <option value="summarize">总结</option>
+            </select>
+            <input
+              value={taskQuery}
+              onChange={(event) => setTaskQuery(event.target.value)}
+              placeholder="后台任务描述"
+              aria-label="后台任务描述"
+            />
+            <button type="submit" disabled={taskSubmitting || !taskQuery.trim()}>
+              {taskSubmitting ? "提交中" : "提交"}
+            </button>
+          </form>
+          {backgroundRuns.length === 0 ? (
+            <p className="muted">后台任务不会阻塞当前对话。</p>
+          ) : (
+            <div className="task-list">
+              {backgroundRuns.map((run) => {
+                const progress = snapshot?.run_progress?.[run.id];
+                const runSteps = steps.filter(
+                  (step) => step.run_id === run.id,
+                );
+                const latestStep = runSteps[runSteps.length - 1];
+                return (
+                  <article className={`task-card ${run.status}`} key={run.id}>
+                    <div className="task-title">
+                      <span>{run.type}</span>
+                      <span className={`task-status ${run.status}`}>
+                        {run.status}
+                      </span>
+                    </div>
+                    <div className="task-meta">
+                      {progress?.current_step || latestStep?.name || "queued"}
+                    </div>
+                    {run.error ? (
+                      <div className="step-error">{run.error}</div>
+                    ) : null}
+                    {run.status === "queued" || run.status === "running" ? (
+                      <button
+                        type="button"
+                        className="task-cancel"
+                        onClick={() => void cancelRunById(run.id)}
+                      >
+                        取消
+                      </button>
+                    ) : null}
+                  </article>
+                );
+              })}
             </div>
           )}
         </aside>

@@ -10,6 +10,7 @@ import {
   getSnapshot,
   listSessions,
   submitQuery,
+  submitTask,
 } from "@/lib/api";
 import type {
   AnswerEventData,
@@ -49,6 +50,7 @@ export function useChatSession() {
   const [connection, setConnection] = useState<ConnectionStatus>("connecting");
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
+  const [taskSubmitting, setTaskSubmitting] = useState(false);
   const [loading, setLoading] = useState(true);
 
   const userIdRef = useRef("");
@@ -181,6 +183,9 @@ export function useChatSession() {
         return;
       }
       lastSeqRef.current = envelope.seq;
+      const lane = String(
+        (envelope.data as { lane?: string }).lane ?? "foreground",
+      );
 
       if (envelope.type === "retrieval.completed") {
         const data = envelope.data as unknown as RetrievalEventData;
@@ -218,7 +223,7 @@ export function useChatSession() {
         envelope.type === "run.completed"
       ) {
         const data = envelope.data as unknown as AnswerEventData;
-        if (Array.isArray(data.sources)) {
+        if (lane !== "background" && Array.isArray(data.sources)) {
           setSources(data.sources);
         }
         void refresh().catch((err) => {
@@ -236,7 +241,10 @@ export function useChatSession() {
         void refresh().catch(() => undefined);
       }
 
-      if (envelope.type === "run.queued" || envelope.type === "run.started") {
+      if (
+        (envelope.type === "run.queued" || envelope.type === "run.started") &&
+        lane !== "background"
+      ) {
         setPending(true);
         setSources([]);
         if (envelope.type === "run.queued") {
@@ -245,10 +253,11 @@ export function useChatSession() {
       }
 
       if (
-        envelope.type === "answer.completed" ||
-        envelope.type === "run.completed" ||
-        envelope.type === "run.failed" ||
-        envelope.type === "run.cancelled"
+        (envelope.type === "answer.completed" ||
+          envelope.type === "run.completed" ||
+          envelope.type === "run.failed" ||
+          envelope.type === "run.cancelled") &&
+        lane !== "background"
       ) {
         setPending(false);
       }
@@ -281,6 +290,49 @@ export function useChatSession() {
       }
     },
     [pending, refresh],
+  );
+
+  const sendTask = useCallback(
+    async (taskType: string, question: string) => {
+      const sid = sessionIdRef.current;
+      const uid = userIdRef.current;
+      if (!sid || !uid || taskSubmitting) {
+        return;
+      }
+      const query = question.trim();
+      if (!query) {
+        return;
+      }
+      setTaskSubmitting(true);
+      setError("");
+      try {
+        await submitTask(sid, uid, taskType, query);
+        await refresh();
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "提交后台任务失败");
+      } finally {
+        setTaskSubmitting(false);
+      }
+    },
+    [refresh, taskSubmitting],
+  );
+
+  const cancelRunById = useCallback(
+    async (runId: string) => {
+      const sid = sessionIdRef.current;
+      const uid = userIdRef.current;
+      if (!sid || !uid) {
+        return;
+      }
+      setError("");
+      try {
+        await cancelRun(sid, uid, runId);
+        await refresh();
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "取消失败");
+      }
+    },
+    [refresh],
   );
 
   const cancel = useCallback(async () => {
@@ -373,6 +425,8 @@ export function useChatSession() {
       (run) => run.lane === "foreground" && run.status === "queued",
     ) ??
     null;
+  const backgroundRuns =
+    snapshot?.runs.filter((run) => run.lane === "background") ?? [];
   const busy = pending || Boolean(activeRun);
 
   return {
@@ -386,10 +440,14 @@ export function useChatSession() {
     error,
     loading,
     pending,
+    taskSubmitting,
     busy,
     activeRun,
+    backgroundRuns,
     send,
+    sendTask,
     cancel,
+    cancelRunById,
     newSession,
     selectSession,
   };

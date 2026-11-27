@@ -101,6 +101,31 @@ export function submitQuery(
   );
 }
 
+export function submitTask(
+  sessionId: string,
+  userId: string,
+  taskType: string,
+  query: string,
+  paperIds: string[] = [],
+): Promise<CommandResponse> {
+  return request<CommandResponse>(
+    `/api/v1/sessions/${encodeURIComponent(sessionId)}/commands`,
+    {
+      method: "POST",
+      body: JSON.stringify({
+        command_id: crypto.randomUUID(),
+        type: "submit_task",
+        payload: {
+          task_type: taskType,
+          query,
+          paper_ids: paperIds,
+        },
+      }),
+    },
+    userId,
+  );
+}
+
 export function cancelRun(
   sessionId: string,
   userId: string,
