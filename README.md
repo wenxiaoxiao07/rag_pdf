@@ -478,12 +478,6 @@ cd web && source scripts/env.sh && npm run typecheck && npm run build
    [`doc/rag_eval_baseline.md`](doc/rag_eval_baseline.md) 的前后对比，而不是只给单条样例。
 5. 数据文件、模型权重和本地密钥不要提交。
 
----
-
-## License
-
-当前仓库尚未提交 `LICENSE` 文件。
-在公开发布或接受外部贡献前，请先选择并添加许可证（例如 MIT 或 Apache-2.0）。
 
 ---
 
